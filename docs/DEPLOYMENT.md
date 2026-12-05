@@ -13,7 +13,7 @@
 - 공개 데모라 Supabase·어드민 비밀번호 값을 넣지 않습니다. 메모리 목업(시드)으로 돌고, 어드민은 **데모 계정으로 둘러보기**만 됩니다(저장은 막힘). `ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없으면 공개 키로 demo 토큰만 인정하고, 이 키로 만든 admin 토큰은 거부합니다.
 - 보안 헤더는 `next.config.ts`의 `headers()`가 Worker 응답에, `public/_headers`가 Storybook 정적 파일에 붙입니다(`upgrade-insecure-requests`는 `pnpm cf:build`가 `UPGRADE_INSECURE_REQUESTS=1`을 줄 때만).
 - 일 크론(`/api/keep-alive`)은 Supabase를 쓰지 않으므로 걸지 않았습니다. 라우트는 서버 모드를 위해 남겨 두었습니다.
-- Workers 무료 한도: 하루 요청 10만, 요청당 CPU 10ms, 메모리 128MB, 압축 크기 3MB. 현재 gzip 약 2.9MB로 한도에 가깝습니다. 의존성·서버 코드를 늘리면 `wrangler deploy --dry-run`의 "gzip" 값을 확인하세요.
+- Workers 무료 한도: 하루 요청 10만, 요청당 CPU 10ms, 메모리 128MB, 시작 1초, Worker 크기 압축 전 64MiB(압축 크기 한도는 없음, [공식 한도](https://developers.cloudflare.com/workers/platform/limits/)). 현재 gzip 약 2.9MB입니다. 번들이 크면 시작 시간이 늘어나므로 의존성·서버 코드를 늘리면 `wrangler deploy --dry-run`의 "Total Upload" 값을 확인하세요.
 
 ## 환경 변수(이름만)
 

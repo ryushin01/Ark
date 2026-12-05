@@ -76,7 +76,7 @@
 
 ## 7. 배포·릴리스
 
-- 운영은 Cloudflare Workers(Worker `ark-ryushin01`, `@opennextjs/cloudflare`)입니다. 2026-12-06 Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 옮겼습니다. 공개 데모라 Supabase 값 없이 메모리 목업(시드)으로 돌고, 어드민은 데모 로그인만 됩니다(`ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없으면 공개 키로 demo 토큰만 인정). 배포는 이 Mac에서 `pnpm cf:deploy`(`wrangler login`이 되어 있어야 함)로 합니다. Workers 무료는 요청당 CPU 10ms·압축 3MB라 `.open-next` 번들이 3MB(gzip)를 넘지 않게 지킵니다. Vercel로 되돌리는 방법은 `docs/DEPLOYMENT.md`.
+- 운영은 Cloudflare Workers(Worker `ark-ryushin01`, `@opennextjs/cloudflare`)입니다. 2026-12-06 Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 옮겼습니다. 공개 데모라 Supabase 값 없이 메모리 목업(시드)으로 돌고, 어드민은 데모 로그인만 됩니다(`ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없으면 공개 키로 demo 토큰만 인정). 배포는 이 Mac에서 `pnpm cf:deploy`(`wrangler login`이 되어 있어야 함)로 합니다. Workers 무료는 요청당 CPU 10ms가 가장 빠듯합니다(Worker 크기 한도는 압축 전 64MiB, 압축 크기 한도는 없음). Vercel로 되돌리는 방법은 `docs/DEPLOYMENT.md`.
 - main의 CI가 통과하면 `.github/workflows/release.yml`이 오래된 실행 거르기 → 운영 DB 마이그레이션 → 콘텐츠 반영(`scripts/seed-sync.mts`, 반영 기록 `release_state`와 한 트랜잭션) 까지 운영 DB에 반영합니다(Vercel 배포 훅은 `if: false`로 꺼 둠, 화면 배포는 `pnpm cf:deploy`). 실패하면 Release를 main에서 손으로 다시 실행합니다(`workflow_dispatch`). 코드에서 사라진 행은 운영 DB에서 지우지 않으므로 필요하면 마이그레이션으로 지웁니다.
 - 데모: 어드민 로그인 화면의 **데모 계정으로 둘러보기**(저장은 서버에서 막힘). `ADMIN_PASSWORD`가 없으면 데모 로그인만 됩니다.
 - 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG의 해당 절.

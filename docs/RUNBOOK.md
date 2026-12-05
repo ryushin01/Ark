@@ -21,7 +21,7 @@ Supabase에 닿지 않는 상태입니다(요청마다 5초 제한). Supabase �
 
 ### 1101·1102(CPU 한도) 오류가 남
 
-Workers 무료는 요청당 CPU 10ms입니다. `wrangler tail ark-ryushin01 --format json`에서 `cpuTime`이 큰 경로를 찾아, 그 화면을 정적(미리 그리기)으로 바꾸거나 계산을 줄입니다. 번들이 3MB(gzip)를 넘으면 배포 자체가 거부됩니다.
+Workers 무료는 요청당 CPU 10ms입니다. `wrangler tail ark-ryushin01 --format json`에서 `cpuTime`이 큰 경로를 찾아, 그 화면을 정적(미리 그리기)으로 바꾸거나 계산을 줄입니다. Worker 크기는 압축 전 64MiB까지라 지금(gzip 약 2.9MB) 여유가 크지만, 번들이 커지면 시작 시간(1초 한도)이 늘어납니다.
 
 ### 어드민 세션이 의심스러움
 
