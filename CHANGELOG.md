@@ -1,5 +1,12 @@
 # 버전 기록
 
+## 1.8.9 - 2026-12-05
+
+- 추가: Stylelint(`stylelint-config-standard`)와 `pnpm lint:css`. 커밋 전 검사(lint-staged)와 `pnpm check static`(CI)에 포함. CSS 모듈 camelCase 클래스와 `:global()`은 허용하고, 선택자 순서를 바꿔야 하는 `no-descending-specificity`는 끔
+- 변경: 기존 CSS의 형식 위반을 고침(미디어 쿼리 범위 표기 `(width >= 768px)`, `currentcolor`, 색 투명도 표기 등). `SiteLayout.module.css`의 중복 `.main` 규칙을 하나로 합치고 빈 규칙을 지움
+- 추가: `SECURITY.md`, `ROADMAP.md`, `docs/ARCHITECTURE.md`·`DEPLOYMENT.md`·`RUNBOOK.md`·`API.md`·`INTEGRATION.md`, `docs/adr/001`, PR 템플릿
+- 변경: README CI 배지가 main 기준으로 보이게 함
+
 ## 1.8.8 - 2026-12-05
 
 - 보안: 개발 도구 하위 의존성의 취약 버전을 `pnpm-workspace.yaml`의 `overrides`로 올림 — cross-spawn 7.0.6 → 7.1.2(GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), minimatch 10.2.6·11.0.7 → 11.0.10(GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4), glob 13.0.7·14.0.4 → 14.0.7(GHSA-qxr8-q827-836c), basic-ftp 5.3.1 → 6.2.6(GHSA-5pm8-86m8-9m6r), ws 8.22.1 → 8.23.1. 운영 의존성은 바뀌지 않음

@@ -28,7 +28,7 @@
     font-size: var(--vault-text);
     line-height: 1.18;
     text-transform: uppercase;
-    text-shadow: 0 0 0.75rem rgb(0 0 0 / 0.6);
+    text-shadow: 0 0 0.75rem rgb(0 0 0 / 60%);
 }
 
 .masthead .pair {
@@ -51,7 +51,7 @@
     font-size: var(--vault-text);
     line-height: 1.18;
     text-transform: uppercase;
-    text-shadow: 0 0 0.75rem rgb(0 0 0 / 0.6);
+    text-shadow: 0 0 0.75rem rgb(0 0 0 / 60%);
 }
 
 .menuLead {
@@ -103,7 +103,7 @@
     min-height: 24px;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
     .credit {
         display: none;
     }
@@ -115,7 +115,7 @@
 }
 
 /* 무한 캔버스의 넓은 화면: 제작 정보 두 칸을 레퍼런스처럼 화면 폭의 53%와 69% 자리에 둡니다. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+@media (prefers-reduced-motion: no-preference) and (width >= 768px) {
     :global(html.js:not([data-motion="off"])) .footerInfo {
         position: relative;
         margin-inline: calc(var(--vault-inset) * -1);
@@ -143,13 +143,13 @@
     max-height: min(100dvh - 2rem, 56rem);
     padding: 0;
     border: 1px solid var(--vault-line);
-    background-color: rgb(12 12 12 / 0.96);
+    background-color: rgb(12 12 12 / 96%);
     color: var(--vault-fg);
     font-family: var(--vault-sans);
 }
 
 .index::backdrop {
-    background-color: rgb(0 0 0 / 0.7);
+    background-color: rgb(0 0 0 / 70%);
     backdrop-filter: blur(6px);
 }
 

@@ -15,7 +15,7 @@
     min-height: 3.5rem;
     padding: 0 1rem;
     border: 0;
-    border-bottom: 1px solid currentColor;
+    border-bottom: 1px solid currentcolor;
     border-radius: 0;
     background: none;
     color: inherit;
@@ -30,14 +30,14 @@
     appearance: none;
     width: 1rem;
     height: 1rem;
-    background-color: currentColor;
+    background-color: currentcolor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2l12 12M14 2L2 14' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
         center / contain no-repeat;
     cursor: pointer;
 }
 
 .input:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid currentcolor;
     outline-offset: 2px;
 }
 

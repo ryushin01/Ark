@@ -6,7 +6,7 @@
     position: relative;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .frame {
         margin-inline: var(--vault-edge);
     }
@@ -47,12 +47,12 @@
     /* 귀퉁이 글자가 밝은 그림 위에서도 읽히도록 위아래를 살짝 가라앉힙니다. */
     :global(html.js:not([data-motion="off"])) .frame::before {
         top: 0;
-        background: linear-gradient(rgb(0 0 0 / 0.62), transparent);
+        background: linear-gradient(rgb(0 0 0 / 62%), transparent);
     }
 
     :global(html.js:not([data-motion="off"])) .frame::after {
         bottom: 0;
-        background: linear-gradient(transparent, rgb(0 0 0 / 0.62));
+        background: linear-gradient(transparent, rgb(0 0 0 / 62%));
     }
 
     :global(html.js:not([data-motion="off"])) .top,

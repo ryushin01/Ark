@@ -1,0 +1,20 @@
+# 로드맵
+
+현재 버전은 `package.json`의 `version`과 `CHANGELOG.md`를 따릅니다. 아래는 이 저장소의 기록과 문서에서 확인한 방향입니다.
+
+## 완료한 것
+
+- 신화 도서관 공개 웹(신·영웅·몬스터 색인, 계열, 자료), 비밀 전시실(`/vault`), 어드민(`/admin`)
+- Supabase 연동과 메모리 목업·시드 대체 동작, 오프라인 E2E
+- 번들 크기·Lighthouse 예산, Storybook, 시각 회귀·Web Vitals 검사
+- 릴리스 자동화(마이그레이션 → 콘텐츠 반영 → Vercel 배포 훅)
+
+## 진행·예정
+
+- 영향 아카이브(`/archive`)는 작품 이미지의 저작권을 확인하기 전까지 기능 플래그(`NEXT_PUBLIC_FEATURE_ARCHIVE`)로 꺼 둡니다. 확인한 작품부터 `status: "draft"`를 풉니다.
+- 새 자료는 퍼블릭 도메인·CC0만 추가합니다.
+- 메이저 의존성(TypeScript 7, ESLint 10, `@types/node` 26)은 호환 플러그인이 나온 뒤 직접 올립니다.
+
+## 하지 않기로 한 것
+
+`docs/development.md`의 "하지 않기로 한 것" 절을 따릅니다.

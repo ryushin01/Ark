@@ -51,7 +51,7 @@
     gap: 0.5rem;
     aspect-ratio: 16 / 10;
     padding: 1rem;
-    border: 1px dashed currentColor;
+    border: 1px dashed currentcolor;
     text-align: center;
     font-size: var(--text-2xl);
 }
@@ -71,7 +71,7 @@
 .button {
     min-height: 44px;
     padding: 0 1rem;
-    border: 1px solid currentColor;
+    border: 1px solid currentcolor;
     border-radius: 999px;
     background: none;
     cursor: pointer;

@@ -252,7 +252,7 @@
     }
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .topBar {
         display: none;
     }

@@ -38,7 +38,7 @@
 }
 
 .list {
-    border-top: 1px solid currentColor;
+    border-top: 1px solid currentcolor;
 }
 
 .row {
@@ -47,7 +47,7 @@
     align-items: baseline;
     gap: 0.25rem 1rem;
     padding-block: 0.75rem 1rem;
-    border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, currentcolor 30%, transparent);
     transition:
         opacity 0.5s var(--ease-magic),
         padding 0.5s var(--ease-magic);
@@ -93,7 +93,7 @@
     display: none;
 }
 
-@media (hover: hover) and (min-width: 768px) {
+@media (hover: hover) and (width >= 768px) {
     .preview {
         display: block;
     }
@@ -115,12 +115,13 @@
     from {
         clip-path: inset(100% 0 0 0);
     }
+
     to {
         clip-path: inset(0);
     }
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .title {
         font-size: var(--text-display);
         margin-bottom: 6rem;

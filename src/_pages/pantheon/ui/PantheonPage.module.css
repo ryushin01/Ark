@@ -107,7 +107,7 @@
     white-space: nowrap;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .summary {
         grid-column: 1 / span 5;
     }

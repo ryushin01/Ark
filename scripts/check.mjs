@@ -21,6 +21,7 @@ const GROUPS = {
   static: () => [
     ["lint"],
     ["lint:fsd"],
+    ["lint:css"],
     ["format:check"],
     ["typecheck"],
     ["test:coverage"],
