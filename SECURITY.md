@@ -13,7 +13,7 @@
 
 - `.env.local`, `.env.prod-secrets`는 커밋하지 않습니다(`.gitignore`). 이름만 `.env.example`에 둡니다.
 - 서버 전용: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CRON_SECRET`, `SENTRY_DSN`. `NEXT_PUBLIC_*`에는 비밀값을 넣지 않습니다(`NEXT_PUBLIC_FEATURE_ARCHIVE`, `NEXT_PUBLIC_SENTRY_DSN`만 공개 값).
-- 운영 값은 Vercel 환경 변수와 GitHub 비밀 값(`SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`)에만 둡니다. 미리보기에는 `ADMIN_PASSWORD`를 두지 않습니다.
+- 운영 값은 Cloudflare·Vercel 환경 변수와 GitHub 비밀 값(`SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`)에만 둡니다. 미리보기에는 `ADMIN_PASSWORD`를 두지 않습니다.
 
 ## 인증과 입력 검증
 

@@ -2,9 +2,9 @@
 
 ## 확인할 곳
 
-- 운영 화면: https://ark-ryushin01.vercel.app/ 와 `/admin`, `/feed.xml`
+- 운영 화면: https://ark-ryushin01.ryushin01.workers.dev/ 와 `/admin`, `/feed.xml`
 - GitHub Actions: CI와 Release 실행 결과(`gh run list`)
-- Vercel 배포 상태와 로그, Sentry(`NEXT_PUBLIC_SENTRY_DSN`을 켰을 때)
+- Cloudflare 대시보드의 Worker `ark-ryushin01` 상태·로그(`wrangler tail ark-ryushin01`), Sentry(`NEXT_PUBLIC_SENTRY_DSN`을 켰을 때)
 - 서버 기록과 화면의 오류 식별자(`error.digest`)를 맞춰 봅니다.
 
 ## 시나리오별 조치
@@ -13,19 +13,23 @@
 
 1. Actions에서 Release 실행의 어느 단계에서 멈췄는지 봅니다.
 2. 원인을 고친 뒤 Release를 main에서 손으로 다시 실행합니다(`workflow_dispatch`). 그 커밋의 CI가 통과했을 때만 진행하고, DB는 이미 반영돼 있으면 배포만 다시 합니다.
-3. 훅은 배포를 접수만 하므로 빌드 결과는 Vercel에서 확인합니다.
+3. 화면 배포는 이 Mac에서 `pnpm cf:deploy`로 다시 합니다. Release 워크플로는 운영 DB 반영까지만 합니다.
 
 ### 공개 화면에 "오프라인 데이터로 표시 중" 안내가 뜸
 
 Supabase에 닿지 않는 상태입니다(요청마다 5초 제한). Supabase 프로젝트 상태·`SUPABASE_URL`·`SUPABASE_SECRET_KEY`를 확인합니다. 쓰기는 대신하지 않으므로 어드민 저장은 복구 뒤에 다시 합니다. `/api/keep-alive` 크론이 매일 DB 연결을 확인합니다.
 
+### 1101·1102(CPU 한도) 오류가 남
+
+Workers 무료는 요청당 CPU 10ms입니다. `wrangler tail ark-ryushin01 --format json`에서 `cpuTime`이 큰 경로를 찾아, 그 화면을 정적(미리 그리기)으로 바꾸거나 계산을 줄입니다. 번들이 3MB(gzip)를 넘으면 배포 자체가 거부됩니다.
+
 ### 어드민 세션이 의심스러움
 
-세션은 서버에 저장하지 않습니다. Vercel의 `ADMIN_PASSWORD`를 바꿔 다시 배포하면 이전 세션이 모두 끊깁니다. 로그인 잠금은 15분에 5번 실패 기준이며 하루 지난 기록은 크론이 지웁니다.
+세션은 서버에 저장하지 않습니다. (서버 모드) 운영 환경의 `ADMIN_PASSWORD`를 바꿔 다시 배포하면 이전 세션이 모두 끊깁니다. 로그인 잠금은 15분에 5번 실패 기준이며 하루 지난 기록은 크론이 지웁니다.
 
-### 그림이 안 나옴(402)
+### 그림이 안 나옴
 
-`next/image` 변형 폭을 늘리면 Vercel 무료 플랜 이미지 최적화 한도에 닿을 수 있습니다. 배포 뒤 운영에서 그림이 나오는지 확인하고, 같은 파일 이름으로 그림만 바꾸면 캐시(31일) 때문에 이전 그림이 보이므로 파일 이름도 바꿉니다.
+`shared/lib/original-images.ts` 목록에 없는 그림은 `/_next/image` 최적화를 타서, Vercel 무료 한도(402)나 Workers의 Images 바인딩 부재로 안 나올 수 있습니다. 새 자료 id를 목록에 넣고 배포 뒤 운영에서 그림이 나오는지 확인하고, 같은 파일 이름으로 그림만 바꾸면 캐시(31일) 때문에 이전 그림이 보이므로 파일 이름도 바꿉니다.
 
 ## 사후 정리
 

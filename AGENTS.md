@@ -6,7 +6,7 @@
 
 - 세계 신화의 신·영웅·몬스터와 자료(조각·회화·유물 사진), 신화 속 유물을 보여 주는 세계 신화 도서관입니다.
 - 화면 축: 신화 도서관(공개 웹, 비밀 전시실 `/vault` 포함) · 어드민(같은 웹의 `/admin`)
-- 운영: https://ark-ryushin01.vercel.app/ · 어드민: `/admin`(데모 계정으로 둘러보기) · Storybook: `/storybook/index.html`
+- 운영: https://ark-ryushin01.ryushin01.workers.dev/ · 어드민: `/admin`(데모 계정으로 둘러보기) · Storybook: `/storybook/index.html`
 
 ## 2. 기술 스택과 구조
 
@@ -76,20 +76,20 @@
 
 ## 7. 배포·릴리스
 
-- Vercel 프로젝트 `ark`. `vercel.json`의 `git.deploymentEnabled`에서 main을 포함해 모든 브랜치의 Git 배포를 끄고, PR 미리보기도 없습니다.
-- main의 CI가 통과하면 `.github/workflows/release.yml`이 오래된 실행 거르기 → 운영 DB 마이그레이션 → 콘텐츠 반영(`scripts/seed-sync.mts`, 반영 기록 `release_state`와 한 트랜잭션) → Vercel 배포 훅 순서로 운영에 반영합니다. 실패하면 Release를 main에서 손으로 다시 실행합니다(`workflow_dispatch`). 코드에서 사라진 행은 운영 DB에서 지우지 않으므로 필요하면 마이그레이션으로 지웁니다.
+- 운영은 Cloudflare Workers(Worker `ark-ryushin01`, `@opennextjs/cloudflare`)입니다. 2026-12-06 Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 옮겼습니다. 공개 데모라 Supabase 값 없이 메모리 목업(시드)으로 돌고, 어드민은 데모 로그인만 됩니다(`ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없으면 공개 키로 demo 토큰만 인정). 배포는 이 Mac에서 `pnpm cf:deploy`(`wrangler login`이 되어 있어야 함)로 합니다. Workers 무료는 요청당 CPU 10ms·압축 3MB라 `.open-next` 번들이 3MB(gzip)를 넘지 않게 지킵니다. Vercel로 되돌리는 방법은 `docs/DEPLOYMENT.md`.
+- main의 CI가 통과하면 `.github/workflows/release.yml`이 오래된 실행 거르기 → 운영 DB 마이그레이션 → 콘텐츠 반영(`scripts/seed-sync.mts`, 반영 기록 `release_state`와 한 트랜잭션) 까지 운영 DB에 반영합니다(Vercel 배포 훅은 `if: false`로 꺼 둠, 화면 배포는 `pnpm cf:deploy`). 실패하면 Release를 main에서 손으로 다시 실행합니다(`workflow_dispatch`). 코드에서 사라진 행은 운영 DB에서 지우지 않으므로 필요하면 마이그레이션으로 지웁니다.
 - 데모: 어드민 로그인 화면의 **데모 계정으로 둘러보기**(저장은 서버에서 막힘). `ADMIN_PASSWORD`가 없으면 데모 로그인만 됩니다.
 - 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG의 해당 절.
 - 릴리스 뒤 백업 `bash ~/Documents/Archive/Backup/backup.sh`, 보관함 `Ark v1.0.0 고도화 계획.md`에 진행 기록, 소개가 바뀌면 프로필 `ryushin01/ryushin01` README 표 갱신.
 
 ## 8. 보안·주의사항
 
-- 비밀값·`.env.local`·`.env.prod-secrets`를 커밋하지 않습니다. 운영 값은 Vercel 환경 변수와 GitHub 비밀 값(`SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`)에만 둡니다.
+- 비밀값·`.env.local`·`.env.prod-secrets`를 커밋하지 않습니다. 운영 값은 Cloudflare·Vercel 환경 변수와 GitHub 비밀 값(`SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`)에만 둡니다.
 - 데모·미리보기에 운영 DB 쓰기나 유료 키를 넣지 않습니다. 미리보기에는 `ADMIN_PASSWORD`를 두지 않습니다.
 - 자료 이미지 저작권: 새 자료는 퍼블릭 도메인·CC0만 씁니다. 평면 작품은 작가 사망 1955년 이전(작가 불명이면 1900년 이전), 조각·유물 사진은 사진 자체의 라이선스를 확인합니다. 출처는 `commons-images.json`, README 출처, `docs/credits.md`에 모읍니다.
 - 영향 아카이브(`NEXT_PUBLIC_FEATURE_ARCHIVE`)의 작품 이미지는 저작권자가 있어 저장소에 넣지 않고, 확인하지 못한 작품은 `status: "draft"`로 둡니다.
 - 메이저 업데이트는 직접 합니다. TypeScript 6.0(typescript-eslint 지원 범위), ESLint 9, `@types/node` 22에 고정해 둡니다.
-- `next/image` 변형 폭(`next.config.ts`의 `imageSizes`·`deviceSizes`)이나 새 그림을 늘리면 Vercel 무료 플랜 이미지 최적화 한도(1.4.1의 402 문제)에 닿을 수 있으니, 배포 뒤 운영에서 그림이 나오는지 확인합니다(전시실 캔버스는 폭 384 변형을 씀).
+- 자료 그림은 `shared/lib/original-images.ts` 목록에 있으면 `/images/...` 정적 파일을 그대로 보냅니다(Cloudflare 정적 자산). 목록에 없는 새 그림은 `/_next/image` 최적화를 타므로(Vercel에서는 무료 한도 402 문제, Workers에서는 Images 바인딩 필요) 새 자료는 목록에 넣고 배포 뒤 운영에서 그림이 나오는지 확인합니다.
 - 같은 파일 이름으로 그림만 바꾸면 이미지 캐시(31일) 때문에 이전 그림이 보이므로 파일 이름도 바꿉니다.
 - 상태(CI·배포·릴리스·주소)는 명령 결과(`gh run`, `curl` 등)로 확인한 것만 말합니다.
 - 먼저 묻기: 새 런타임 의존성 추가, 빌드·배포 설정(`next.config.ts`, `vercel.json`, 워크플로) 변경, 운영 DB에서 행 지우기.
@@ -103,7 +103,7 @@
 - 허락을 묻지 않고 끝까지 진행한 뒤 결과를 한 번에 보고합니다. 비용·비밀값 생성·디자인 결정·되돌리기 어려운 일·다른 조직 저장소에 공개로 글 올리기는 진행 전에 보고하고 결정을 받습니다.
 - 사용자의 진행 중인 작업을 보호합니다. 로컬에 커밋하지 않은 변경이나 원격에 없는 브랜치가 있으면 `git worktree add`로 따로 작업하고 끝나면 지웁니다.
 - 기여자는 ryushin01만 남깁니다(커밋 작성자·`Co-Authored-By`·Actions·Dependabot 규칙은 6절).
-- Vercel은 Hobby 요금제로 계정 전체 하루 100회 배포 한도가 있습니다. 배포가 많은 날은 버전 단위로 묶고, 한도에 걸리면 병합·릴리스까지만 하고 다음 날 반영합니다. 사용자가 배포일을 정하면 그 전에는 PR만 올려 둡니다.
+- 배포는 지금 Cloudflare Workers(한도: 하루 요청 10만, 요청당 CPU 10ms)입니다. 사용자가 배포일을 정하면 그 전에는 PR만 올려 둡니다.
 - 공개 데모에 실제 DB 접속 정보·유료 API 키·로컬 `.env` 값을 넣지 않고, 데모 모드가 꺼지면 원래 동작이 그대로여야 합니다.
 - 병합 뒤 릴리스·백업·보관함 기록·프로필 README 갱신은 7절을 따릅니다.
 - 다른 세션에 보내는 공지는 ryushin01 그룹 세션에만 보냅니다.

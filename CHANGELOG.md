@@ -1,5 +1,14 @@
 # 버전 기록
 
+## 1.8.11 - 2026-12-06
+
+- 변경: 운영 호스팅을 Vercel에서 Cloudflare Workers로 옮김. 까닭은 Vercel 팀 `ryushin0s-projects`(Hobby)가 무료 사용량(Fluid Active CPU 4시간) 초과로 2027-01-05까지 일시 중지되어 모든 주소가 402를 냈기 때문. 새 운영 주소는 https://ark-ryushin01.ryushin01.workers.dev/ (Worker `ark-ryushin01`). 옛 `*.vercel.app` 주소는 사이트 주소(메타·OG·sitemap·robots·피드)와 문서에서 바꿈
+- 추가: `@opennextjs/cloudflare`·`wrangler`(개발 의존성), `wrangler.jsonc`, `open-next.config.ts`, `pnpm cf:build`·`cf:preview`·`cf:deploy`. 배포는 이 Mac에서 `pnpm cf:deploy`(GitHub Actions로는 하지 않음). 무료 요금제(요청당 CPU 10ms, 압축 3MB)에 맞춰 KV·R2 없이 미리 그린 페이지를 정적 자산에서 읽음. `public/_headers`에 Storybook 보안 헤더
+- 변경: 공개 데모는 Supabase·어드민 비밀번호 없이 메모리 목업(시드)으로 돎. `ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없는 운영에서는 공개된 데모 전용 키로 demo 세션만 인정하고 admin 토큰은 거부해, 데모 로그인이 되면서 저장 권한은 열리지 않음. 둘 중 하나라도 있으면 이전과 같음
+- 수정: `sharp`를 이미지를 올릴 때만 불러오게 바꿈. 맨 위에서 불러오면 sharp 네이티브 모듈이 없는 Workers에서 같은 묶음의 데모 로그인 Server Action까지 실패함. 서버 모드 동작은 그대로
+- 변경: `vercel.json`을 지움(Git 배포 끄기·일 크론). Release 워크플로의 Vercel 배포 훅 단계는 `if: false`로 꺼 두고, 운영 DB 마이그레이션·콘텐츠 반영은 그대로 돎. `upgrade-insecure-requests`는 `UPGRADE_INSECURE_REQUESTS=1`(cf:build)일 때만 붙임
+- 문서: README·AGENTS.md·`docs/`의 배포·런북·연동·API·개발 설명을 Cloudflare 기준으로 고치고, `docs/DEPLOYMENT.md`에 Vercel로 되돌리는 방법(마지막 Vercel 판 태그 `v1.8.10`)을 적음
+
 ## 1.8.10 - 2026-12-05
 
 - 추가: `pnpm analyze`(번들 분석). Turbopack 빌드에는 `@next/bundle-analyzer`(webpack 전용)가 맞지 않아 Next.js 내장 `next analyze`를 씀. 빌드 결과·번들은 바뀌지 않음

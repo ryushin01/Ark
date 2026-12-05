@@ -1,11 +1,14 @@
 {
   "name": "ark",
-  "version": "1.8.10",
+  "version": "1.8.11",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "pnpm run build-storybook && next build",
     "start": "next start",
+    "cf:build": "UPGRADE_INSECURE_REQUESTS=1 opennextjs-cloudflare build",
+    "cf:preview": "pnpm cf:build && wrangler dev",
+    "cf:deploy": "pnpm cf:build && wrangler deploy",
     "lint": "eslint . --max-warnings 0",
     "lint:fsd": "steiger ./src",
     "lint:css": "stylelint \"**/*.css\"",
@@ -67,6 +70,7 @@
     "@axe-core/playwright": "^4.14.0",
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@lhci/cli": "^0.16.0",
+    "@opennextjs/cloudflare": "1.20.20",
     "@playwright/test": "1.65.0",
     "@size-limit/file": "^14.3.0",
     "@storybook/addon-a11y": "10.6.6",
@@ -107,7 +111,8 @@
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "vite": "^8.3.6",
-    "vitest": "5.1.0"
+    "vitest": "5.1.0",
+    "wrangler": "4.161.0"
   },
   "packageManager": "pnpm@12.16.1",
   "lint-staged": {

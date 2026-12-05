@@ -1,7 +1,7 @@
 name: Release
 
-# main의 CI가 통과하면 운영 DB를 먼저 맞추고 나서 Vercel 운영 배포를 부릅니다.
-# 순서: 마이그레이션 → 코드에서 바뀐 콘텐츠 반영(+반영 기록, 한 트랜잭션) → Vercel 배포 훅
+# main의 CI가 통과하면 운영 DB를 맞춥니다. 운영 화면은 Cloudflare Workers(`pnpm cf:deploy`, 이 Mac에서 직접)로 올리므로 Vercel 배포 훅은 꺼 두었습니다.
+# 순서: 마이그레이션 → 코드에서 바뀐 콘텐츠 반영(+반영 기록, 한 트랜잭션) → (꺼 둔) Vercel 배포 훅
 # 새 테이블·새 데이터를 쓰는 화면을 미리 그리는 빌드가 빈 DB를 읽어 실패하지 않게 합니다.
 on:
   workflow_run:
@@ -106,8 +106,9 @@ jobs:
 
       # 배포 훅은 커밋이 아니라 main 브랜치에 묶여 있어 main의 최신 커밋을 배포합니다.
       # main이 이미 다음 커밋으로 넘어갔으면, 그 커밋은 아직 마이그레이션 전일 수 있으므로 배포를 그 커밋의 실행에 맡깁니다.
+      # 2026-12-06 Vercel 팀 일시 중지로 꺼 두었습니다. Vercel로 되돌리면 `if: false`를 지웁니다. (docs/DEPLOYMENT.md의 "되돌리는 방법")
       - name: Deploy (Vercel deploy hook)
-        if: steps.stale.outputs.skip == 'false'
+        if: false && steps.stale.outputs.skip == 'false'
         run: |
           MAIN=$(git ls-remote origin refs/heads/main | cut -f1)
           if [ "$MAIN" != "$(git rev-parse HEAD)" ]; then

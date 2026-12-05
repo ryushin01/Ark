@@ -11,7 +11,7 @@ const isDev = process.env.NODE_ENV === "development";
  *   Next.js의 인라인 스크립트·스타일 때문에 'unsafe-inline'이 필요합니다. 외부 스크립트는 막습니다.
  * - 이미지는 Next.js 이미지 최적화(/_next/image, 같은 출처)를 거치므로 img-src는 같은 출처와 data:만 엽니다.
  * - frame-ancestors 'none', X-Frame-Options: 다른 사이트가 어드민을 프레임으로 끼워 넣지 못하게 합니다.
- * - upgrade-insecure-requests는 Vercel 배포에서만 씁니다. (로컬 http 서버의 요청을 https로 바꾸지 않도록)
+ * - upgrade-insecure-requests는 Cloudflare 배포(pnpm cf:build가 UPGRADE_INSECURE_REQUESTS=1을 줌)에서만 씁니다. (로컬 http 서버의 요청을 https로 바꾸지 않도록)
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -24,7 +24,7 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
+  ...(process.env.UPGRADE_INSECURE_REQUESTS ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
@@ -96,7 +96,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowLocalIP: usesLocalSupabase,
   },
   experimental: {
-    // 어드민 이미지 업로드 (최대 4MB) + 폼 값. Vercel 함수 본문 한도 4.5MB에 맞춥니다.
+    // 어드민 이미지 업로드 (최대 4MB) + 폼 값.
     serverActions: { bodySizeLimit: "4.5mb" },
   },
 };

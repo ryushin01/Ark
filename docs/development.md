@@ -152,13 +152,13 @@
 
 각 엔티티의 `api/table.ts`는 `createRepository`(`shared/api`)로 저장소를 만듭니다. `SUPABASE_URL`과 `SUPABASE_SECRET_KEY`가 있으면 Supabase 테이블을, 없으면 메모리 목업 테이블을 씁니다. 목업은 서버를 다시 시작하면 시드로 돌아갑니다.
 
-| 항목           | 내용                                                                                                                                                                                                 |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 스키마         | `supabase/migrations/`. `pantheons`, `figures`, `exhibits`, `works`. 계열의 대표 자료는 지연 외래 키입니다.                                                                                          |
-| RLS            | 누구나 읽기(작품은 공개 상태만). 쓰기 정책이 없으므로 공개 키로는 쓸 수 없습니다. 서버는 secret key로 쓰고, 그 전에 앱의 어드민 세션을 확인합니다.                                                   |
-| Storage        | 공개 버킷 `images`. 업로드는 sharp로 긴 변 1600px JPEG로 줄여 `exhibits/`, `works/`에 올립니다. 4MB까지 받습니다(Vercel 함수 본문 한도 4.5MB). 자료를 지우거나 이미지를 바꾸면 이전 파일도 지웁니다. |
-| 시드           | `pnpm db:seed:generate`가 목업 데이터로 `supabase/seed.sql`을 만들고, `supabase db push --remote --include-seed`로 넣습니다. 시드 이미지는 앱의 `/images/exhibits/`에 있습니다.                      |
-| 일시 정지 방지 | 무료 프로젝트는 7일 동안 요청이 없으면 멈춥니다. Vercel Cron(`vercel.json`)이 매일 `/api/keep-alive`를 부릅니다.                                                                                     |
+| 항목           | 내용                                                                                                                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 스키마         | `supabase/migrations/`. `pantheons`, `figures`, `exhibits`, `works`. 계열의 대표 자료는 지연 외래 키입니다.                                                                                                    |
+| RLS            | 누구나 읽기(작품은 공개 상태만). 쓰기 정책이 없으므로 공개 키로는 쓸 수 없습니다. 서버는 secret key로 쓰고, 그 전에 앱의 어드민 세션을 확인합니다.                                                             |
+| Storage        | 공개 버킷 `images`. 업로드는 sharp로 긴 변 1600px JPEG로 줄여 `exhibits/`, `works/`에 올립니다. 4MB까지 받습니다(Vercel 함수 본문 한도 4.5MB). 자료를 지우거나 이미지를 바꾸면 이전 파일도 지웁니다.           |
+| 시드           | `pnpm db:seed:generate`가 목업 데이터로 `supabase/seed.sql`을 만들고, `supabase db push --remote --include-seed`로 넣습니다. 시드 이미지는 앱의 `/images/exhibits/`에 있습니다.                                |
+| 일시 정지 방지 | 무료 프로젝트는 7일 동안 요청이 없으면 멈춥니다. Vercel Cron(`vercel.json`, v1.8.10 이전·Vercel로 되돌릴 때)이 매일 `/api/keep-alive`를 부릅니다. Cloudflare 데모 배포는 Supabase를 쓰지 않아 크론이 없습니다. |
 
 ### 이미지 변환
 
@@ -212,7 +212,7 @@ Supabase 클라이언트는 요청마다 5초 시간 제한을 둡니다(`shared
 
 `pnpm build`는 Storybook을 먼저 `public/storybook`에 빌드한 뒤 앱을 빌드합니다. 그래서 디자인 시스템이 앱과 같은 주소의 `/storybook`에 함께 배포되고, 공개 사이트 바닥글의 **디자인 시스템(Storybook)** 링크로 들어갑니다.
 
-- 정적 파일이라 폴더 주소로는 열리지 않아 `/storybook`을 `/storybook/index.html`로 보냅니다(`next.config.ts`의 `redirects`).
+- 정적 파일이라 폴더 주소로는 열리지 않아 `/storybook`을 `/storybook/index.html`로 보냅니다(`next.config.ts`의 `redirects`). Cloudflare 정적 자산은 `index.html` 주소를 폴더 주소(`/storybook/`)로 되돌려 열어 줍니다. Storybook의 보안 헤더는 `public/_headers`에 있습니다.
 - 이때 `pnpm build-storybook`(앱 빌드가 먼저 부르는 스크립트)으로 빌드할 때는 `public` 폴더를 복사하지 않습니다. 같은 주소에서 열리므로 스토리의 `/images`는 앱의 파일을 그대로 씁니다(결과물 약 50MB → 20MB).
 - 개발 서버(`pnpm dev`)에는 빌드 결과물이 없어 바닥글 링크가 Storybook 개발 서버(`http://localhost:6006`)로 갑니다.
 - Paseo처럼 프로젝트 아이콘을 자동으로 찾는 도구는 `src/`를 보지 않고 `public/`을 하위 폴더까지 뒤지므로, `public/` 바로 아래에 아이콘이 없으면 `public/storybook/favicon.svg`(Storybook 로고)를 고를 수 있습니다(예전에는 이름순으로 앞선 `public/brand/logo.png` 덕분에 피했지만, 1.2.0에서 로고를 인라인 SVG로 바꾸며 그 파일을 지웠음). 그래서 `public/` 바로 아래에 사이트 아이콘과 같은 `favicon.png`를 둡니다(사이트는 쓰지 않음). 사이트 아이콘은 `src/app`의 `icon.svg`·`favicon.ico`·`apple-icon.png`이고, 그 가운데 PNG이면서 밝은·어두운 바탕 모두에서 보이는 `apple-icon.png`(종이색 바탕의 A)를 복사합니다. 아이콘을 바꾸면 함께 복사하고, `src/app/public-favicon.test.ts`가 두 파일이 같은지 확인합니다.
@@ -358,11 +358,11 @@ PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3333/ PW_TEST_CONNECT_EXPOSE_NETWORK=
 - 쓰는 함수만 `sentry.ts`에서 다시 내보내 약 31 kB(gzip)로 받습니다. 오류 화면(`_pages/error`, `_pages/admin-error`)에서 잡은 오류도 `reportError`로 보냅니다. 모듈 전체를 불러오면 리플레이·피드백까지 들어가 140 kB가 됩니다.
 - 브라우저는 Sentry로 바로 보내지 않고 같은 출처의 터널 `/api/monitoring`으로 보냅니다(`tunnel`). 서버가 받아 Sentry로 넘기므로 CSP는 `connect-src 'self'` 그대로이고, 광고 차단기에도 덜 막힙니다. 터널은 우리 DSN으로 가는 envelope(200KB 이하)만 넘기고, 다른 DSN이면 400으로 거절해 아무 프로젝트로나 보내 주는 중계기가 되지 않습니다. DSN이 없으면 404입니다.
 - 서버 오류(서버 컴포넌트, Route Handler, Server Action, proxy)는 `src/instrumentation.ts`의 `onRequestError`가 envelope을 직접 만들어 보냅니다(`@sentry/nextjs` 없이 fetch 한 번). 경로(쿼리 문자열 제외), 메서드, 라우트 파일, 오류 이름·메시지·스택, `digest`만 보내고 요청 헤더·쿠키는 보내지 않습니다.
-- Sentry 무료(Developer) 플랜으로 충분합니다. 운영에서 켜려면 Sentry 프로젝트(플랫폼 Next.js)를 만들고 DSN을 Vercel 운영 환경 변수 `NEXT_PUBLIC_SENTRY_DSN`에 넣은 뒤 다시 배포합니다(`NEXT_PUBLIC_`은 빌드 때 들어감).
+- Sentry 무료(Developer) 플랜으로 충분합니다. 운영에서 켜려면 Sentry 프로젝트(플랫폼 Next.js)를 만들고 DSN을 운영 환경 변수(Cloudflare는 `pnpm cf:deploy`를 돌리는 셸의 환경 변수, Vercel은 프로젝트 환경 변수) `NEXT_PUBLIC_SENTRY_DSN`에 넣은 뒤 다시 배포합니다(`NEXT_PUBLIC_`은 빌드 때 들어감).
 
 ## 운영 배포
 
-main에 푸시해도 Vercel이 바로 배포하지 않습니다(`vercel.json`의 `git.deploymentEnabled`에서 main도 끔). 대신 main의 CI가 통과하면 `.github/workflows/release.yml`이 다음 순서로 운영에 반영합니다. 새 테이블·새 데이터를 미리 그리는 빌드가 빈 DB를 읽어 실패하던 문제(`generateStaticParams`가 빈 목록)와, 합친 직후 손으로 시드를 넣어야 하던 일을 없앴습니다.
+2026-12-06부터 화면은 Cloudflare Workers에 이 Mac에서 `pnpm cf:deploy`로 올립니다(`docs/DEPLOYMENT.md`). 아래 Release 워크플로의 Vercel 배포 훅(4단계)은 Vercel 팀 일시 중지로 `if: false`로 꺼 두었고, 마이그레이션·콘텐츠 반영만 돕니다. Vercel일 때는 main에 푸시해도 Vercel이 바로 배포하지 않았습니다(`vercel.json`의 `git.deploymentEnabled`에서 main도 끔). main의 CI가 통과하면 `.github/workflows/release.yml`이 다음 순서로 운영에 반영합니다. 새 테이블·새 데이터를 미리 그리는 빌드가 빈 DB를 읽어 실패하던 문제(`generateStaticParams`가 빈 목록)와, 합친 직후 손으로 시드를 넣어야 하던 일을 없앴습니다.
 
 1. **오래된 실행 거르기:** 운영 DB의 반영 기록(`release_state`)이 이번 커밋의 조상이 아니면(CI가 늦게 끝난 오래된 커밋) 운영을 되돌리지 않도록 아무것도 하지 않습니다.
 2. **마이그레이션:** `supabase db push --remote=<운영 DB 주소>`

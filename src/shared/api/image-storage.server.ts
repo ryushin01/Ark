@@ -1,7 +1,7 @@
-import sharp, { type OutputInfo } from "sharp";
-
 import { describeUploadProblem } from "../config";
 import { getSupabase } from "./supabase.server";
+
+import type { OutputInfo } from "sharp";
 
 import "server-only";
 
@@ -30,6 +30,9 @@ export async function uploadImage(file: File, path: string): Promise<UploadResul
 
   let output: { data: Buffer; info: OutputInfo };
   try {
+    // sharp는 올릴 때만 불러옵니다. Cloudflare Workers에는 sharp 네이티브 모듈이 없어, 맨 위에서 불러오면
+    // 같은 묶음의 다른 Server Action(데모 로그인 등)까지 실패합니다.
+    const { default: sharp } = await import("sharp");
     output = await sharp(Buffer.from(await file.arrayBuffer()))
       .rotate()
       .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })

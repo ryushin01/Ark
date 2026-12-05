@@ -1,0 +1,8 @@
+# Cloudflare 정적 자산(Storybook 빌드 결과)에 붙는 응답 헤더입니다. 나머지 화면의 헤더는 next.config.ts의 headers()가 Worker 응답에 붙입니다.
+# next.config.ts의 storybookHeaders와 같은 값을 유지합니다.
+/storybook/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
