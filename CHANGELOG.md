@@ -1,5 +1,9 @@
 # 버전 기록
 
+## 1.8.10 - 2026-12-05
+
+- 추가: `pnpm analyze`(번들 분석). Turbopack 빌드에는 `@next/bundle-analyzer`(webpack 전용)가 맞지 않아 Next.js 내장 `next analyze`를 씀. 빌드 결과·번들은 바뀌지 않음
+
 ## 1.8.9 - 2026-12-05
 
 - 추가: Stylelint(`stylelint-config-standard`)와 `pnpm lint:css`. 커밋 전 검사(lint-staged)와 `pnpm check static`(CI)에 포함. CSS 모듈 camelCase 클래스와 `:global()`은 허용하고, 선택자 순서를 바꿔야 하는 `no-descending-specificity`는 끔
