@@ -1,6 +1,6 @@
 {
   "name": "ark",
-  "version": "1.8.9",
+  "version": "1.8.10",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -19,6 +19,7 @@
     "test:coverage": "vitest run --project unit --coverage",
     "coverage:summary": "node scripts/coverage-summary.mjs",
     "check": "node scripts/check.mjs",
+    "analyze": "next analyze",
     "test:storybook": "vitest run --project storybook",
     "test:e2e": "playwright test --project=chromium --project=admin --project=offline",
     "test:e2e:offline": "playwright test --project=offline",

@@ -1,7 +1,7 @@
 # Ark - 세계 신화 도서관
 
 [![CI](https://github.com/ryushin01/Ark/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/Ark/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.8.9-8a4a1f)
+![version](https://img.shields.io/badge/version-1.8.10-8a4a1f)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 다섯 대륙 여러 문명권의 51개 신화·전설 계열에서 신과 영웅, 몬스터 475명을 조각상, 회화, 유물, 사진 자료 561점으로 살펴보고, 신화 속 유물 152점을 비밀 전시실에 모은 세계 신화 도서관입니다.
@@ -102,6 +102,7 @@ pnpm dev                     # http://localhost:3000, 어드민은 /admin
 | `pnpm test:visual`                       | 주요 화면·스토리 시각 회귀 (Linux 기준 이미지, 먼저 `build` 필요)          |
 | `pnpm test:vitals`                       | 무거운 화면의 LCP·CLS·INP 검사 (먼저 `build` 필요)                         |
 | `pnpm size` / `pnpm lhci`                | 번들 크기 예산 / Lighthouse 점수 기준 검사 (먼저 `build` 필요)             |
+| `pnpm analyze`                           | 번들 분석 화면(Turbopack `next analyze`, 빌드 결과물은 만들지 않음)        |
 | `pnpm load:local-db`                     | 로컬 Supabase 읽기 부하 측정 (로컬 주소에서만 돎)                          |
 | `pnpm test:e2e:local-db`                 | 이미지 업로드 E2E (로컬 Supabase 필요)                                     |
 | `pnpm db:push` / `pnpm db:seed:generate` | Supabase 마이그레이션 적용 / 시드 SQL 만들기                               |
