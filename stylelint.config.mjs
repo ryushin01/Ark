@@ -12,6 +12,8 @@ const config = {
   ignoreFiles: [
     "**/node_modules/**",
     ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
     "public/storybook/**",
     "storybook-static/**",
     "coverage/**",

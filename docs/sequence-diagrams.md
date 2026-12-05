@@ -125,4 +125,4 @@ sequenceDiagram
     end
 ```
 
-매일 03:00(UTC)에는 Vercel Cron이 `/api/keep-alive`를 불러 무료 Supabase 프로젝트가 잠들지 않게 합니다.
+(Vercel 운영일 때) 매일 03:00(UTC)에는 Vercel Cron이 `/api/keep-alive`를 불러 무료 Supabase 프로젝트가 잠들지 않게 합니다.

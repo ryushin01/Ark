@@ -32,10 +32,21 @@ describe("admin session", () => {
     expect(await verifySessionToken(token, null, 1)).toBeNull();
   });
 
-  it("운영 환경에서 키를 설정하지 않으면 null입니다", () => {
-    expect(getSessionSecret({ NODE_ENV: "production" })).toBeNull();
+  it("운영 환경에서 비밀번호만 있고 키가 없으면 null입니다", () => {
+    expect(getSessionSecret({ NODE_ENV: "production", ADMIN_PASSWORD: "pw" })).toBeNull();
     expect(getSessionSecret({ NODE_ENV: "development" })).toBeTruthy();
     expect(getSessionSecret({ NODE_ENV: "production", ADMIN_SESSION_SECRET: "x" })).toBe("x");
+  });
+
+  it("키와 비밀번호가 모두 없는 운영(데모 전용)은 공개 키로 demo 토큰만 인정합니다", async () => {
+    const secret = getSessionSecret({ NODE_ENV: "production" });
+    expect(secret).toBeTruthy();
+    // NODE_ENV가 비어 있어도 같은 키여야 합니다. (Workers proxy 번들)
+    expect(getSessionSecret({})).toBe(secret);
+    const demo = await createSessionToken("demo", secret as string, 1000);
+    expect(await verifySessionToken(demo, secret, 2000)).toMatchObject({ role: "demo" });
+    const forged = await createSessionToken("admin", secret as string, 1000);
+    expect(await verifySessionToken(forged, secret, 2000)).toBeNull();
   });
 
   it("관리자 비밀번호를 바꾸면 이전에 발급한 세션이 끊깁니다", async () => {

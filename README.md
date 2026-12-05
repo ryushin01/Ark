@@ -1,12 +1,12 @@
 # Ark - 세계 신화 도서관
 
 [![CI](https://github.com/ryushin01/Ark/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/Ark/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.8.10-8a4a1f)
+![version](https://img.shields.io/badge/version-1.8.11-8a4a1f)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 다섯 대륙 여러 문명권의 51개 신화·전설 계열에서 신과 영웅, 몬스터 475명을 조각상, 회화, 유물, 사진 자료 561점으로 살펴보고, 신화 속 유물 152점을 비밀 전시실에 모은 세계 신화 도서관입니다.
 
-**[데모 바로 보기](https://ark-ryushin01.vercel.app/)** · 어드민은 [/admin](https://ark-ryushin01.vercel.app/admin)에서 **데모 계정으로 둘러보기**를 누르면 됩니다. · **[디자인 시스템(Storybook)](https://ark-ryushin01.vercel.app/storybook/index.html)**
+**[데모 바로 보기](https://ark-ryushin01.ryushin01.workers.dev/)** · 어드민은 [/admin](https://ark-ryushin01.ryushin01.workers.dev/admin)에서 **데모 계정으로 둘러보기**를 누르면 됩니다. · **[디자인 시스템(Storybook)](https://ark-ryushin01.ryushin01.workers.dev/storybook/index.html)**
 
 > **프로젝트 상태:** 실제 서비스 런칭을 가정해 다듬은 **v1.0.0 포트폴리오 프로젝트**입니다. 데이터와 업로드 이미지는 Supabase(Postgres, Storage)에 저장하고, 환경 변수가 없으면 메모리 목업으로 동작합니다. 자료 이미지는 모두 Wikimedia Commons의 퍼블릭 도메인·CC 라이선스 자료이며, 저작자와 라이선스는 아래 [출처](#출처)에 모았습니다.
 
@@ -52,7 +52,7 @@
 | 어드민        | 계열·신·자료·유물·작품·계보 관리와 이미지 업로드(Radix Themes, 밝은 회색 종이와 큰 세리프 제목의 도록 같은 화면). 관리자 비밀번호로 로그인하면 저장할 수 있고, 데모 계정은 둘러보기만 합니다. 저장하면 공개 화면에 바로 반영됩니다.                                                                                                                                              |
 | 영향 아카이브 | 신화의 영향을 받은 게임·애니메이션·소설을 스와이프 갤러리로 보여 줍니다. 작품 이미지의 저작권을 확인하기 전까지 기능 플래그로 숨겨 둡니다.                                                                                                                                                                                                                                       |
 
-**소식 피드:** 새 버전 소식(변경 기록)을 RSS 2.0으로 냅니다. 주소는 `/feed.xml`이고(운영 https://ark-ryushin01.vercel.app/feed.xml), 모든 화면의 `<head>`에 자동 발견 링크가 들어 있어 피드 리더에 사이트 주소만 넣어도 찾습니다. 최근 30개 릴리스를 싣고, 빌드할 때 한 번 만들어 정적으로 내보내므로 오프라인으로 빌드·실행해도 같습니다.
+**소식 피드:** 새 버전 소식(변경 기록)을 RSS 2.0으로 냅니다. 주소는 `/feed.xml`이고(운영 https://ark-ryushin01.ryushin01.workers.dev/feed.xml), 모든 화면의 `<head>`에 자동 발견 링크가 들어 있어 피드 리더에 사이트 주소만 넣어도 찾습니다. 최근 30개 릴리스를 싣고, 빌드할 때 한 번 만들어 정적으로 내보내므로 오프라인으로 빌드·실행해도 같습니다.
 
 화면을 옮길 때는 계층을 따라 들어가면 새 화면이 옆에서 밀려 들어오고(drill), 같은 깊이는 겹쳐 바뀝니다(fade). 모든 등장 애니메이션과 화면 전환은 동작 줄이기를 켜거나 세로 띠의 움직임 설정을 끄면 멈추고, 자바스크립트가 없어도 내용이 보입니다.
 
@@ -69,7 +69,7 @@
 | 어드민      | Radix Themes, Server Actions, zod, sharp(이미지 줄이기)                                                                                                                                                                    |
 | 품질        | ESLint(import 정렬, FSD 계층 규칙), Steiger(FSD 구조), Prettier, husky + lint-staged, Vitest + React Testing Library, Storybook 스토리 테스트(axe), Playwright E2E(axe), eslint-plugin-jsx-a11y, size-limit, Lighthouse CI |
 | 모니터링    | Sentry(DSN이 있을 때만, 같은 출처 터널과 서버 오류 수집), web-vitals                                                                                                                                                       |
-| 데이터·배포 | Supabase (Postgres, RLS, Storage), Vercel Cron(무료 프로젝트 깨우기), GitHub Actions 운영 반영(마이그레이션 → 콘텐츠 → 배포)                                                                                               |
+| 데이터·배포 | Supabase (Postgres, RLS, Storage), Cloudflare Workers(`@opennextjs/cloudflare`, 공개 데모), GitHub Actions 운영 DB 반영(마이그레이션 → 콘텐츠)                                                                             |
 | 문서        | Storybook 10 (`@storybook/nextjs-vite`)                                                                                                                                                                                    |
 
 ## 시작하기
