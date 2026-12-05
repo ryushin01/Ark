@@ -12,7 +12,7 @@
     overflow: clip;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .hero {
         min-height: 100dvh;
     }
@@ -36,8 +36,8 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse 80% 70% at 50% 50%, transparent 30%, rgb(0 0 0 / 0.45)),
-        linear-gradient(rgb(0 0 0 / 0.25), transparent 30%);
+        radial-gradient(ellipse 80% 70% at 50% 50%, transparent 30%, rgb(0 0 0 / 45%)),
+        linear-gradient(rgb(0 0 0 / 25%), transparent 30%);
     content: "";
 }
 
@@ -63,6 +63,7 @@
 
 .grid {
     --panel: min(92vw, 30rem);
+
     display: grid;
     grid-template-areas:
         "identity"
@@ -144,7 +145,7 @@
     aspect-ratio: 1;
     margin: 0;
     background: radial-gradient(ellipse 70% 60% at 50% 40%, #3a3b3e, #232427);
-    box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.45);
+    box-shadow: 0 2rem 4rem rgb(0 0 0 / 45%);
 }
 
 .panelImage {
@@ -167,7 +168,7 @@
     font-weight: 900;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 1px rgb(243 234 215 / 0.45);
+    -webkit-text-stroke: 1px rgb(243 234 215 / 45%);
 }
 
 .player {
@@ -226,15 +227,16 @@
     color: var(--vault-cream);
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
     .grid {
         --panel: min(32vw, 60dvh);
-        grid-template-columns: minmax(0, 1fr) var(--panel) minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto;
-        grid-template-areas:
-            "identity panel player"
-            ". panel story"
-            "origins panel story";
+
+        grid-template:
+            "identity panel player" auto ". panel story" 1fr "origins panel story" auto / minmax(
+                0,
+                1fr
+            )
+            var(--panel) minmax(0, 1fr);
         gap: 0 1.9vw;
         padding-block: 4vh 7vh;
     }

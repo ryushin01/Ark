@@ -59,6 +59,7 @@
     font-size: 44cqh;
     line-height: 1;
     color: transparent;
+
     /* currentColor는 위의 transparent가 되므로 글자색 토큰을 씁니다. (어두운 면에서는 종이색) */
     -webkit-text-stroke: 1px var(--page-fg);
     opacity: 0.5;
@@ -93,7 +94,7 @@
     font-size: var(--text-sm);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }

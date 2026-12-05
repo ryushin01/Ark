@@ -57,7 +57,7 @@
     text-underline-offset: 0.2em;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .bottom {
         grid-template-columns: 1fr 1fr 1fr;
     }

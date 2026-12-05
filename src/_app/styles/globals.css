@@ -8,9 +8,9 @@
  * - 손글씨 주석: Nanum Pen Script. 주석에 쓰는 글자만 담은 작은 파일입니다.
  *   주석 문구에 새 글자가 들어가면 파일을 다시 만듭니다. (docs/development.md)
  */
-@import "@fontsource/cinzel/600.css";
-@import "@fontsource/courier-prime/400.css";
-@import "./fonts/batang.css";
+@import url("@fontsource/cinzel/600.css");
+@import url("@fontsource/courier-prime/400.css");
+@import url("./fonts/batang.css");
 
 @font-face {
     font-family: "Nanum Pen Notes";
@@ -27,12 +27,10 @@
 :root {
     --paper: #f9f9f9;
     --ink: #131313;
-    --rule: rgb(19 19 19 / 0.14);
-
+    --rule: rgb(19 19 19 / 14%);
     --page-bg: var(--paper);
     --page-fg: var(--ink);
-    --image-placeholder: rgb(19 19 19 / 0.06);
-
+    --image-placeholder: rgb(19 19 19 / 6%);
     --ease-magic: cubic-bezier(0.33, 0, 0, 1);
     --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
     --ease-quart: cubic-bezier(0.41, 0.35, 0.2, 1);
@@ -40,11 +38,9 @@
     /* 세로 띠: 터치 대상 44px을 지키는 폭과 화면 가장자리 여백 */
     --rail: 2.75rem;
     --rail-inset: 0.625rem;
-
     --gutter: 1rem;
     --grid-gap: 1.25rem;
     --header-height: 3.25rem;
-
     --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-lg: 1.125rem;
@@ -68,7 +64,7 @@
     --font-hand: "Nanum Pen Notes", "Nanum Pen Script", "Apple Chancery", cursive;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     :root {
         --gutter: calc(var(--rail) + var(--rail-inset) + 1rem);
         --header-height: 0.5rem;
@@ -79,8 +75,8 @@
 .theme-dark {
     --page-bg: var(--ink);
     --page-fg: var(--paper);
-    --rule: rgb(249 249 249 / 0.16);
-    --image-placeholder: rgb(255 255 255 / 0.1);
+    --rule: rgb(249 249 249 / 16%);
+    --image-placeholder: rgb(255 255 255 / 10%);
 }
 
 *,
@@ -97,7 +93,7 @@ html {
     text-size-adjust: 100%;
 }
 
-@media (min-width: 1700px) {
+@media (width >= 1700px) {
     html {
         font-size: clamp(18px, 1.1765vw - 0.5882px, 22px);
     }
@@ -113,6 +109,7 @@ body {
     line-height: 1.55;
     letter-spacing: 0;
     word-break: keep-all;
+
     /* 굵기가 하나뿐인 글꼴을 브라우저가 억지로 굵게 그리지 않게 합니다. */
     font-synthesis: none;
     overflow-wrap: anywhere;
@@ -162,7 +159,7 @@ h3 {
 
 /* 키보드 초점은 항상 보이게 합니다. (KWCAG 6.1.2) */
 :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid currentcolor;
     outline-offset: 3px;
 }
 

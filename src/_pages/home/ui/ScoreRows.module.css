@@ -87,7 +87,7 @@
     object-fit: cover;
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
     .list > li {
         contain-intrinsic-block-size: auto 5.5rem;
     }
@@ -106,6 +106,7 @@
     .film {
         grid-column: auto;
         height: 5.5rem;
+
         /* 오래된 계열은 왼쪽, 최근 기록은 오른쪽으로 놓습니다. */
         padding-inline-start: calc(var(--offset) * 42%);
     }
