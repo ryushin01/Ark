@@ -1,0 +1,139 @@
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 2rem;
+}
+
+.tab {
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border: 1px solid currentcolor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-base);
+    cursor: pointer;
+    transition:
+        background-color 0.3s var(--ease-quart),
+        color 0.3s var(--ease-quart);
+}
+
+.tab[aria-pressed="true"] {
+    background: var(--page-fg);
+    color: var(--page-bg);
+}
+
+.tab:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 3px;
+}
+
+.panel {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 8rem;
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+.panelTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-5xl);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.archetype {
+    max-width: 44ch;
+    font-size: var(--text-2xl);
+    line-height: 1.3;
+}
+
+.cards {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid currentcolor;
+}
+
+.tradition {
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+}
+
+.episode {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+}
+
+.summary {
+    font-size: var(--text-base);
+    line-height: 1.6;
+}
+
+.figures,
+.sources {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.label {
+    font-weight: 700;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.compare {
+    display: grid;
+    gap: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid currentcolor;
+}
+
+.compareTitle {
+    padding-bottom: 0.75rem;
+    font-size: var(--text-lg);
+}
+
+.compareList {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.5;
+}
+
+@media (width >= 900px) {
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .compare {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .title {
+        font-size: 6rem;
+    }
+}
