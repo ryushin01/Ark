@@ -1,0 +1,21 @@
+.header {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: calc(var(--header-height) + 4rem) 4rem;
+}
+
+.eyebrow {
+    font-size: var(--text-sm);
+}
+
+.title {
+    font-size: 3.75rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.lead {
+    max-width: 40ch;
+    font-size: var(--text-lg);
+    line-height: 1.4;
+}
