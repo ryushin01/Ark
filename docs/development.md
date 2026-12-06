@@ -358,11 +358,11 @@ PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3333/ PW_TEST_CONNECT_EXPOSE_NETWORK=
 - 쓰는 함수만 `sentry.ts`에서 다시 내보내 약 31 kB(gzip)로 받습니다. 오류 화면(`_pages/error`, `_pages/admin-error`)에서 잡은 오류도 `reportError`로 보냅니다. 모듈 전체를 불러오면 리플레이·피드백까지 들어가 140 kB가 됩니다.
 - 브라우저는 Sentry로 바로 보내지 않고 같은 출처의 터널 `/api/monitoring`으로 보냅니다(`tunnel`). 서버가 받아 Sentry로 넘기므로 CSP는 `connect-src 'self'` 그대로이고, 광고 차단기에도 덜 막힙니다. 터널은 우리 DSN으로 가는 envelope(200KB 이하)만 넘기고, 다른 DSN이면 400으로 거절해 아무 프로젝트로나 보내 주는 중계기가 되지 않습니다. DSN이 없으면 404입니다.
 - 서버 오류(서버 컴포넌트, Route Handler, Server Action, proxy)는 `src/instrumentation.ts`의 `onRequestError`가 envelope을 직접 만들어 보냅니다(`@sentry/nextjs` 없이 fetch 한 번). 경로(쿼리 문자열 제외), 메서드, 라우트 파일, 오류 이름·메시지·스택, `digest`만 보내고 요청 헤더·쿠키는 보내지 않습니다.
-- Sentry 무료(Developer) 플랜으로 충분합니다. 운영에서 켜려면 Sentry 프로젝트(플랫폼 Next.js)를 만들고 DSN을 운영 환경 변수(Cloudflare는 `pnpm cf:deploy`를 돌리는 셸의 환경 변수, Vercel은 프로젝트 환경 변수) `NEXT_PUBLIC_SENTRY_DSN`에 넣은 뒤 다시 배포합니다(`NEXT_PUBLIC_`은 빌드 때 들어감).
+- Sentry 무료(Developer) 플랜으로 충분합니다. 운영에서 켜려면 Sentry 프로젝트(플랫폼 Next.js)를 만들고 DSN을 운영 환경 변수(Cloudflare는 Deploy 워크플로의 `env`, Vercel은 프로젝트 환경 변수) `NEXT_PUBLIC_SENTRY_DSN`에 넣은 뒤 다시 배포합니다(`NEXT_PUBLIC_`은 빌드 때 들어감).
 
 ## 운영 배포
 
-2026-12-06부터 화면은 Cloudflare Workers에 이 Mac에서 `pnpm cf:deploy`로 올립니다(`docs/DEPLOYMENT.md`). 아래 Release 워크플로의 Vercel 배포 훅(4단계)은 Vercel 팀 일시 중지로 `if: false`로 꺼 두었고, 마이그레이션·콘텐츠 반영만 돕니다. Vercel일 때는 main에 푸시해도 Vercel이 바로 배포하지 않았습니다(`vercel.json`의 `git.deploymentEnabled`에서 main도 끔). main의 CI가 통과하면 `.github/workflows/release.yml`이 다음 순서로 운영에 반영합니다. 새 테이블·새 데이터를 미리 그리는 빌드가 빈 DB를 읽어 실패하던 문제(`generateStaticParams`가 빈 목록)와, 합친 직후 손으로 시드를 넣어야 하던 일을 없앴습니다.
+2026-12-06부터 화면은 Cloudflare Workers에 올립니다(`main` 병합 때 Deploy 워크플로가 `pnpm cf:deploy`)(`docs/DEPLOYMENT.md`). 아래 Release 워크플로의 Vercel 배포 훅(4단계)은 Vercel 팀 일시 중지로 `if: false`로 꺼 두었고, 마이그레이션·콘텐츠 반영만 돕니다. Vercel일 때는 main에 푸시해도 Vercel이 바로 배포하지 않았습니다(`vercel.json`의 `git.deploymentEnabled`에서 main도 끔). main의 CI가 통과하면 `.github/workflows/release.yml`이 다음 순서로 운영에 반영합니다. 새 테이블·새 데이터를 미리 그리는 빌드가 빈 DB를 읽어 실패하던 문제(`generateStaticParams`가 빈 목록)와, 합친 직후 손으로 시드를 넣어야 하던 일을 없앴습니다.
 
 1. **오래된 실행 거르기:** 운영 DB의 반영 기록(`release_state`)이 이번 커밋의 조상이 아니면(CI가 늦게 끝난 오래된 커밋) 운영을 되돌리지 않도록 아무것도 하지 않습니다.
 2. **마이그레이션:** `supabase db push --remote=<운영 DB 주소>`

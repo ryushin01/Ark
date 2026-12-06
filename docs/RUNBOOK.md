@@ -13,7 +13,7 @@
 
 1. Actions에서 Release 실행의 어느 단계에서 멈췄는지 봅니다.
 2. 원인을 고친 뒤 Release를 main에서 손으로 다시 실행합니다(`workflow_dispatch`). 그 커밋의 CI가 통과했을 때만 진행하고, DB는 이미 반영돼 있으면 배포만 다시 합니다.
-3. 화면 배포는 이 Mac에서 `pnpm cf:deploy`로 다시 합니다. Release 워크플로는 운영 DB 반영까지만 합니다.
+3. 화면 배포는 Deploy 워크플로(`deploy.yml`)를 수동 실행해 다시 합니다. Release 워크플로는 운영 DB 반영까지만 합니다.
 
 ### 공개 화면에 "오프라인 데이터로 표시 중" 안내가 뜸
 
