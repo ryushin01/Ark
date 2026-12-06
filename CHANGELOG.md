@@ -1,5 +1,9 @@
 # 버전 기록
 
+## 1.8.13 - 2026-12-06
+
+- 보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고), terser 5.51.3(입력 소스맵 sourcesContent 노출)으로 올림(개발 도구 경로)
+
 ## 1.8.12 - 2026-12-06
 
 - 변경: `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`로 Worker `ark-ryushin01`에 올림. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜀. CI는 `.env.local`이 없는 곳에서 빌드하므로 로컬 비밀값이 Worker에 들어갈 걱정이 없음(손 배포는 깨끗한 worktree에서)
