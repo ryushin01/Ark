@@ -1,5 +1,10 @@
 # 버전 기록
 
+## 1.8.12 - 2026-12-06
+
+- 변경: `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`로 Worker `ark-ryushin01`에 올림. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜀. CI는 `.env.local`이 없는 곳에서 빌드하므로 로컬 비밀값이 Worker에 들어갈 걱정이 없음(손 배포는 깨끗한 worktree에서)
+- 문서: AGENTS·DEPLOYMENT·RUNBOOK·development·INTEGRATION의 배포 설명을 자동 배포 기준으로 고침
+
 ## 1.8.11 - 2026-12-06
 
 - 변경: 운영 호스팅을 Vercel에서 Cloudflare Workers로 옮김. 까닭은 Vercel 팀 `ryushin0s-projects`(Hobby)가 무료 사용량(Fluid Active CPU 4시간) 초과로 2027-01-05까지 일시 중지되어 모든 주소가 402를 냈기 때문. 새 운영 주소는 https://ark-ryushin01.ryushin01.workers.dev/ (Worker `ark-ryushin01`). 옛 `*.vercel.app` 주소는 사이트 주소(메타·OG·sitemap·robots·피드)와 문서에서 바꿈

@@ -28,7 +28,7 @@
 ## 배포 절차
 
 1. PR을 squash 병합합니다. main의 CI가 통과하면 `.github/workflows/release.yml`이 운영 DB 마이그레이션과 콘텐츠 반영(`scripts/seed-sync.mts`)까지 합니다. Vercel 배포 훅 단계는 `if: false`로 꺼 두었습니다.
-2. 병합 커밋을 받은 이 Mac에서 `pnpm cf:deploy`(= `pnpm cf:build` + `wrangler deploy`, `wrangler login` 필요)로 올립니다. 미리 보려면 `pnpm cf:preview`.
+2. `main` 푸시로 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`(= `pnpm cf:build` + `wrangler deploy`)를 돌립니다(`gh run list -w deploy.yml`). 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뜁니다. 손으로 올릴 때는 Deploy를 수동 실행하거나, 이 Mac의 깨끗한 worktree(`.env.local` 없음, OpenNext가 로컬 `.env` 파일을 Worker에 넣을 수 있음)에서 `pnpm cf:deploy`(`wrangler login` 필요)를 돌립니다. 미리 보려면 `pnpm cf:preview`.
 3. 운영 주소가 200이고 보안 헤더가 붙는지, 주요 화면을 여러 번 불러 1101·1102·5xx가 없는지 확인합니다. 요청별 CPU 시간은 `wrangler tail ark-ryushin01 --format json`의 `cpuTime`(ms)으로 봅니다.
 4. 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 절)를 만듭니다.
 
@@ -36,7 +36,7 @@ Workers 배포는 횟수 한도가 따로 없습니다. (Vercel Hobby의 하루 
 
 ## 되돌리기
 
-- Workers: `wrangler versions list`로 이전 버전을 찾아 `wrangler rollback`으로 되돌리거나, 문제를 되돌리는 PR을 병합한 뒤 다시 `pnpm cf:deploy`합니다.
+- Workers: `wrangler versions list`로 이전 버전을 찾아 `wrangler rollback`으로 되돌리거나, 문제를 되돌리는 PR을 병합하면 Deploy 워크플로가 다시 배포합니다.
 - 마이그레이션은 되돌리는 마이그레이션을 새로 만들어 올립니다(`supabase/migrations`). 운영 DB에서 행을 지우는 일은 먼저 확인을 받습니다.
 
 ## Vercel로 되돌리는 방법
