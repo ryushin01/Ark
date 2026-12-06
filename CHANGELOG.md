@@ -1,5 +1,9 @@
 # 버전 기록
 
+## 1.8.15 - 2026-12-06
+
+- 추가: 어드민 화면 사이를 오갈 때 "불러오는 중" 로딩 화면(`app/admin/(panel)/loading.tsx`, `_pages/admin-loading`). 위에서 흐르는 가는 선과 글자로 보이고 `role="status"`로 알리며, 동작 줄이기 설정에서는 선이 멈춘 채 보임
+
 ## 1.8.14 - 2026-12-06
 
 - 변경: 화면별 폰트 적용. 신화 도서관은 영문 제목을 Cinzel에서 IM Fell French Canon SC(400)로 바꿈(한글 바탕·고정폭 Courier Prime·비밀 전시실 글꼴은 그대로). 어드민은 영문·숫자 Spectral(400·500·700) + 한글 나눔스퀘어 네오(400·700, 쓰는 글자만 남긴 서브셋과 나머지 조각, `pnpm fonts --config scripts/fonts/config-admin.json`, 어드민 화면에서만 받음)로 바꾸고 Pretendard 의존은 비밀 전시실만 남김
