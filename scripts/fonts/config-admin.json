@@ -1,0 +1,18 @@
+{
+  "outDir": "src/shared/ui/admin/fonts",
+  "restDir": "public/fonts",
+  "scan": ["src"],
+  "dataExtensions": ["json"],
+  "extra": "",
+  "fonts": [
+    {
+      "family": "Ark Admin Sans",
+      "slug": "admin-sans",
+      "rename": true,
+      "weights": {
+        "400": "scripts/fonts/nanum-square-neo/NanumSquareNeo-Regular.woff2",
+        "700": "scripts/fonts/nanum-square-neo/NanumSquareNeo-Bold.woff2"
+      }
+    }
+  ]
+}
