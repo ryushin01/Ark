@@ -1,5 +1,7 @@
 import { Theme } from "@radix-ui/themes";
 
+import { RestFonts } from "./RestFonts";
+
 import type { ReactNode } from "react";
 
 import "@radix-ui/themes/styles.css";
@@ -23,6 +25,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       hasBackground={false}
       className="ark-admin"
     >
+      <RestFonts href="/fonts/admin-sans-rest.css" />
       {children}
     </Theme>
   );

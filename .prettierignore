@@ -16,3 +16,5 @@ docs/credits.md
 # pnpm fonts가 만드는 글꼴 CSS(한 줄에 한 글꼴 정의, --check가 줄 단위로 읽음)
 src/_app/styles/fonts/batang.css
 public/fonts/batang-rest.css
+src/shared/ui/admin/fonts/admin-sans.css
+public/fonts/admin-sans-rest.css

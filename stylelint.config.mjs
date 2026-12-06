@@ -22,6 +22,7 @@ const config = {
     ".lighthouseci/**",
     // pnpm fonts가 만드는 글꼴 CSS
     "src/_app/styles/fonts/batang.css",
+    "src/shared/ui/admin/fonts/admin-sans.css",
     "public/fonts/**",
   ],
 };

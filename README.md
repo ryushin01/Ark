@@ -1,7 +1,7 @@
 # Ark - 세계 신화 도서관
 
 [![CI](https://github.com/ryushin01/Ark/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/Ark/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.8.13-8a4a1f)
+![version](https://img.shields.io/badge/version-1.8.14-8a4a1f)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 다섯 대륙 여러 문명권의 51개 신화·전설 계열에서 신과 영웅, 몬스터 475명을 조각상, 회화, 유물, 사진 자료 561점으로 살펴보고, 신화 속 유물 152점을 비밀 전시실에 모은 세계 신화 도서관입니다.
@@ -75,7 +75,7 @@
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 프레임워크  | Next.js 16 (App Router, Cache Components), React 19, TypeScript                                                                                                                                                            |
 | 구조        | Feature-Sliced Design v2.1                                                                                                                                                                                                 |
-| 스타일·연출 | CSS Modules, Lenis(부드러운 스크롤), SSGOI(화면 전환), 웹 폰트 Cinzel·Courier Prime(영문)·바탕(한글 제목·본문), 비밀 전시실은 Big Shoulders Display·도현·Pretendard                                                        |
+| 스타일·연출 | CSS Modules, Lenis(부드러운 스크롤), SSGOI(화면 전환), 웹 폰트 IM Fell French Canon SC·Courier Prime(영문)·바탕(한글 제목·본문), 어드민은 Spectral·나눔스퀘어 네오, 비밀 전시실은 Big Shoulders Display·도현·Pretendard    |
 | 데이터 가공 | Lodash(`lodash-es`, 함수별로 가져와 트리 셰이킹)                                                                                                                                                                           |
 | 어드민      | Radix Themes, Server Actions, zod, sharp(이미지 줄이기)                                                                                                                                                                    |
 | 품질        | ESLint(import 정렬, FSD 계층 규칙), Steiger(FSD 구조), Prettier, husky + lint-staged, Vitest + React Testing Library, Storybook 스토리 테스트(axe), Playwright E2E(axe), eslint-plugin-jsx-a11y, size-limit, Lighthouse CI |
@@ -180,17 +180,19 @@ src/
 
 ## 웹 폰트
 
-| 글꼴                  | 쓰는 곳                                                | 굵기        | 저작자                                               | 라이선스    | 원본                                                                              |
-| --------------------- | ------------------------------------------------------ | ----------- | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
-| Cinzel                | 영문 제목                                              | 600         | The Cinzel Project Authors                           | SIL OFL 1.1 | [NDISCOVER/Cinzel](https://github.com/NDISCOVER/Cinzel)                           |
-| Courier Prime         | 영문·숫자 (본문·표기)                                  | 400         | The Courier Prime Project Authors                    | SIL OFL 1.1 | [quoteunquoteapps/CourierPrime](https://github.com/quoteunquoteapps/CourierPrime) |
-| 바탕                  | 한글 (제목·본문)                                       | 400         | HanYang I&C (The Batang and Gungsuh Project Authors) | SIL OFL 1.1 | [google/fonts](https://github.com/google/fonts/tree/main/ofl/batang)              |
-| Nanum Pen Script      | 손글씨 주석 (주석 글자만 남긴 `nanum-pen-notes.woff2`) | 400         | NHN Corporation(현 NAVER), 디자인 산돌커뮤니케이션   | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nanum+Pen+Script)                |
-| Pretendard            | 어드민, 비밀 전시실 본문 (한글·영문)                   | 45~920 가변 | 길형진(Kil Hyung-jin)                                | SIL OFL 1.1 | [orioncactus/pretendard](https://github.com/orioncactus/pretendard)               |
-| Big Shoulders Display | 비밀 전시실 영문 제목                                  | 800·900     | The Big Shoulders Project Authors                    | SIL OFL 1.1 | [xotypeco/big_shoulders](https://github.com/xotypeco/big_shoulders)               |
-| 도현 (Do Hyeon)       | 비밀 전시실 한글 제목                                  | 400         | 우아한형제들(Woowa Brothers)                         | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Do+Hyeon)                        |
+| 글꼴                    | 쓰는 곳                                                 | 굵기        | 저작자                                               | 라이선스    | 원본                                                                                        |
+| ----------------------- | ------------------------------------------------------- | ----------- | ---------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
+| IM Fell French Canon SC | 영문 제목                                               | 400         | Igino Marini                                         | SIL OFL 1.1 | [@fontsource/im-fell-french-canon-sc](https://fontsource.org/fonts/im-fell-french-canon-sc) |
+| Courier Prime           | 영문·숫자 (본문·표기)                                   | 400         | The Courier Prime Project Authors                    | SIL OFL 1.1 | [quoteunquoteapps/CourierPrime](https://github.com/quoteunquoteapps/CourierPrime)           |
+| 바탕                    | 한글 (제목·본문)                                        | 400         | HanYang I&C (The Batang and Gungsuh Project Authors) | SIL OFL 1.1 | [google/fonts](https://github.com/google/fonts/tree/main/ofl/batang)                        |
+| Nanum Pen Script        | 손글씨 주석 (주석 글자만 남긴 `nanum-pen-notes.woff2`)  | 400         | NHN Corporation(현 NAVER), 디자인 산돌커뮤니케이션   | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nanum+Pen+Script)                          |
+| Spectral                | 어드민 영문·숫자                                        | 400·500·700 | Production Type                                      | SIL OFL 1.1 | [@fontsource/spectral](https://fontsource.org/fonts/spectral)                               |
+| 나눔스퀘어 네오         | 어드민 한글 (`public/fonts/admin-sans`, 쓰는 글자 조각) | 400·700     | NAVER Corp.(디자인 Sandoll)                          | SIL OFL 1.1 | [눈누](https://noonnu.cc/font_page/1053)                                                    |
+| Pretendard              | 비밀 전시실 본문 (한글·영문)                            | 45~920 가변 | 길형진(Kil Hyung-jin)                                | SIL OFL 1.1 | [orioncactus/pretendard](https://github.com/orioncactus/pretendard)                         |
+| Big Shoulders Display   | 비밀 전시실 영문 제목                                   | 800·900     | The Big Shoulders Project Authors                    | SIL OFL 1.1 | [xotypeco/big_shoulders](https://github.com/xotypeco/big_shoulders)                         |
+| 도현 (Do Hyeon)         | 비밀 전시실 한글 제목                                   | 400         | 우아한형제들(Woowa Brothers)                         | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Do+Hyeon)                                  |
 
-모두 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음). 바탕은 화면에 쓰는 한글만 담은 파일(`src/_app/styles/fonts/batang`, 약 210KB)을 첫 화면 CSS와 함께 받고, 나머지 한글은 글자 묶음별 조각(`public/fonts/batang`)으로 나눠 페이지를 다 받은 뒤 붙입니다. 화면 글자가 바뀌면 `pnpm fonts`로 다시 만듭니다. 바탕은 굵기가 하나뿐이라 한글 제목도 400으로 보입니다(브라우저가 가짜 굵게를 만들지 않음). 라이선스 원문은 `public/fonts/batang/OFL.txt`에 있습니다. Pretendard는 어드민과 비밀 전시실에서만 npm `pretendard`의 가변 동적 서브셋 CSS로 받아, 글자 묶음별 조각 가운데 화면에 쓰인 것만 받습니다. Big Shoulders Display와 도현은 비밀 전시실 화면에서만 Fontsource(`@fontsource/big-shoulders-display`, `@fontsource/do-hyeon`, 도현은 글자 묶음별 조각)로 받습니다.
+모두 같은 사이트에서 제공합니다(외부 글꼴 CDN 없음). 바탕은 화면에 쓰는 한글만 담은 파일(`src/_app/styles/fonts/batang`, 약 210KB)을 첫 화면 CSS와 함께 받고, 나머지 한글은 글자 묶음별 조각(`public/fonts/batang`)으로 나눠 페이지를 다 받은 뒤 붙입니다. 화면 글자가 바뀌면 `pnpm fonts`로 다시 만듭니다. 바탕은 굵기가 하나뿐이라 한글 제목도 400으로 보입니다(브라우저가 가짜 굵게를 만들지 않음). 라이선스 원문은 `public/fonts/batang/OFL.txt`에 있습니다. Pretendard는 비밀 전시실에서만 npm `pretendard`의 가변 동적 서브셋 CSS로 받아, 글자 묶음별 조각 가운데 화면에 쓰인 것만 받습니다. Big Shoulders Display와 도현은 비밀 전시실 화면에서만 Fontsource(`@fontsource/big-shoulders-display`, `@fontsource/do-hyeon`, 도현은 글자 묶음별 조각)로 받습니다.
 
 ## 출처
 

@@ -1,9 +1,12 @@
 /* 어드민만 쓰는 글꼴. 공개 사이트의 글꼴과 나눠서 공개 화면이 받지 않게 합니다. */
-@import url("pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css");
+@import url("@fontsource/spectral/latin-400.css");
+@import url("@fontsource/spectral/latin-500.css");
+@import url("@fontsource/spectral/latin-700.css");
+@import url("./fonts/admin-sans.css");
 
 /*
  * 어드민 디자인: 박물관 전시 도록처럼 밝은 회색 종이, 먹색 글자, 큰 세리프 제목.
- * - 글꼴: 본문·메뉴는 Pretendard, 제목은 바탕(루트 레이아웃이 이미 받는 Ark Batang, 400 하나).
+ * - 글꼴: 영문·숫자는 Spectral(SIL OFL), 한글은 나눔스퀘어 네오(Ark Admin Sans, 400·700, SIL OFL). 화면 글자 파일은 pnpm fonts가 만들고 나머지 조각은 AdminLayout의 RestFonts가 붙입니다.
  * - 색: 바탕 #ededed, 글자 #1d1d1d. 강조색도 먹색이라 버튼·초점이 모두 같은 색입니다.
  * - 모양: 모서리 없음(radius="none"), 버튼·배지만 알약 모양.
  * - 움직임: cubic-bezier(0.215, 0.61, 0.355, 1). 움직임 줄이기를 켜면 끕니다.
@@ -15,11 +18,12 @@
     --admin-muted: #1d1d1d;
     --admin-rule: rgb(29 29 29 / 18%);
     --admin-serif:
-        "Ark Batang", "AppleMyungjo", "Noto Serif CJK KR", "Noto Serif KR", "Batang", "바탕",
-        "Times New Roman", serif;
+        "Spectral", "Ark Admin Sans", "Apple SD Gothic Neo", "Noto Sans KR", "Times New Roman",
+        serif;
     --admin-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
     --admin-gutter: clamp(1.25rem, 6.9vw, 6.25rem);
-    --default-font-family: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
+    --default-font-family:
+        "Spectral", "Ark Admin Sans", "Apple SD Gothic Neo", system-ui, sans-serif;
     --heading-font-family: var(--admin-serif);
 
     min-height: 100dvh;

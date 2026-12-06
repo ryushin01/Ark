@@ -1,5 +1,11 @@
 # 버전 기록
 
+## 1.8.14 - 2026-12-06
+
+- 변경: 화면별 폰트 적용. 신화 도서관은 영문 제목을 Cinzel에서 IM Fell French Canon SC(400)로 바꿈(한글 바탕·고정폭 Courier Prime·비밀 전시실 글꼴은 그대로). 어드민은 영문·숫자 Spectral(400·500·700) + 한글 나눔스퀘어 네오(400·700, 쓰는 글자만 남긴 서브셋과 나머지 조각, `pnpm fonts --config scripts/fonts/config-admin.json`, 어드민 화면에서만 받음)로 바꾸고 Pretendard 의존은 비밀 전시실만 남김
+- 제거: 안 쓰는 `@fontsource/cinzel`
+- 추가: 어드민 글자 검사 단위 테스트(`fonts.test.ts`)와 줄인 파일 이름표를 바꾸는 `scripts/fonts/rename-font.py`
+
 ## 1.8.13 - 2026-12-06
 
 - 보안: 오버라이드로 minimatch 11.0.10(공유 패턴 캐시의 프로토타입 키 우회, 2026-12-05 경고), terser 5.51.3(입력 소스맵 sourcesContent 노출)으로 올림(개발 도구 경로)

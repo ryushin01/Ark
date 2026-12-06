@@ -180,13 +180,16 @@ importers:
       '@fontsource/big-shoulders-display':
         specifier: ^5.3.0
         version: 5.3.0
-      '@fontsource/cinzel':
-        specifier: ^5.3.0
-        version: 5.3.0
       '@fontsource/courier-prime':
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/do-hyeon':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/im-fell-french-canon-sc':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/spectral':
         specifier: ^5.3.0
         version: 5.3.0
       '@radix-ui/themes':
@@ -1071,14 +1074,17 @@ packages:
   '@fontsource/big-shoulders-display@5.3.0':
     resolution: {integrity: sha512-d4+Tcsq/WfoKeqWfB6wFdeNDsSYYnilJbSNNpf5w53MlWrGHAc9YvkAjC6id6PgFDiGaFKsXfP0RFAQtpt0bog==}
 
-  '@fontsource/cinzel@5.3.0':
-    resolution: {integrity: sha512-KEOYTsrRppW0uRIPWBDPrQgunCS6f8u4nzZxYRBfo9SCknKojLYjK7B0ZoVmJhyVLefz271ZQRF9EOpHZlfhRw==}
-
   '@fontsource/courier-prime@5.3.0':
     resolution: {integrity: sha512-KIi1k4VG1Wv+/CGpb1AUpLkUuOAQA6zmvthqxOZGN0AV8BEgQgbK7qAtquv14zsBJAY1bb5BHIEbWVFLgENh0w==}
 
   '@fontsource/do-hyeon@5.3.0':
     resolution: {integrity: sha512-j3h+Y2OIhTW8Bj+WwZ6g2vFG+2vy2kBN3G93N8FEx1vE1EZkg0+wZvjSjvrPsGt70TLUcr8fflIyRJgqDnEryg==}
+
+  '@fontsource/im-fell-french-canon-sc@5.3.0':
+    resolution: {integrity: sha512-8/6jlDi/zM6e/12Ti0rSA64R/g3SW9JgQBjLgP+KVhIlZquzInt7Vd4Cxgqm+Bgri27taPTUSENEsG+jcbvVUQ==}
+
+  '@fontsource/spectral@5.3.0':
+    resolution: {integrity: sha512-2TL5WWGOZj4SIsBmPFEzKeA60tXXd1Qp1OqaaVEWkJL8IfSGLk6YmiusmC441iFkdJDIuFelu1r8lhCmQUU3mw==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -7611,11 +7617,13 @@ snapshots:
 
   '@fontsource/big-shoulders-display@5.3.0': {}
 
-  '@fontsource/cinzel@5.3.0': {}
-
   '@fontsource/courier-prime@5.3.0': {}
 
   '@fontsource/do-hyeon@5.3.0': {}
+
+  '@fontsource/im-fell-french-canon-sc@5.3.0': {}
+
+  '@fontsource/spectral@5.3.0': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:
