@@ -4,8 +4,37 @@ import { type Page, test } from "@playwright/test";
  * README 스크린샷 촬영 (pnpm screenshots, 먼저 pnpm build)
  * 결과: docs/images/*.jpg. 화면의 데이터는 모두 공개 자료와 목업 데이터입니다.
  */
-const shoot = (page: Page, name: string) =>
-  page.screenshot({ path: `docs/images/${name}.jpg`, type: "jpeg", quality: 80 });
+/**
+ * 화면 안에 들어온 그림을 모두 받을 때까지 기다립니다. 덜 받은 그림이 찍히지 않게 합니다.
+ * 끝내 받지 않는 그림(무한 캔버스의 가장자리에 걸친 지연 로딩 그림 등)이 있어도 8초 뒤에는 그대로 찍습니다.
+ */
+const waitForImages = (page: Page) =>
+  page
+    .waitForFunction(
+      () =>
+        [...document.images]
+          .filter((image) => {
+            const box = image.getBoundingClientRect();
+            return (
+              box.width > 0 &&
+              box.bottom > 0 &&
+              box.top < window.innerHeight &&
+              box.right > 0 &&
+              box.left < window.innerWidth
+            );
+          })
+          .every((image) => image.complete && image.naturalWidth > 0),
+      undefined,
+      { timeout: 8000 },
+    )
+    .catch(() => undefined);
+
+async function shoot(page: Page, name: string) {
+  await waitForImages(page);
+  // 다 받은 그림이 드러나는 움직임이 끝나기를 잠깐 기다립니다.
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `docs/images/${name}.jpg`, type: "jpeg", quality: 80 });
+}
 
 async function scrollTo(page: Page, selector: string, offset = 0) {
   await page.evaluate(
@@ -50,6 +79,9 @@ test.describe("데스크톱", () => {
     await page.getByRole("searchbox").fill("바다");
     await page.waitForTimeout(1500);
     await shoot(page, "search");
+    await page.goto("/archetypes", { waitUntil: "networkidle" });
+    await page.waitForTimeout(2000);
+    await shoot(page, "archetypes");
   });
 });
 
@@ -86,12 +118,18 @@ test.describe("어드민", () => {
 test.describe("모바일", () => {
   test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 
-  test("홈과 메뉴", async ({ page }) => {
+  test("홈, 신 상세, 비밀 전시실", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.waitForTimeout(2000);
     await shoot(page, "mobile-home");
     await page.goto("/figures/amaterasu", { waitUntil: "networkidle" });
     await scrollTo(page, "#exhibits-title", -60);
     await shoot(page, "mobile-figure");
+    await page.goto("/vault", { waitUntil: "networkidle" });
+    await page.waitForTimeout(2000);
+    await shoot(page, "vault-mobile");
+    await page.goto("/vault/mjolnir", { waitUntil: "networkidle" });
+    await page.waitForTimeout(2000);
+    await shoot(page, "relic-mobile");
   });
 });

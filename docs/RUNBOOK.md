@@ -3,7 +3,7 @@
 ## 확인할 곳
 
 - 운영 화면: https://ark-ryushin01.ryushin01.workers.dev/ 와 `/admin`, `/feed.xml`
-- GitHub Actions: CI와 Release 실행 결과(`gh run list`)
+- GitHub Actions: CI, Deploy(화면 배포), Release(운영 DB 반영) 실행 결과(`gh run list`, `gh run list -w deploy.yml`)
 - Cloudflare 대시보드의 Worker `ark-ryushin01` 상태·로그(`wrangler tail ark-ryushin01`), Sentry(`NEXT_PUBLIC_SENTRY_DSN`을 켰을 때)
 - 서버 기록과 화면의 오류 식별자(`error.digest`)를 맞춰 봅니다.
 

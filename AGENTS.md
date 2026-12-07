@@ -1,11 +1,11 @@
 # Ark — 에이전트 작업 안내
 
-`next dev`가 넣던 영어 안내 블록은 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 아래는 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있습니다. 운영 문서: `docs/ARCHITECTURE.md`·`DEPLOYMENT.md`·`RUNBOOK.md`·`API.md`·`INTEGRATION.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
+`next dev`가 넣던 영어 안내 블록은 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 아래는 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있습니다. 운영 문서: `docs/ARCHITECTURE.md`·`DESIGN_SYSTEM.md`·`DEPLOYMENT.md`·`RUNBOOK.md`·`API.md`·`INTEGRATION.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
 
 ## 1. 프로젝트 개요
 
 - 세계 신화의 신·영웅·몬스터와 자료(조각·회화·유물 사진), 신화 속 유물을 보여 주는 세계 신화 도서관입니다.
-- 화면 축: 신화 도서관(공개 웹, 비밀 전시실 `/vault` 포함) · 어드민(같은 웹의 `/admin`)
+- 화면 축: 신화 도서관(공개 웹, 원형 비교 `/archetypes`와 비밀 전시실 `/vault` 포함) · 어드민(같은 웹의 `/admin`)
 - 운영: https://ark-ryushin01.ryushin01.workers.dev/ · 어드민: `/admin`(데모 계정으로 둘러보기) · Storybook: `/storybook/index.html`
 
 ## 2. 기술 스택과 구조
@@ -55,7 +55,7 @@
 ## 5. 코드 스타일
 
 - Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all, CSS는 들여쓰기 4. ESLint는 `eslint-config-next` + jsx-a11y recommended + simple-import-sort.
-- 어드민은 Radix Themes만 쓰고 공개 사이트 디자인 토큰을 쓰지 않습니다. 입력값은 엔티티 zod 스키마(`model/schema.ts`)로 검사하고, 저장 액션은 공통 도우미(`formError`, `fieldError`, `fieldErrorsState`, `duplicateKeyError`, `finishAdminAction`)와 중복 제출 잠금(`useSubmitLock`)을 씁니다.
+- 어드민은 Radix Themes만 쓰고 공개 사이트 디자인 토큰을 쓰지 않습니다. 입력값은 엔티티 zod 스키마(`model/schema.ts`)로 검사하고, 저장 액션은 공통 도우미(`formError`, `fieldError`, `fieldErrorsState`, `duplicateKeyError`, `finishAdminAction`)와 중복 제출 잠금(`useSubmitLock`)을, 폼은 `fieldProps`와 `FieldGroup`을 씁니다.
 - 접근성(WCAG 2.2·KWCAG 2.2): 네이티브 요소 먼저(메뉴는 `<dialog>` `showModal`), 텍스트 대비 4.5:1, 모든 기능 키보드 가능·초점 항상 보임, 조작 크기 24px 이상(이 저장소는 터치 대상 44px), 입력칸 레이블과 오류의 `aria-invalid`·`aria-describedby` 연결 및 오류 요약으로 초점 이동, 바뀌는 안내는 `role="status"`, 본문 바로가기·`lang`·페이지별 제목. 장식 이미지는 `alt=""`, 자료 이미지는 내용을 설명합니다. 자동 검사는 `eslint-plugin-jsx-a11y`(recommended 전부)와 axe(Storybook·Playwright)이고, axe를 통과해도 새 화면은 KWCAG 항목을 직접 점검합니다.
 - TypeScript strict(`tsconfig.json`의 `"strict": true`)를 유지하고 `any`·`as` 단언·`@ts-ignore`를 피합니다. 외부 입력은 zod 등으로 검증합니다(어드민 폼은 엔티티 `model/schema.ts`).
 
