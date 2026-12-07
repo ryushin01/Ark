@@ -21,5 +21,7 @@ export {
   type TableName,
   type TableRow,
 } from "./repository.server";
+// DB에서 읽은 행의 값 검사 규칙
+export { archiveImageSchema, enumOf } from "./row-schemas.server";
 // Supabase 클라이언트
 export { getSupabase, isSupabaseEnabled } from "./supabase.server";

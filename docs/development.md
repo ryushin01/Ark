@@ -176,6 +176,8 @@
 
 `pnpm db:types`가 로컬 DB 스키마로 `src/shared/api/database.types.ts`를 만듭니다. 각 엔티티의 `api/table.ts`는 이 타입으로 행↔모델 변환(`toRow`, `fromRow`)을 검사하므로, 컬럼 이름이 틀리거나 필수 컬럼을 빠뜨리면 타입 검사에서 걸립니다. 마이그레이션을 바꾸면 `pnpm db:types`를 다시 실행합니다.
 
+타입으로는 값까지 확인할 수 없습니다(DB의 `text`는 그냥 `string`, `jsonb`는 아무 JSON). 그래서 `fromRow`는 정해진 값(분류·갈래·대륙·매체·상태)과 jsonb(그림, 계보)를 zod로 실제 검사합니다(`shared/api/row-schemas.server.ts`의 `enumOf`·`archiveImageSchema`, 계보는 `genealogyNodesSchema`). 맞지 않는 행은 저장소(`repository.server.ts`의 `readRow`)가 그 행만 건너뛰고 `[data] … 모양이 맞지 않는 행을 건너뜁니다` 기록을 남깁니다. 시드가 이 규칙을 통과하는지는 `scripts/data-integrity.test.ts`가 봅니다.
+
 ### 로컬과 운영 분리
 
 | 환경                | 데이터베이스                            | 설정 파일                                          |

@@ -1,10 +1,13 @@
-import { createRepository } from "@/shared/api/index.server";
+import { createRepository, enumOf } from "@/shared/api/index.server";
 
+import { type Figure, FIGURE_KINDS, MONSTER_GRADES } from "../model/types";
 import { MOCK_FIGURES } from "./mock-data";
 
-import type { Figure, FigureKind, MonsterGrade } from "../model/types";
-
 import "server-only";
+
+/** 분류와 등급 값의 규칙. 한 번 만들어 두고 행마다 다시 씁니다. 등급은 몬스터만 있어 null일 수 있습니다. */
+const kindSchema = enumOf(FIGURE_KINDS);
+const gradeSchema = enumOf(MONSTER_GRADES).nullable();
 
 /**
  * 신·인물 저장소 (Supabase `figures` 테이블 또는 메모리 목업)
@@ -36,9 +39,9 @@ export const figureRepository = createRepository<"figures", Figure>({
   fromRow: (row) => ({
     slug: row.slug,
     pantheonSlug: row.pantheon_slug,
-    // DB의 text 컬럼은 타입이 그냥 string입니다. 넣을 때 zod가 정해진 값만 통과시키므로 여기서는 좁혀서 읽습니다.
-    kind: row.kind as FigureKind,
-    grade: row.grade as MonsterGrade | null,
+    // DB의 text 컬럼은 타입이 그냥 string입니다. 정해진 값인지 실제로 검사하고, 아니면 예외를 던져 이 행을 건너뜁니다.
+    kind: kindSchema.parse(row.kind),
+    grade: gradeSchema.parse(row.grade),
     name: row.name,
     nameEn: row.name_en,
     epithet: row.epithet,

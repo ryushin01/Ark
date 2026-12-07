@@ -1,10 +1,12 @@
-import { createRepository } from "@/shared/api/index.server";
+import { createRepository, enumOf } from "@/shared/api/index.server";
 
+import { type Relic, RELIC_KINDS } from "../model/types";
 import { MOCK_RELICS } from "./mock-data";
 
-import type { Relic, RelicKind } from "../model/types";
-
 import "server-only";
+
+/** 갈래 값의 규칙. 한 번 만들어 두고 행마다 다시 씁니다. */
+const kindSchema = enumOf(RELIC_KINDS);
 
 /** 신화 속 유물 저장소 (Supabase `relics` 또는 메모리 목업). 구조 설명은 figure/api/table.ts에 있습니다. */
 export const relicRepository = createRepository<"relics", Relic>({
@@ -29,8 +31,8 @@ export const relicRepository = createRepository<"relics", Relic>({
     slug: row.slug,
     name: row.name,
     nameEn: row.name_en,
-    // DB에서는 그냥 글자지만, 넣을 때 zod가 정해진 갈래만 통과시킵니다.
-    kind: row.kind as RelicKind,
+    // DB에서는 그냥 글자라, 정해진 갈래인지 실제로 검사합니다. 아니면 예외가 나고 이 행은 건너뜁니다.
+    kind: kindSchema.parse(row.kind),
     figureSlugs: row.figure_slugs,
     origin: row.origin,
     power: row.power,
