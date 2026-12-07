@@ -272,6 +272,27 @@ test.describe("무한 캔버스", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
+  test("화면 가장자리에 걸친 타일의 그림도 미리 받아, 끌 때 빈 타일이 보이지 않습니다", async ({
+    page,
+  }) => {
+    /** 창 안에 자리가 걸친 타일 가운데 그림을 아직 받지 못한 것의 수 (캔버스에 잘려 안 보이는 가장자리 열 포함) */
+    const pendingImages = () =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll<HTMLImageElement>("li[id] img")].filter((image) => {
+            const box = image.getBoundingClientRect();
+            const near =
+              box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight;
+            return near && !(image.complete && image.naturalWidth > 0);
+          }).length,
+      );
+    await expect.poll(pendingImages, { timeout: 15_000 }).toBe(0);
+    // 옆으로 한 화면쯤 옮긴 뒤에도 같습니다.
+    await page.mouse.move(700, 450);
+    await page.mouse.wheel(900, 0);
+    await expect.poll(pendingImages, { timeout: 15_000 }).toBe(0);
+  });
+
   test("휠·방향키·버튼으로 사방을 움직입니다", async ({ page }) => {
     const id = await centerTileId(page);
     const start = await boxOf(page, id);
