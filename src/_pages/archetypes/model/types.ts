@@ -1,8 +1,8 @@
-/** 비교하는 신화 전통의 이름표입니다. 정해진 세 값만 쓸 수 있는 유니온 타입입니다. */
-export type TraditionId = "greek" | "norse" | "korean-shamanic";
+/** 비교하는 신화 전통의 이름표입니다. 정해진 값만 쓸 수 있는 유니온 타입입니다. */
+export type TraditionId = "greek" | "norse" | "korean-shamanic" | "mesopotamian" | "hindu";
 
-/** 비교하는 모티프(되풀이되는 이야기 틀): 창세, 홍수, 저승 */
-export type MotifId = "creation" | "flood" | "underworld";
+/** 비교하는 모티프(되풀이되는 이야기 틀): 창세, 인류의 기원, 신들의 다툼, 홍수, 저승 */
+export type MotifId = "creation" | "human" | "contest" | "flood" | "underworld";
 
 /** 한 전통이 한 모티프를 전하는 이야기 */
 export type TraditionEntry = {
@@ -17,11 +17,11 @@ export type TraditionEntry = {
   sources: string;
 };
 
-/** 모티프 하나와, 세 전통의 이야기 */
+/** 모티프 하나와, 전통마다 하나씩의 이야기 */
 export type Motif = {
   id: MotifId;
   label: string;
-  /** 세 전통이 공유하는 원형 한 줄 */
+  /** 여러 전통이 공유하는 원형 한 줄 */
   archetype: string;
   /** 서로 닮은 점 */
   common: readonly string[];
@@ -35,5 +35,5 @@ export type Tradition = {
   id: TraditionId;
   label: string;
   /** 이 사이트의 신화 계열 화면(`/pantheons/<slug>`). 한국 무속은 한국 신화 화면과 잇습니다. */
-  pantheonSlug: "greek" | "norse" | "korean";
+  pantheonSlug: "greek" | "norse" | "korean" | "mesopotamian" | "hindu";
 };
