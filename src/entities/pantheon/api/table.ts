@@ -1,10 +1,12 @@
-import { createRepository } from "@/shared/api/index.server";
+import { createRepository, enumOf } from "@/shared/api/index.server";
 
+import { CONTINENTS, type Pantheon } from "../model/types";
 import { MOCK_PANTHEONS } from "./mock-data";
 
-import type { Continent, Pantheon } from "../model/types";
-
 import "server-only";
+
+/** 대륙 값의 규칙. 한 번 만들어 두고 행마다 다시 씁니다. */
+const continentSchema = enumOf(CONTINENTS);
 
 /** 신화 계열 저장소 (Supabase `pantheons` 또는 메모리 목업). 구조 설명은 figure/api/table.ts에 있습니다. */
 export const pantheonRepository = createRepository<"pantheons", Pantheon>({
@@ -32,8 +34,8 @@ export const pantheonRepository = createRepository<"pantheons", Pantheon>({
     name: row.name,
     nameEn: row.name_en,
     region: row.region,
-    // DB에서는 그냥 글자지만, 넣을 때 zod가 정해진 대륙만 통과시킵니다.
-    continent: row.continent as Continent,
+    // DB에서는 그냥 글자라, 정해진 대륙인지 실제로 검사합니다. 아니면 예외가 나고 이 행은 건너뜁니다.
+    continent: continentSchema.parse(row.continent),
     earliestSource: row.earliest_source,
     eraLabel: row.era_label,
     eraYear: row.era_year,

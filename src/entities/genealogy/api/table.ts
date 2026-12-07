@@ -1,8 +1,9 @@
 import { createRepository } from "@/shared/api/index.server";
 
+import { genealogyNodesSchema } from "../model/schema";
 import { MOCK_GENEALOGIES } from "./mock-data";
 
-import type { Genealogy, GenealogyNode } from "../model/types";
+import type { Genealogy } from "../model/types";
 
 import "server-only";
 
@@ -22,7 +23,7 @@ export const genealogyRepository = createRepository<"genealogies", Genealogy>({
   fromRow: (row) => ({
     pantheonSlug: row.pantheon_slug,
     source: row.source,
-    // jsonb는 타입이 "아무 JSON"입니다. 넣을 때 zod(nodeSchema)가 모양을 검사하므로 우리 타입으로 읽습니다.
-    roots: row.roots as GenealogyNode[],
+    // jsonb는 타입이 "아무 JSON"입니다. 넣을 때와 같은 규칙으로 읽을 때도 모양을 검사합니다.
+    roots: genealogyNodesSchema.parse(row.roots),
   }),
 });
