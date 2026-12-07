@@ -11,9 +11,9 @@ import type { Motif, MotifId, Tradition } from "../model";
 type MotifExplorerProps = { motifs: readonly Motif[]; traditions: readonly Tradition[] };
 
 /**
- * 모티프(창세·홍수·저승)를 고르면 세 전통의 이야기를 나란히 보여 줍니다.
+ * 모티프(창세·인류의 기원·신들의 다툼·홍수·저승)를 고르면 여러 전통의 이야기를 나란히 보여 줍니다.
  * 모든 모티프의 내용은 처음부터 문서(HTML)에 있고, 고르지 않은 것만 hidden으로 숨겨 둡니다.
- * 그래서 자바스크립트 없이도 첫 모티프를 읽을 수 있고, 검색 엔진도 세 모티프를 모두 읽습니다.
+ * 그래서 자바스크립트 없이도 첫 모티프를 읽을 수 있고, 검색 엔진도 모든 모티프를 읽습니다.
  */
 export function MotifExplorer({ motifs, traditions }: MotifExplorerProps) {
   // 지금 고른 모티프. 처음에는 첫 번째입니다(목록이 비어 있으면 undefined).
@@ -54,7 +54,7 @@ export function MotifExplorer({ motifs, traditions }: MotifExplorerProps) {
           </h2>
           <p className={styles.archetype}>{motif.archetype}</p>
 
-          <ul className={styles.cards} aria-label={`${motif.label} 모티프를 전하는 세 전통`}>
+          <ul className={styles.cards} aria-label={`${motif.label} 모티프를 전하는 전통들`}>
             {motif.entries.map((entry) => {
               const tradition = traditionById.get(entry.tradition);
               return (
