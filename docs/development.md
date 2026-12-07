@@ -323,11 +323,11 @@ E2E는 프로덕션 빌드에서 375·768·1440px의 가로 넘침, axe(WCAG 2.2
 
 `pnpm test:visual`은 주요 화면 9곳(홈, 신 찾기, 신 상세, 계열, 비밀 전시실, 유물 상세, 404, 어드민 로그인, 어드민 대시보드)을 데스크톱(1280×800)·모바일(375×800)로, Storybook의 모든 스토리를 800×600으로 찍어 `e2e/__screenshots__/`의 기준 이미지와 비교합니다(`toHaveScreenshot`, 차이 0.2%까지 허용). 움직임은 `prefers-reduced-motion`(SSGOI 화면 전환·Lenis·드러남 효과가 꺼짐)과 애니메이션·전환 끄기로 멈추고, 글꼴(`document.fonts.ready`)과 그림을 다 받을 때까지 기다리며, 시계(`time`)는 가립니다.
 
-기준 이미지는 Linux CI와 같은 Playwright 공식 Docker 이미지(`mcr.microsoft.com/playwright:v1.65.0-noble`, `Visual · Web Vitals` 작업)에서 만든 것이라, macOS에서는 테스트가 스스로 건너뜁니다. 화면을 일부러 바꿨으면 CI가 실패하며 올린 결과물(`playwright-report-visual`)의 `…-actual.png`를 기준 이미지 자리에 넣어 커밋합니다. 로컬에서 Linux 브라우저로 돌리려면 Docker(예: colima)에서 Playwright 서버를 띄우고 연결합니다(Apple Silicon은 CPU 구조가 달라 아주 작은 차이가 날 수 있으니 CI를 기준으로 봅니다).
+기준 이미지는 Linux CI와 같은 Playwright 공식 Docker 이미지(`mcr.microsoft.com/playwright:v1.65.1-noble`, `Visual · Web Vitals` 작업)에서 만든 것이라, macOS에서는 테스트가 스스로 건너뜁니다. 화면을 일부러 바꿨으면 CI가 실패하며 올린 결과물(`playwright-report-visual`)의 `…-actual.png`를 기준 이미지 자리에 넣어 커밋합니다. 로컬에서 Linux 브라우저로 돌리려면 Docker(예: colima)에서 Playwright 서버를 띄우고 연결합니다(Apple Silicon은 CPU 구조가 달라 아주 작은 차이가 날 수 있으니 CI를 기준으로 봅니다).
 
 ```sh
-docker run --rm -d -p 3333:3333 --init mcr.microsoft.com/playwright:v1.65.0-noble \
-  npx -y playwright@1.65.0 run-server --port 3333 --host 0.0.0.0
+docker run --rm -d -p 3333:3333 --init mcr.microsoft.com/playwright:v1.65.1-noble \
+  npx -y playwright@1.65.1 run-server --port 3333 --host 0.0.0.0
 PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3333/ PW_TEST_CONNECT_EXPOSE_NETWORK='<loopback>' pnpm test:visual
 ```
 
