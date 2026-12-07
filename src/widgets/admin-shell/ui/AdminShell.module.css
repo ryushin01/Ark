@@ -117,9 +117,14 @@
     list-style: none;
 }
 
+/*
+ * 한 줄 머리글(1280px 이상): 메뉴가 여덟 칸이라 1280px에서는 간격을 좁히고, 화면이 넓어질수록 원래 간격(2.25rem)까지 벌립니다.
+ * clamp(최소, 기준, 최대): 화면 폭의 4.6%에서 2.4rem을 뺀 값을 쓰되 1.25rem~2.25rem을 벗어나지 않습니다.
+ * (1280px → 1.25rem, 1440px → 약 1.7rem, 1600px 이상 → 2.25rem)
+ */
 @media (width >= 1280px) {
     .navList {
-        gap: 2.25rem;
+        gap: clamp(1.25rem, calc(4.6vw - 2.4rem), 2.25rem);
         justify-content: center;
     }
 }
@@ -182,6 +187,9 @@
 
 .utilityLink {
     display: inline-flex;
+
+    /* "사이트 보기"가 좁은 화면에서 두 줄로 꺾이지 않게 합니다. */
+    white-space: nowrap;
     align-items: center;
     min-height: 44px;
     color: inherit;
