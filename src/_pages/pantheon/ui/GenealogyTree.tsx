@@ -2,7 +2,9 @@ import Link from "next/link";
 
 import { Divider } from "@/shared/ui";
 
+import { GenealogyDiagram } from "./GenealogyDiagram";
 import styles from "./GenealogyTree.module.css";
+import { GenealogyViews } from "./GenealogyViews";
 
 import type { Genealogy, GenealogyNode } from "@/entities/genealogy";
 
@@ -70,9 +72,13 @@ function PersonItem({ node }: { node: GenealogyNode }) {
 }
 
 /**
- * 신들의 계보 절입니다.
- * ‘─’ 뒤는 배우자, 들여 쓴 목록은 그 사이의 자식입니다. 그림(선·상자)이 아니라 중첩 목록(<ul> 안의 <ul>)으로 만들어
- * 화면 낭독기로도 위아래 관계를 따라갈 수 있습니다.
+ * 신들의 계보 절입니다. 같은 계보를 두 가지로 보여 줍니다.
+ * - 목록(기본): ‘─’ 뒤는 배우자, 들여 쓴 목록은 그 사이의 자식입니다. 중첩 목록(<ul> 안의 <ul>)이라
+ *   화면 낭독기로도 위아래 관계를 따라갈 수 있고, 자바스크립트가 없어도 보입니다.
+ * - 나무: 세대가 왼쪽에서 오른쪽으로 흐르는 그림입니다(GenealogyDiagram). 한눈에 갈래를 보기 좋습니다.
+ *
+ * 이 컴포넌트는 서버에서 두 보기를 모두 만들어, 전환만 맡는 작은 클라이언트 컴포넌트(GenealogyViews)에
+ * "이미 만든 화면"으로 넘깁니다. 그래서 계보 자료와 그리는 코드는 브라우저로 내려가지 않습니다.
  */
 export function GenealogyTree({ genealogy }: { genealogy: Genealogy }) {
   return (
@@ -82,17 +88,24 @@ export function GenealogyTree({ genealogy }: { genealogy: Genealogy }) {
       <h2 id="genealogy-title" className={styles.title}>
         신들의 계보
       </h2>
-      <p className={styles.lead}>
-        ‘─’ 뒤는 배우자, 들여 쓴 줄은 그 사이의 자식입니다. 이름에 밑줄이 있으면 Ark에 기록된
-        신·인물입니다.
-      </p>
       <p className={styles.source}>따른 문헌: {genealogy.source}</p>
-      <ul className={styles.tree}>
-        {genealogy.roots.map((root, index) => (
-          // 맨 위 세대에 같은 이름이 있을 수 있어 순서를 함께 넣습니다.
-          <PersonItem key={`${root.name}-${index}`} node={root} />
-        ))}
-      </ul>
+      <GenealogyViews
+        list={
+          <>
+            <p className={styles.lead}>
+              ‘─’ 뒤는 배우자, 들여 쓴 줄은 그 사이의 자식입니다. 이름에 밑줄이 있으면 Ark에 기록된
+              신·인물입니다.
+            </p>
+            <ul className={styles.tree}>
+              {genealogy.roots.map((root, index) => (
+                // 맨 위 세대에 같은 이름이 있을 수 있어 순서를 함께 넣습니다.
+                <PersonItem key={`${root.name}-${index}`} node={root} />
+              ))}
+            </ul>
+          </>
+        }
+        diagram={<GenealogyDiagram roots={genealogy.roots} />}
+      />
     </section>
   );
 }

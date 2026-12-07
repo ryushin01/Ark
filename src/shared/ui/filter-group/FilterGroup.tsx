@@ -6,7 +6,12 @@ import styles from "./FilterGroup.module.css";
  * 제네릭 `<T extends string>`: value의 타입을 쓰는 쪽이 정합니다. 예) "all" | "europe" | "asia"
  * 그러면 onChange가 돌려주는 값도 그 타입이라, 엉뚱한 글자가 들어갈 수 없습니다.
  */
-export type FilterOption<T extends string> = { value: T; label: string; count: number };
+export type FilterOption<T extends string> = {
+  value: T;
+  label: string;
+  /** 이 항목을 고르면 나올 개수. 개수가 뜻이 없는 묶음(보기 방식 고르기 등)에서는 뺍니다. */
+  count?: number;
+};
 
 type FilterGroupProps<T extends string> = {
   /** 묶음의 이름 (화면 낭독기가 "대륙으로 거르기, 그룹"처럼 읽습니다) */
@@ -44,7 +49,9 @@ export function FilterGroup<T extends string>({
           >
             {/* 고른 버튼에만 타원을 그립니다. 색에만 기대지 않는 표시입니다(KWCAG 5.3.1). */}
             {isSelected && <HandCircle className={styles.circle} />}
-            {option.label} <span className={styles.count}>{option.count}</span>
+            {option.label}
+            {/* 개수를 준 항목에만 숫자를 붙입니다. 0도 보여 줘야 하므로 "값이 있는지"로 확인합니다. */}
+            {option.count !== undefined && <span className={styles.count}>{option.count}</span>}
           </button>
         );
       })}

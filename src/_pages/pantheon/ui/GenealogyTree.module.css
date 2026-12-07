@@ -19,7 +19,10 @@
 }
 
 .source {
-    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.lead {
     margin-bottom: 3rem;
 }
 
