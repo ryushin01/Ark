@@ -3,9 +3,10 @@ import Link from "next/link";
 import { type Relic, RELIC_KIND_LABEL } from "@/entities/relic";
 import { Divider } from "@/shared/ui";
 
+// 가족 절과 모양이 같아 그 스타일을 함께 씁니다.
 import styles from "./FamilySection.module.css";
 
-/** 신·인물이 지니거나 얽힌 신화 속 유물. 비밀 전시실의 진열장으로 이어집니다. 없으면 그리지 않습니다. */
+/** 신·인물이 지니거나 얽힌 신화 속 유물 절입니다. 비밀 전시실의 진열장으로 이어집니다. 없으면 그리지 않습니다. */
 export function RelicSection({ relics }: { relics: Relic[] }) {
   if (relics.length === 0) return null;
 

@@ -6,12 +6,13 @@ import type { Continent, Pantheon } from "../model/types";
 
 import "server-only";
 
-/** 신화 계열 저장소 (Supabase `pantheons` 또는 메모리 목업) */
+/** 신화 계열 저장소 (Supabase `pantheons` 또는 메모리 목업). 구조 설명은 figure/api/table.ts에 있습니다. */
 export const pantheonRepository = createRepository<"pantheons", Pantheon>({
   table: "pantheons",
   keyColumn: "slug",
   keyOf: (pantheon) => pantheon.slug,
   seed: MOCK_PANTHEONS,
+  // 모델(camelCase) → 행(snake_case)
   toRow: (pantheon) => ({
     slug: pantheon.slug,
     name: pantheon.name,
@@ -25,11 +26,13 @@ export const pantheonRepository = createRepository<"pantheons", Pantheon>({
     description: pantheon.description,
     cover_exhibit_id: pantheon.coverExhibitId,
   }),
+  // 행 → 모델
   fromRow: (row) => ({
     slug: row.slug,
     name: row.name,
     nameEn: row.name_en,
     region: row.region,
+    // DB에서는 그냥 글자지만, 넣을 때 zod가 정해진 대륙만 통과시킵니다.
     continent: row.continent as Continent,
     earliestSource: row.earliest_source,
     eraLabel: row.era_label,

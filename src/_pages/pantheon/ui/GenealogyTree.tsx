@@ -6,7 +6,7 @@ import styles from "./GenealogyTree.module.css";
 
 import type { Genealogy, GenealogyNode } from "@/entities/genealogy";
 
-/** 이름. Ark에 있는 신·인물이면 그 화면으로 가는 링크입니다. */
+/** 사람 이름입니다. Ark에 있는 신·인물이면 그 화면으로 가는 링크, 아니면 글자입니다. */
 function Person({ node }: { node: GenealogyNode }) {
   return (
     <span className={styles.person}>
@@ -25,6 +25,10 @@ function Person({ node }: { node: GenealogyNode }) {
   );
 }
 
+/**
+ * 한 사람과 그 아래(혼인 → 자식)를 그립니다.
+ * 자식을 그릴 때 자기 자신(PersonItem)을 다시 씁니다. 데이터가 나무 구조라 컴포넌트도 재귀로 만듭니다.
+ */
 function PersonItem({ node }: { node: GenealogyNode }) {
   return (
     <li className={styles.item}>
@@ -32,13 +36,16 @@ function PersonItem({ node }: { node: GenealogyNode }) {
       {node.unions && node.unions.length > 0 && (
         <ul className={styles.unions}>
           {node.unions.map((union, index) => (
+            // 배우자 이름을 key로 쓰고, 배우자가 없는 혼인은 순서로 구분합니다.
             <li key={union.partner?.name ?? `alone-${index}`} className={styles.union}>
               <p className={styles.couple}>
+                {/* ‘─’ 기호는 눈으로 보는 표시라 화면 낭독기에는 숨기고, */}
                 <span aria-hidden="true" className={styles.mark}>
                   ─{" "}
                 </span>
                 {union.partner ? (
                   <>
+                    {/* 대신 "배우자"라는 말을 화면 낭독기에만 들려줍니다. */}
                     <span className="sr-only">배우자 </span>
                     <Person node={union.partner} />
                   </>
@@ -63,13 +70,15 @@ function PersonItem({ node }: { node: GenealogyNode }) {
 }
 
 /**
- * 신들의 계보
- * ‘─’ 뒤는 배우자, 들여 쓴 목록은 그 사이의 자식입니다. 중첩 목록이라 화면 낭독기로도 위아래를 따라갈 수 있습니다.
+ * 신들의 계보 절입니다.
+ * ‘─’ 뒤는 배우자, 들여 쓴 목록은 그 사이의 자식입니다. 그림(선·상자)이 아니라 중첩 목록(<ul> 안의 <ul>)으로 만들어
+ * 화면 낭독기로도 위아래 관계를 따라갈 수 있습니다.
  */
 export function GenealogyTree({ genealogy }: { genealogy: Genealogy }) {
   return (
     <section className={`${styles.section} px-global`} aria-labelledby="genealogy-title">
       <Divider />
+      {/* 신 화면의 "계보 전체 보기" 링크가 이 id로 내려옵니다. */}
       <h2 id="genealogy-title" className={styles.title}>
         신들의 계보
       </h2>
@@ -80,6 +89,7 @@ export function GenealogyTree({ genealogy }: { genealogy: Genealogy }) {
       <p className={styles.source}>따른 문헌: {genealogy.source}</p>
       <ul className={styles.tree}>
         {genealogy.roots.map((root, index) => (
+          // 맨 위 세대에 같은 이름이 있을 수 있어 순서를 함께 넣습니다.
           <PersonItem key={`${root.name}-${index}`} node={root} />
         ))}
       </ul>

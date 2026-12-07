@@ -1,17 +1,20 @@
+// 오류 경계가 그리는 화면은 클라이언트 컴포넌트여야 합니다.
 "use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
 import { Button, Callout, Flex, Heading, Text } from "@radix-ui/themes";
 
-import { reportError } from "@/shared/lib";
+import { errorDigest, reportError } from "@/shared/lib";
 
+/** error: 잡힌 오류, retry: 실패한 부분을 다시 그려 보는 함수 */
 type ErrorPageProps = { error: unknown; retry: () => void };
 
-/** 어드민 오류 화면 (Radix Themes). 저장 중이던 내용은 사라질 수 있음을 알립니다. */
+/** 어드민 오류 화면입니다(Radix Themes). 저장 중이던 내용은 사라질 수 있음을 알립니다. */
 export function AdminErrorPage({ error, retry }: ErrorPageProps) {
-  const digest = error instanceof Error && "digest" in error ? String(error.digest) : null;
+  const digest = errorDigest(error);
 
+  // 오류를 콘솔에 찍고 오류 수집으로 보냅니다(그린 뒤에 하는 바깥일).
   useEffect(() => {
     console.error(error);
     reportError(error);
@@ -22,6 +25,7 @@ export function AdminErrorPage({ error, retry }: ErrorPageProps) {
       <Heading as="h1" size="7">
         화면을 불러오지 못했습니다
       </Heading>
+      {/* role="alert": 나타나는 즉시 화면 낭독기가 읽습니다. */}
       <Callout.Root color="red" role="alert" highContrast>
         <Callout.Text>
           데이터베이스나 저장소가 잠시 응답하지 않았을 수 있습니다. 다시 시도해도 같으면 잠시 뒤에
@@ -34,6 +38,7 @@ export function AdminErrorPage({ error, retry }: ErrorPageProps) {
       </Text>
       <Flex gap="3">
         <Button onClick={() => retry()}>다시 시도</Button>
+        {/* asChild: 버튼 모양을 링크(<a>)에 입힙니다. */}
         <Button asChild variant="soft" color="gray">
           <Link href="/admin">대시보드로 가기</Link>
         </Button>

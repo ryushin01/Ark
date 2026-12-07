@@ -1,5 +1,14 @@
 # 버전 기록
 
+## 1.9.1 - 2026-12-07
+
+- 변경(화면·동작은 그대로): 소스 정리와 설명 주석. `src`의 소스 파일(자료 데이터와 ZERO가 읽는 `bonds.ts` 제외)에 줄별 설명 주석을 새로 달고, 아래처럼 고침
+- 최신 문법: 스크롤 위치 되돌리기(`ScrollRestoration`)가 화면 전환 상태를 ref에 옮겨 적던 effect를 `useEffectEvent`로 바꿈. 무한 캔버스·스크롤 되돌리기의 이벤트 해제를 `AbortController` 하나로 모음
+- 공통화: 클래스 잇기 `cx`, CSS 변수 style `cssVars`, 두 자리 번호 `pad2`, 넘겨받음 판단 `useHydrated`, 오류 식별자 `errorDigest`, 출처 판단 `hasKnownArtist`(`shared/lib`). 어드민 폼 여섯 개의 칸 속성 `fieldProps`와 체크박스·라디오 묶음 `FieldGroup`. 여섯 엔티티의 목록 캐시 수명 `setListCacheLife`(`shared/api`)
+- 성능: 홈·계열·신 찾기·어드민 목록이 신·자료를 줄마다 훑던(`find`·`filter`) 것을 미리 묶은 표(`groupBy`·`keyBy`·`countBy`·`Map`)로 바꿈. 신 상세는 두 번에 나눠 기다리던 데이터 읽기를 한 번의 `Promise.all`로 합침
+- 타입: CSS 변수·이미지 파일·오류 값의 `as` 단언을 타입 가드와 도우미로 바꿈. 저장 액션은 검사 결과를 고치지 않고 새 객체를 만듦
+- `shared/lib`의 스타일·글자 도우미를 `style`·`text` 폴더로 묶음(Steiger `shared-lib-grouping`)
+
 ## 1.9.0 - 2026-12-07
 
 - 추가: 원형 비교 화면(`/archetypes`, 메뉴 "원형 비교"). 그리스·북유럽·한국 무속 신화의 창세·홍수·저승 모티프를 모티프별로 나란히 놓고, 세 전통의 이야기와 닮은 점·다른 점을 보여 주며 각 신화 계열 화면으로 이어짐. 모티프 버튼(`aria-pressed`)으로 고르고 모든 내용은 처음부터 문서에 있어 자바스크립트 없이도 첫 모티프를 읽을 수 있음. 기존 계열·신·유물 화면은 그대로

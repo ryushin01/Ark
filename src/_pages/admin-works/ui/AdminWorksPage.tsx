@@ -12,7 +12,7 @@ import { EditLinkCell, Notice, PageHeader } from "@/shared/ui/admin";
 import { WorkForm } from "./WorkForm";
 import { WorkImages } from "./WorkImages";
 
-/** 영향 작품 목록 */
+/** 영향 작품 목록. 어드민이라 비공개(draft) 작품도 모두 보여 줍니다. */
 export async function AdminWorksPage({ saved, deleted }: { saved?: string; deleted?: string }) {
   const works = await getWorks();
 
@@ -27,6 +27,7 @@ export async function AdminWorksPage({ saved, deleted }: { saved?: string; delet
           </Button>
         }
       />
+      {/* 기능 플래그가 꺼져 있으면 "공개로 바꿔도 아직 보이지 않는다"고 미리 알립니다. */}
       {!features.archive && (
         <Callout.Root color="orange" highContrast mb="4">
           <Callout.Text>
@@ -60,8 +61,10 @@ export async function AdminWorksPage({ saved, deleted }: { saved?: string; delet
                 </Flex>
               </Table.RowHeaderCell>
               <Table.Cell>{WORK_MEDIUM_LABEL[work.medium]}</Table.Cell>
+              {/* 연도를 모르면 줄표로 채워 빈 칸처럼 보이지 않게 합니다. */}
               <Table.Cell>{work.year ?? "—"}</Table.Cell>
               <Table.Cell>
+                {/* 색과 함께 글자로도 상태를 알립니다. */}
                 <Badge color={work.status === "published" ? "green" : "gray"}>
                   {WORK_STATUS_LABEL[work.status]}
                 </Badge>
@@ -77,10 +80,7 @@ export async function AdminWorksPage({ saved, deleted }: { saved?: string; delet
 
 /** 작품 만들기(slug 없음)·고치기 */
 export async function AdminWorkEditPage({ slug }: { slug?: string }) {
-  const [work, figures] = await Promise.all([
-    slug ? getWork(slug) : Promise.resolve(null),
-    getFigures(),
-  ]);
+  const [work, figures] = await Promise.all([slug ? getWork(slug) : null, getFigures()]);
   if (slug && !work) notFound();
 
   return (
@@ -93,6 +93,7 @@ export async function AdminWorkEditPage({ slug }: { slug?: string }) {
         work={work ?? undefined}
         figures={figures.map(({ slug: value, name }) => ({ slug: value, name }))}
       />
+      {/* 이미지는 작품이 저장된 뒤에만 올릴 수 있습니다(어느 작품의 그림인지 알아야 하므로). */}
       {work && (
         <Box mt="8">
           <WorkImages

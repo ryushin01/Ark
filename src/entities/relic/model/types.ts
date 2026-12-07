@@ -1,7 +1,8 @@
-/** 유물의 갈래 */
+/** 유물의 갈래. 배열 하나에서 타입까지 만듭니다. */
 export const RELIC_KINDS = ["weapon", "armor", "ornament", "tool", "treasure"] as const;
 export type RelicKind = (typeof RELIC_KINDS)[number];
 
+/** 화면에 보일 갈래 이름 */
 export const RELIC_KIND_LABEL: Record<RelicKind, string> = {
   weapon: "무기",
   armor: "갑옷·방패",
@@ -15,6 +16,7 @@ export const RELIC_KIND_LABEL: Record<RelicKind, string> = {
  * 힘(power)만이 아니라 어떻게 생겨났는지(origin), 그 힘이 무엇을 치르게 했는지(price)를 함께 적습니다.
  */
 export type Relic = {
+  /** 주소 이름. /vault/{slug}의 그 부분이며 기본 키입니다. */
   slug: string;
   name: string;
   nameEn: string;

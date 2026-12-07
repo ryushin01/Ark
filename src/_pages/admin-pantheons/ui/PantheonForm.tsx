@@ -1,3 +1,4 @@
+// 폼의 결과 상태를 다루므로 클라이언트 컴포넌트입니다.
 "use client";
 
 import { useActionState } from "react";
@@ -5,7 +6,7 @@ import Link from "next/link";
 import { Button, Flex, Grid } from "@radix-ui/themes";
 
 import { CONTINENT_LABEL, CONTINENTS, type Pantheon } from "@/entities/pantheon";
-import { INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
+import { fieldProps, type FormValues, INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
 import {
   ConfirmDeleteButton,
   FormStatus,
@@ -23,40 +24,40 @@ type PantheonFormProps = {
   exhibits: { id: string; title: string }[];
 };
 
-/** 신화 계열 만들기·고치기 폼 */
+/** 계열(또는 빈 값)을 폼의 처음 값으로 바꿉니다. 폼의 값은 모두 글자입니다. */
+const toValues = (pantheon?: Pantheon): FormValues => ({
+  slug: pantheon?.slug ?? "",
+  name: pantheon?.name ?? "",
+  nameEn: pantheon?.nameEn ?? "",
+  region: pantheon?.region ?? "",
+  continent: pantheon?.continent ?? "",
+  earliestSource: pantheon?.earliestSource ?? "",
+  eraLabel: pantheon?.eraLabel ?? "",
+  eraYear: pantheon ? String(pantheon.eraYear) : "",
+  summary: pantheon?.summary ?? "",
+  description: pantheon?.description.join("\n\n") ?? "",
+  coverExhibitId: pantheon?.coverExhibitId ?? "",
+});
+
+/** 신화 계열 만들기·고치기 폼. 구조 설명은 admin-figures의 FigureForm에 자세히 적었습니다. */
 export function PantheonForm({ pantheon, exhibits }: PantheonFormProps) {
   const [state, action, isPending] = useActionState(
     savePantheonAction.bind(null, pantheon?.slug ?? null),
     INITIAL_FORM_STATE,
   );
   const lock = useSubmitLock(state);
-  const values: Record<string, string | string[]> = state.values ?? {
-    slug: pantheon?.slug ?? "",
-    name: pantheon?.name ?? "",
-    nameEn: pantheon?.nameEn ?? "",
-    region: pantheon?.region ?? "",
-    continent: pantheon?.continent ?? "",
-    earliestSource: pantheon?.earliestSource ?? "",
-    eraLabel: pantheon?.eraLabel ?? "",
-    eraYear: pantheon ? String(pantheon.eraYear) : "",
-    summary: pantheon?.summary ?? "",
-    description: pantheon?.description.join("\n\n") ?? "",
-    coverExhibitId: pantheon?.coverExhibitId ?? "",
-  };
-  const field = (name: string) => ({
-    name,
-    defaultValue: String(values[name] ?? ""),
-    error: state.fieldErrors?.[name]?.[0],
-  });
+  const field = fieldProps(state, toValues(pantheon));
 
   return (
     <Flex direction="column" gap="5">
       <FormStatus state={state} />
       <form action={action} onSubmit={lock} noValidate>
+        {/* 제출할 때마다 다시 만들어, 돌려받은 값을 기본값으로 다시 채웁니다. */}
         <Flex key={state.submittedAt ?? "initial"} direction="column" gap="4">
           <Grid columns={{ initial: "1", sm: "2" }} gap="4">
             <TextInput {...field("name")} label="이름" required />
             <TextInput {...field("nameEn")} label="영문 이름" required lang="en" />
+            {/* 주소 이름은 새로 만들 때만 받습니다. */}
             {!pantheon && (
               <TextInput
                 {...field("slug")}

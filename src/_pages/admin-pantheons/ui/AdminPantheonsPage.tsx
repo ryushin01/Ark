@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, Link as RadixLink, Table } from "@radix-ui/themes";
+import countBy from "lodash-es/countBy";
 
 import { getExhibits } from "@/entities/exhibit/index.server";
 import { getFigures } from "@/entities/figure/index.server";
@@ -12,6 +13,8 @@ import { PantheonForm } from "./PantheonForm";
 /** 신화 계열 목록 */
 export async function AdminPantheonsPage({ saved, deleted }: { saved?: string; deleted?: string }) {
   const [pantheons, figures] = await Promise.all([getPantheons(), getFigures()]);
+  /** 계열의 주소 이름 → 신의 수. 계열마다 신 목록 전체를 세지 않도록 한 번에 셉니다. */
+  const figureCounts = countBy(figures, "pantheonSlug");
 
   return (
     <>
@@ -44,9 +47,10 @@ export async function AdminPantheonsPage({ saved, deleted }: { saved?: string; d
               <Table.Cell>{pantheon.eraLabel}</Table.Cell>
               <Table.Cell>{pantheon.earliestSource}</Table.Cell>
               <Table.Cell>
+                {/* 신의 수를 누르면 그 계열로 거른 신 목록으로 갑니다. */}
                 <RadixLink asChild>
                   <Link href={`/admin/figures?pantheon=${pantheon.slug}`}>
-                    {figures.filter((figure) => figure.pantheonSlug === pantheon.slug).length}명
+                    {figureCounts[pantheon.slug] ?? 0}명
                   </Link>
                 </RadixLink>
               </Table.Cell>
@@ -61,10 +65,7 @@ export async function AdminPantheonsPage({ saved, deleted }: { saved?: string; d
 
 /** 신화 계열 만들기(slug 없음)·고치기 */
 export async function AdminPantheonEditPage({ slug }: { slug?: string }) {
-  const [pantheon, exhibits] = await Promise.all([
-    slug ? getPantheon(slug) : Promise.resolve(null),
-    getExhibits(),
-  ]);
+  const [pantheon, exhibits] = await Promise.all([slug ? getPantheon(slug) : null, getExhibits()]);
   if (slug && !pantheon) notFound();
 
   return (
@@ -79,6 +80,7 @@ export async function AdminPantheonEditPage({ slug }: { slug?: string }) {
       />
       <PantheonForm
         pantheon={pantheon ?? undefined}
+        // 폼에는 고르기 목록에 필요한 두 값만 넘깁니다(자료 수백 점의 그림 정보까지 보내지 않습니다).
         exhibits={exhibits.map(({ id, title }) => ({ id, title }))}
       />
     </>

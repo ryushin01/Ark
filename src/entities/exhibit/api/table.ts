@@ -7,7 +7,7 @@ import type { ArchiveImage } from "@/shared/lib";
 
 import "server-only";
 
-/** 소장 자료 저장소 (Supabase `exhibits` 또는 메모리 목업) */
+/** 소장 자료 저장소 (Supabase `exhibits` 또는 메모리 목업). 구조 설명은 figure/api/table.ts에 있습니다. */
 export const exhibitRepository = createRepository<"exhibits", Exhibit>({
   table: "exhibits",
   keyColumn: "id",
@@ -21,6 +21,8 @@ export const exhibitRepository = createRepository<"exhibits", Exhibit>({
     date_label: exhibit.dateLabel,
     holder: exhibit.holder,
     note: exhibit.note,
+    // image는 DB의 jsonb 컬럼 하나에 통째로 넣습니다. 생성된 타입은 "아무 JSON"(Json)이라
+    // 우리 타입(ArchiveImage)과 바로 맞지 않아, unknown을 거쳐 바꿔 줍니다. 모양은 입력 검사(zod)가 보장합니다.
     image: exhibit.image as unknown as NonNullable<Json>,
   }),
   fromRow: (row) => ({

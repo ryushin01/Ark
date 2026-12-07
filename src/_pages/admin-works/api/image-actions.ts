@@ -1,5 +1,7 @@
+// 이 파일의 함수는 모두 서버 액션입니다.
 "use server";
 
+// refresh: 지금 화면을 새 데이터로 다시 그리게 합니다. updateTag: 이름표가 붙은 캐시를 바로 버립니다.
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 
@@ -16,6 +18,7 @@ import {
   withValues,
 } from "@/shared/lib";
 
+/** 이미지와 함께 받는 정보의 규칙. 이 화면에서만 쓰므로 엔티티가 아니라 여기에 둡니다. */
 const imageInfoSchema = z.object({
   alt: z
     .string()
@@ -25,6 +28,9 @@ const imageInfoSchema = z.object({
   license: z.string().trim().min(1, "권리 표기를 입력해 주세요. 예) © 2004 TYPE-MOON"),
   sourceUrl: z.url("출처 주소를 https://로 시작하는 주소로 입력해 주세요."),
 });
+
+/** 그사이 작품이 지워졌을 때 돌려주는 결과 */
+const DELETED_WORK: FormState = { status: "error", message: "이미 삭제된 작품입니다." };
 
 /**
  * 작품 이미지 추가
@@ -40,23 +46,33 @@ export async function addWorkImageAction(
   const denied = await checkWritePermission();
   if (denied) return withValues(denied, values);
 
-  const file = formData.get("image");
-  const fileProblem = checkImageFile(file);
+  // 파일과 글자 칸을 모두 검사한 뒤, 오류를 합쳐 한 번에 보여 줍니다.
+  const upload = formData.get("image");
+  const fileProblem = checkImageFile(upload);
   const parsed = imageInfoSchema.safeParse(values);
-  if (!parsed.success || fileProblem) {
-    const fieldErrors = {
-      ...(parsed.success ? {} : toFieldErrors(parsed.error).fieldErrors),
-      ...(fileProblem ? { image: [fileProblem] } : {}),
-    } as Record<string, string[]>;
+  // checkImageFile이 문제없다고 했으면 upload는 File입니다. instanceof로 한 번 더 확인해 타입을 좁힙니다.
+  if (!parsed.success || fileProblem || !(upload instanceof File)) {
+    const fieldErrors: Record<string, string[]> = {};
+    if (!parsed.success) {
+      // zod 오류를 칸별로 옮겨 담습니다. 값이 없는 칸(undefined)은 건너뜁니다.
+      for (const [name, messages] of Object.entries(
+        toFieldErrors(parsed.error).fieldErrors ?? {},
+      )) {
+        if (messages) fieldErrors[name] = messages;
+      }
+    }
+    if (fileProblem) fieldErrors.image = [fileProblem];
     return withValues(fieldErrorsState(fieldErrors), values);
   }
 
   const work = await getWork(slug);
-  if (!work) return { status: "error", message: "이미 삭제된 작품입니다." };
+  if (!work) return DELETED_WORK;
 
-  const uploaded = await uploadImage(file as File, `works/${slug}-${Date.now()}.jpg`);
+  // 1) 그림 올리기. 경로에 시각을 붙여 매번 새 파일로 올립니다.
+  const uploaded = await uploadImage(upload, `works/${slug}-${Date.now()}.jpg`);
   if (!uploaded.ok) return fieldError(values, uploaded.message, "image", uploaded.message);
 
+  // 2) DB에 저장. 지금 목록 뒤에 새 그림을 붙입니다.
   const { alt, artist, license, sourceUrl } = parsed.data;
   let saved: Awaited<ReturnType<typeof setWorkImages>>;
   try {
@@ -72,11 +88,12 @@ export async function addWorkImageAction(
   if (!saved) {
     // 올리는 사이 작품이 지워졌습니다.
     await removeStoredImage(uploaded.image.src);
-    return { status: "error", message: "이미 삭제된 작품입니다." };
+    return DELETED_WORK;
   }
   updateTag(WORK_TAG);
-  // 같은 화면에 머무르므로, 이미지 목록이 새 데이터로 다시 그려지게 합니다.
+  // 같은 화면에 머무르므로(다른 저장 액션처럼 목록으로 떠나지 않음), 이미지 목록이 새 데이터로 다시 그려지게 합니다.
   refresh();
+  // submittedAt을 주면 폼이 새로 만들어져 입력 칸이 비워집니다.
   return { status: "success", message: "이미지를 추가했습니다.", submittedAt: Date.now() };
 }
 
@@ -85,7 +102,8 @@ export async function removeWorkImageAction(slug: string, src: string): Promise<
   const denied = await checkWritePermission();
   if (denied) return denied;
   const work = await getWork(slug);
-  if (!work) return { status: "error", message: "이미 삭제된 작품입니다." };
+  if (!work) return DELETED_WORK;
+  // DB에서 먼저 빼고(그 그림만 뺀 새 목록으로 바꿈), 그다음 파일을 지웁니다.
   await setWorkImages(
     slug,
     work.images.filter((image) => image.src !== src),

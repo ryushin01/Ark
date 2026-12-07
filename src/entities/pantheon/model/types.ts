@@ -1,8 +1,10 @@
-/** 신화가 전해진 대륙. 홈 연대기를 거를 때 씁니다. */
+/** 신화가 전해진 대륙. 홈의 계열 목록과 신 찾기를 거를 때 씁니다. 배열 하나에서 타입까지 만듭니다. */
 export const CONTINENTS = ["asia", "europe", "africa", "americas", "oceania"] as const;
 
+/** "asia" | "europe" | "africa" | "americas" | "oceania" */
 export type Continent = (typeof CONTINENTS)[number];
 
+/** 화면에 보일 대륙 이름 */
 export const CONTINENT_LABEL: Record<Continent, string> = {
   asia: "아시아",
   europe: "유럽",
@@ -13,6 +15,7 @@ export const CONTINENT_LABEL: Record<Continent, string> = {
 
 /** 신화 계열 (예: 그리스 신화) */
 export type Pantheon = {
+  /** 주소 이름. /pantheons/{slug}의 그 부분이며 기본 키입니다. */
   slug: string;
   name: string;
   nameEn: string;
@@ -25,7 +28,9 @@ export type Pantheon = {
   eraLabel: string;
   /** 정렬용 연도. 기원전은 음수 */
   eraYear: number;
+  /** 한 줄 소개 */
   summary: string;
+  /** 소개 문단들 */
   description: string[];
   /** 대표 이미지로 쓸 자료 id */
   coverExhibitId: string;
