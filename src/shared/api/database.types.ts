@@ -154,6 +154,40 @@ export type Database = {
           },
         ];
       };
+      motifs: {
+        Row: {
+          archetype: string;
+          common: Json;
+          differences: Json;
+          entries: Json;
+          label: string;
+          slug: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archetype: string;
+          common?: Json;
+          differences?: Json;
+          entries?: Json;
+          label: string;
+          slug: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          archetype?: string;
+          common?: Json;
+          differences?: Json;
+          entries?: Json;
+          label?: string;
+          slug?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       pantheons: {
         Row: {
           continent: string;

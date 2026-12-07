@@ -6,7 +6,7 @@ import Link from "next/link";
 
 import styles from "./MotifExplorer.module.css";
 
-import type { Motif, MotifId, Tradition } from "../model";
+import type { Motif, Tradition } from "@/entities/motif";
 
 type MotifExplorerProps = { motifs: readonly Motif[]; traditions: readonly Tradition[] };
 
@@ -17,7 +17,7 @@ type MotifExplorerProps = { motifs: readonly Motif[]; traditions: readonly Tradi
  */
 export function MotifExplorer({ motifs, traditions }: MotifExplorerProps) {
   // 지금 고른 모티프. 처음에는 첫 번째입니다(목록이 비어 있으면 undefined).
-  const [active, setActive] = useState<MotifId | undefined>(motifs[0]?.id);
+  const [active, setActive] = useState<string | undefined>(motifs[0]?.slug);
   // "전통 id → 전통" 표. 카드마다 목록을 훑지 않고 바로 찾습니다.
   const traditionById = new Map(traditions.map((tradition) => [tradition.id, tradition]));
 
@@ -27,13 +27,13 @@ export function MotifExplorer({ motifs, traditions }: MotifExplorerProps) {
       <div role="group" aria-label="모티프 고르기" className={styles.tabs}>
         {motifs.map((motif) => (
           <button
-            key={motif.id}
+            key={motif.slug}
             type="button"
             className={styles.tab}
-            aria-pressed={motif.id === active}
+            aria-pressed={motif.slug === active}
             // 이 버튼이 어느 구역을 여닫는지 id로 잇습니다.
-            aria-controls={`motif-${motif.id}`}
-            onClick={() => setActive(motif.id)}
+            aria-controls={`motif-${motif.slug}`}
+            onClick={() => setActive(motif.slug)}
           >
             {motif.label}
           </button>
@@ -42,14 +42,14 @@ export function MotifExplorer({ motifs, traditions }: MotifExplorerProps) {
 
       {motifs.map((motif) => (
         <section
-          key={motif.id}
-          id={`motif-${motif.id}`}
+          key={motif.slug}
+          id={`motif-${motif.slug}`}
           className={styles.panel}
-          aria-labelledby={`motif-${motif.id}-title`}
+          aria-labelledby={`motif-${motif.slug}-title`}
           // hidden: 화면에서도, 화면 낭독기에서도 숨깁니다. 고른 모티프만 보입니다.
-          hidden={motif.id !== active}
+          hidden={motif.slug !== active}
         >
-          <h2 id={`motif-${motif.id}-title`} className={styles.panelTitle}>
+          <h2 id={`motif-${motif.slug}-title`} className={styles.panelTitle}>
             {motif.label}
           </h2>
           <p className={styles.archetype}>{motif.archetype}</p>

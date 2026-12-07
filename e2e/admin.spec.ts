@@ -62,7 +62,7 @@ test("데모 계정은 둘러볼 수 있지만 저장은 막힙니다", async ({
 
 test("대시보드는 관리 메뉴의 항목을 같은 순서로 세어 보여 줍니다", async ({ page }) => {
   await login(page, "demo");
-  const sections = ["신화 계열", "신·인물", "계보", "소장 자료", "유물", "영향 작품"];
+  const sections = ["신화 계열", "신·인물", "계보", "소장 자료", "유물", "원형 비교", "영향 작품"];
   const menu = page.getByRole("navigation", { name: "관리 메뉴" }).getByRole("link");
   const cards = page.getByRole("main").getByRole("listitem");
   await expect(menu).toHaveCount(sections.length + 1);
@@ -181,6 +181,38 @@ test("관리자는 신화 계열을 만들고 지울 수 있습니다. 신이 �
   ).toBeVisible();
 });
 
+test("관리자는 원형 비교의 모티프를 고치고, 빈 칸이 있으면 그 칸에서 안내를 받습니다", async ({
+  page,
+}) => {
+  await login(page, "admin");
+  await page.goto("/admin/motifs");
+  await page.getByRole("link", { name: /신들의 다툼 고치기/ }).click();
+  await expect(page).toHaveURL("/admin/motifs/contest");
+
+  // 전통별 칸은 <fieldset>으로 묶여 있어 "북유럽의 이야기" 그룹 안에서 찾습니다.
+  const norse = page.getByRole("group", { name: "북유럽의 이야기" });
+  const episode = norse.getByLabel(/^이야기 이름/);
+  await expect(episode).toHaveValue("에시르와 바니르의 전쟁");
+  await episode.fill("");
+  await page.getByRole("button", { name: "저장" }).click();
+  await expect(norse.getByText("이야기 이름을 입력해 주세요.")).toBeVisible();
+  // 오류가 난 칸은 aria-invalid로 표시됩니다.
+  await expect(norse.getByLabel(/^이야기 이름/)).toHaveAttribute("aria-invalid", "true");
+
+  await norse.getByLabel(/^이야기 이름/).fill("E2E: 첫 전쟁과 화해");
+  await page.getByRole("button", { name: "저장" }).click();
+  await expect(page).toHaveURL(/\/admin\/motifs\?saved=contest/);
+
+  // 공개 화면에 반영됩니다.
+  await expect(async () => {
+    await page.goto("/archetypes");
+    await page.getByRole("button", { name: "신들의 다툼" }).click();
+    await expect(page.getByRole("heading", { name: "E2E: 첫 전쟁과 화해" })).toBeVisible({
+      timeout: 1000,
+    });
+  }).toPass();
+});
+
 test("관리자는 유물을 고치고, 지닌 이를 비우면 안내를 받습니다", async ({ page }) => {
   await login(page, "admin");
   await page.goto("/admin/relics/gram");
@@ -251,6 +283,8 @@ for (const path of [
   "/admin/genealogies/greek",
   "/admin/relics",
   "/admin/relics/mjolnir",
+  "/admin/motifs",
+  "/admin/motifs/flood",
 ]) {
   test(`${path}: 접근성 위반이 없습니다 (axe)`, async ({ page }) => {
     if (path !== "/admin/login") await login(page, "demo");

@@ -2,8 +2,36 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { MOTIFS, TRADITIONS } from "../model";
+import { type Motif, TRADITIONS } from "@/entities/motif";
+
 import { MotifExplorer } from "./MotifExplorer";
+
+/** 시험용 모티프를 만듭니다. 전통마다 이야기 하나씩을 채우고, 필요한 이야기 이름만 episodes로 바꿉니다. */
+const motif = (
+  slug: string,
+  label: string,
+  order: number,
+  episodes: Record<string, string> = {},
+): Motif => ({
+  slug,
+  label,
+  archetype: `${label}의 원형`,
+  common: ["닮은 점 하나"],
+  differences: ["다른 점 하나"],
+  entries: TRADITIONS.map((tradition) => ({
+    tradition: tradition.id,
+    episode: episodes[tradition.id] ?? `${tradition.label}의 ${label} 이야기`,
+    summary: "줄거리",
+    figures: ["누군가"],
+    sources: "문헌",
+  })),
+  order,
+});
+
+const MOTIFS = [
+  motif("creation", "창세", 1),
+  motif("flood", "홍수", 2, { greek: "데우칼리온과 퓌라", hindu: "마누와 물고기" }),
+];
 
 describe("MotifExplorer", () => {
   it("처음에는 창세만 보이고, 모티프를 고르면 그 모티프의 다섯 전통이 보인다", async () => {

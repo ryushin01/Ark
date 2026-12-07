@@ -36,7 +36,15 @@ const rounds = z.coerce
   .max(50)
   .parse(process.argv[3] ?? 5);
 
-const TABLES = ["pantheons", "figures", "exhibits", "relics", "genealogies", "works"] as const;
+const TABLES = [
+  "pantheons",
+  "figures",
+  "exhibits",
+  "relics",
+  "genealogies",
+  "works",
+  "motifs",
+] as const;
 
 const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, {
   auth: { persistSession: false },
