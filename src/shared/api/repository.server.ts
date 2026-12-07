@@ -47,7 +47,10 @@ type RepositoryConfig<T extends TableName, M> = {
   seed: readonly M[];
   /** 모델 → 행. 생성된 DB 타입으로 컬럼 이름과 필수 값을 검사합니다. */
   toRow: (model: M) => TableInsert<T>;
-  /** 행 → 모델 */
+  /**
+   * 행 → 모델. 값이 정해진 모양이 아니면 예외를 던집니다(zod의 parse).
+   * 읽을 때는 그 행만 건너뛰고 기록을 남깁니다.
+   */
   fromRow: (row: TableRow<T>) => M;
 };
 
@@ -106,6 +109,23 @@ export function createRepository<T extends TableName, M>(
     }
   };
 
+  /**
+   * 읽은 행을 모델로 바꿉니다. 모양이 맞지 않는 행이면 null을 돌려주고 서버 기록에 남깁니다.
+   * 잘못된 행 하나 때문에 목록 전체가 실패하지 않게 하려는 것입니다. 나머지 행은 정상으로 보입니다.
+   */
+  const readRow = (row: TableRow<T>): M | null => {
+    try {
+      return fromRow(row);
+    } catch (error) {
+      console.error(
+        `[data] ${table}: 모양이 맞지 않는 행을 건너뜁니다. (${String(row[keyColumn])}: ${
+          error instanceof Error ? error.message : String(error)
+        })`,
+      );
+      return null;
+    }
+  };
+
   /** Supabase 쿼리를 시작합니다. 연결하지 않았으면 null입니다. */
   const query = (): LooseQuery | null => {
     const supabase = getSupabase();
@@ -126,7 +146,8 @@ export function createRepository<T extends TableName, M>(
           // supabase-js는 실패를 error로 돌려주므로, 직접 예외로 바꿔 readOrFallback이 잡게 합니다.
           if (error) throw new Error(`${table} 목록을 읽지 못했습니다: ${error.message}`);
           // 행(DB의 snake_case)을 모델(앱의 camelCase)로 바꿉니다.
-          return (data as TableRow<T>[]).map(fromRow);
+          // flatMap: 바꾼 것이 null이면 빈 배열을 돌려줘 결과에서 빠지게 합니다.
+          return (data as TableRow<T>[]).flatMap((row) => readRow(row) ?? []);
         },
         () => mock.list(),
       );
@@ -140,7 +161,7 @@ export function createRepository<T extends TableName, M>(
           // maybeSingle: 행이 없으면 오류가 아니라 null을 줍니다.
           const { data, error } = await from.select("*").eq(keyColumn, key).maybeSingle();
           if (error) throw new Error(`${table}에서 ${key}를 읽지 못했습니다: ${error.message}`);
-          return data ? fromRow(data as TableRow<T>) : null;
+          return data ? readRow(data as TableRow<T>) : null;
         },
         () => mock.find(is(key)) ?? null,
       );

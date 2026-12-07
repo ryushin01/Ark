@@ -21,7 +21,11 @@ const repository = createRepository<"pantheons", Item>({
   seed: [{ slug: "seed", name: "시드" }],
   // 테스트용 최소 행이라 필수 컬럼을 다 채우지 않습니다.
   toRow: (item) => ({ slug: item.slug, name: item.name }) as never,
-  fromRow: (row) => ({ slug: row.slug, name: row.name }),
+  // 이름이 비어 있으면 "모양이 맞지 않는 행"으로 보고 예외를 던집니다(엔티티의 zod parse를 흉내 냄).
+  fromRow: (row) => {
+    if (!row.name) throw new Error("이름이 비어 있습니다");
+    return { slug: row.slug, name: row.name };
+  },
 });
 
 beforeEach(() => {
@@ -58,6 +62,19 @@ describe("createRepository (Supabase 연결)", () => {
     expect(await repository.update("none", { slug: "none", name: "" })).toBeNull();
     expect(await repository.remove("zeus")).toBe(true);
     expect(await repository.remove("zeus")).toBe(false);
+  });
+
+  it("모양이 맞지 않는 행은 그 행만 건너뛰고 기록을 남깁니다(시드로 대신하지 않음)", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    await repository.insert({ slug: "zeus", name: "제우스" });
+    // 누가 DB를 직접 고쳐 잘못된 값이 들어간 상황: 가짜 테이블에 바로 넣습니다.
+    fake.rows("pantheons").push({ slug: "broken", name: "" });
+
+    expect(await repository.list()).toEqual([{ slug: "zeus", name: "제우스" }]);
+    expect(await repository.find("broken")).toBeNull();
+    expect(repository.servingFallback()).toBe(false);
+    expect(logged).toHaveBeenCalledWith(expect.stringContaining("pantheons"));
+    expect(logged).toHaveBeenCalledWith(expect.stringContaining("broken"));
   });
 
   it("키로 읽다가 오류가 나면 시드로 대신합니다", async () => {

@@ -2,11 +2,18 @@
  * 엔티티 사이의 참조 검사: 목업 데이터가 서로 가리키는 신·자료가 실제로 있는지 확인합니다.
  * 여러 엔티티의 목업을 함께 읽어야 해서 FSD 슬라이스 밖(scripts)에 둡니다.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { MOCK_EXHIBITS } from "../src/entities/exhibit/api/mock-data";
 import { MOCK_FIGURES } from "../src/entities/figure/api/mock-data";
+import { MOCK_GENEALOGIES } from "../src/entities/genealogy/api/mock-data";
+import { genealogyNodesSchema } from "../src/entities/genealogy/model/schema";
 import { MOCK_RELICS } from "../src/entities/relic/api/mock-data";
+import { MOCK_WORKS } from "../src/entities/work/api/mock-data";
+
+// 행 검사 규칙은 서버 전용 파일이라, 테스트에서는 "server-only" 표시를 빈 모듈로 바꿔 읽습니다.
+vi.mock("server-only", () => ({}));
+const { archiveImageSchema } = await import("../src/shared/api/row-schemas.server");
 
 const figures = new Set(MOCK_FIGURES.map((figure) => figure.slug));
 const exhibits = new Set(MOCK_EXHIBITS.map((exhibit) => exhibit.id));
@@ -23,5 +30,29 @@ describe("목업 데이터 참조", () => {
   it("소장 자료가 Ark에 있는 신·인물을 가리킨다", () => {
     for (const exhibit of MOCK_EXHIBITS)
       expect(figures.has(exhibit.figureSlug), exhibit.id).toBe(true);
+  });
+});
+
+/**
+ * 시드 데이터가 "DB에서 읽을 때의 검사 규칙"을 통과하는지 봅니다.
+ * 시드는 운영 DB에 그대로 반영되므로, 여기서 통과하지 못하는 값은 운영에서 읽을 때 건너뛰어져 화면에서 사라집니다.
+ */
+describe("시드 데이터와 행 검사 규칙", () => {
+  it("모든 소장 자료의 그림이 그림 규칙에 맞다", () => {
+    for (const exhibit of MOCK_EXHIBITS)
+      expect(archiveImageSchema.safeParse(exhibit.image).success, exhibit.id).toBe(true);
+  });
+
+  it("모든 영향 작품의 그림이 그림 규칙에 맞다", () => {
+    for (const work of MOCK_WORKS)
+      for (const image of work.images)
+        expect(archiveImageSchema.safeParse(image).success, work.slug).toBe(true);
+  });
+
+  it("모든 계보가 계보 규칙에 맞다", () => {
+    for (const genealogy of MOCK_GENEALOGIES)
+      expect(genealogyNodesSchema.safeParse(genealogy.roots).success, genealogy.pantheonSlug).toBe(
+        true,
+      );
   });
 });

@@ -1,11 +1,12 @@
-import { createRepository, type Json } from "@/shared/api/index.server";
+import { archiveImageSchema, createRepository, enumOf, type Json } from "@/shared/api/index.server";
 
+import { type Exhibit, EXHIBIT_KINDS } from "../model/types";
 import { MOCK_EXHIBITS } from "./mock-data";
 
-import type { Exhibit, ExhibitKind } from "../model/types";
-import type { ArchiveImage } from "@/shared/lib";
-
 import "server-only";
+
+/** 분류 값의 규칙. 한 번 만들어 두고 행마다 다시 씁니다. */
+const kindSchema = enumOf(EXHIBIT_KINDS);
 
 /** 소장 자료 저장소 (Supabase `exhibits` 또는 메모리 목업). 구조 설명은 figure/api/table.ts에 있습니다. */
 export const exhibitRepository = createRepository<"exhibits", Exhibit>({
@@ -29,10 +30,11 @@ export const exhibitRepository = createRepository<"exhibits", Exhibit>({
     id: row.id,
     figureSlug: row.figure_slug,
     title: row.title,
-    kind: row.kind as ExhibitKind,
+    // 정해진 분류인지, 그림(jsonb)이 필요한 칸을 다 가졌는지 실제로 검사합니다. 아니면 이 행은 건너뜁니다.
+    kind: kindSchema.parse(row.kind),
     dateLabel: row.date_label,
     holder: row.holder,
     note: row.note,
-    image: row.image as unknown as ArchiveImage,
+    image: archiveImageSchema.parse(row.image),
   }),
 });

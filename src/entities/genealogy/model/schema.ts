@@ -32,6 +32,9 @@ const unionSchema: z.ZodType<GenealogyUnion> = z.lazy(() =>
   }),
 );
 
+/** 계보 전체(맨 위 세대의 목록)의 규칙. 어드민 입력과 DB에서 읽은 값(jsonb)을 같은 규칙으로 검사합니다. */
+export const genealogyNodesSchema = z.array(nodeSchema);
+
 /**
  * JSON 글을 읽어 계보 사람 목록으로 바꿉니다. 형식이 틀리면 어디가 틀렸는지 알려 줍니다.
  * transform의 두 번째 인자(context)로 오류를 직접 더할 수 있습니다. 그때는 z.NEVER를 돌려줘 "값 없음"을 표시합니다.
@@ -48,7 +51,7 @@ const rootsSchema = z.string().transform((text, context) => {
     return z.NEVER;
   }
   // 2단계: JSON의 모양이 계보인지. safeParse는 예외를 던지지 않고 결과 객체를 돌려줍니다.
-  const parsed = z.array(nodeSchema).safeParse(value);
+  const parsed = genealogyNodesSchema.safeParse(value);
   if (!parsed.success) {
     // 오류가 여러 개여도 첫 번째만 알려 줍니다. 하나씩 고쳐 나가는 편이 읽기 쉽습니다.
     const [issue] = parsed.error.issues;
