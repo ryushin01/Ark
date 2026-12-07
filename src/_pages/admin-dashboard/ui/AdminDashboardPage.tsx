@@ -13,11 +13,15 @@ import { PageHeader } from "@/shared/ui/admin";
 
 import styles from "./AdminDashboardPage.module.css";
 
+/** 대체 텍스트가 이 글자 수보다 짧으면 "확인 필요"로 셉니다(입력 규칙의 최소 길이와 같습니다). */
+const MIN_ALT_LENGTH = 5;
+
 /**
  * 대시보드: 항목별 개수(어드민 메뉴 순서), 데이터 저장 방식 안내
  * 항목은 번호와 사선이 붙은 큰 세리프 목록으로 보여 줍니다. 번호는 CSS 카운터라 읽는 이름에 들어가지 않습니다.
  */
 export async function AdminDashboardPage() {
+  // 여섯 가지를 동시에 읽습니다(워터폴 방지).
   const [pantheons, figures, genealogies, exhibits, relics, works] = await Promise.all([
     getPantheons(),
     getFigures(),
@@ -26,10 +30,16 @@ export async function AdminDashboardPage() {
     getRelics(),
     getWorks(),
   ]);
+  // 손봐야 할 것들의 개수
   const draftCount = works.filter((work) => work.status === "draft").length;
-  const missingAlt = exhibits.filter((exhibit) => exhibit.image.alt.trim().length < 5).length;
+  const missingAlt = exhibits.filter(
+    (exhibit) => exhibit.image.alt.trim().length < MIN_ALT_LENGTH,
+  ).length;
   const relicsWithoutImage = relics.filter((relic) => relic.exhibitId === null).length;
+  // 데이터를 어디에 저장하는지. 두 군데서 쓰므로 한 번만 확인합니다.
+  const usesSupabase = isSupabaseEnabled();
 
+  // 화면에 그릴 항목들. 배열로 만들어 두고 아래에서 map으로 한 번에 그립니다.
   const cards = [
     {
       href: "/admin/pantheons",
@@ -72,13 +82,14 @@ export async function AdminDashboardPage() {
   return (
     <>
       <PageHeader hero title="대시보드" description="도서관에 등록된 항목을 한눈에 봅니다." />
+      {/* 큰 제목 아래의 "아래로" 안내. 누르면 항목 제목으로 내려갑니다. */}
       <a href="#admin-items" className={styles.scrollCue}>
         항목 보기
       </a>
       <Flex direction="column" gap="3" mb="9" className={styles.notices}>
-        <Callout.Root color={isSupabaseEnabled() ? "green" : "gray"} highContrast>
+        <Callout.Root color={usesSupabase ? "green" : "gray"} highContrast>
           <Callout.Text>
-            {isSupabaseEnabled()
+            {usesSupabase
               ? "Supabase 데이터베이스에 저장하고, 이미지는 Supabase Storage에 올립니다."
               : "지금은 목업 저장소로 동작합니다. 저장한 내용은 서버가 다시 시작되면 처음 데이터로 돌아가고, 이미지 업로드는 쓸 수 없습니다."}
           </Callout.Text>
@@ -93,6 +104,7 @@ export async function AdminDashboardPage() {
         )}
       </Flex>
       <section aria-labelledby="admin-items" className={styles.section}>
+        {/* tabIndex={-1}: 위의 "항목 보기" 링크로 왔을 때 초점을 받을 수 있게 합니다. */}
         <Heading as="h2" id="admin-items" tabIndex={-1} className={styles.sectionTitle}>
           항목
         </Heading>

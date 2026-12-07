@@ -5,6 +5,8 @@
  * - 서버 오류: onRequestError에서 잡은 오류를 envelope으로 만들어 보냅니다. @sentry/nextjs 없이 fetch 한 번으로 보냅니다.
  */
 
+import { errorDigest } from "./digest";
+
 /** DSN(Sentry 프로젝트 주소)을 풀어 놓은 모양. 예) https://공개키@o123.ingest.sentry.io/456 */
 export type Dsn = { host: string; projectId: string; publicKey: string; url: string };
 
@@ -107,14 +109,6 @@ export function parseStack(stack: string | undefined): Frame[] {
   return frames.reverse();
 }
 
-/** Next.js가 서버 오류에 붙여 주는 digest(오류를 찾는 짧은 번호)를 꺼냅니다. 없으면 undefined입니다. */
-function digestOf(error: unknown) {
-  // `in`으로 속성이 있는지 확인하면 TypeScript가 그 속성을 읽도록 허락합니다(단언 없이).
-  return typeof error === "object" && error !== null && "digest" in error
-    ? String(error.digest)
-    : undefined;
-}
-
 /**
  * 서버 오류 하나를 envelope 문자열로 만듭니다.
  * 요청 헤더·쿠키·쿼리 문자열은 넣지 않습니다. 오류 내용과 어느 경로에서 났는지만 보냅니다.
@@ -128,7 +122,7 @@ export function buildServerErrorEnvelope(
 ): string {
   // throw는 무엇이든 던질 수 있으므로(글자, 객체…) Error가 아니면 Error로 감쌉니다.
   const err = error instanceof Error ? error : new Error(String(error));
-  const digest = digestOf(error);
+  const digest = errorDigest(error);
   const frames = parseStack(err.stack);
   // ?나 # 뒤는 잘라 냅니다(검색어·토큰이 새지 않게).
   const [path = ""] = context.path.split(/[?#]/);
