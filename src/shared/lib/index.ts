@@ -31,6 +31,8 @@ export { isMotionOff, useMotionOff } from "./hooks/use-motion-off";
 export { initMonitoring, reportError } from "./monitoring";
 // 그림이 없을 때 쓰는 이름 첫 글자
 export { monogram } from "./text/monogram";
+// 번호를 두 자리로 맞추기
+export { pad2 } from "./text/pad";
 // 자료 그림 주소 고르기(원본 그대로 / 작은 그림)
 export { skipsOptimization, smallSrc, tinySrc } from "./original-images";
 // 주소의 검색 조건 읽기

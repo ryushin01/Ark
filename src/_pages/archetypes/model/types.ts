@@ -1,20 +1,23 @@
-/** 비교하는 신화 전통. pantheonSlug는 `/pantheons/<slug>` 화면과 이어집니다. */
+/** 비교하는 신화 전통의 이름표입니다. 정해진 세 값만 쓸 수 있는 유니온 타입입니다. */
 export type TraditionId = "greek" | "norse" | "korean-shamanic";
 
+/** 비교하는 모티프(되풀이되는 이야기 틀): 창세, 홍수, 저승 */
 export type MotifId = "creation" | "flood" | "underworld";
 
+/** 한 전통이 한 모티프를 전하는 이야기 */
 export type TraditionEntry = {
   tradition: TraditionId;
   /** 이야기 이름 (예: 데우칼리온의 홍수) */
   episode: string;
   /** 줄거리 요약 */
   summary: string;
-  /** 이야기에 나오는 주요 존재 */
+  /** 이야기에 나오는 주요 존재. readonly: 이 배열은 읽기만 하고 고치지 않습니다. */
   figures: readonly string[];
   /** 전하는 문헌이나 구송 자료 */
   sources: string;
 };
 
+/** 모티프 하나와, 세 전통의 이야기 */
 export type Motif = {
   id: MotifId;
   label: string;
@@ -27,9 +30,10 @@ export type Motif = {
   entries: readonly TraditionEntry[];
 };
 
+/** 신화 전통 하나 */
 export type Tradition = {
   id: TraditionId;
   label: string;
-  /** 이 사이트의 신화 계열 화면. 한국 무속은 한국 신화 화면과 잇습니다. */
+  /** 이 사이트의 신화 계열 화면(`/pantheons/<slug>`). 한국 무속은 한국 신화 화면과 잇습니다. */
   pantheonSlug: "greek" | "norse" | "korean";
 };

@@ -1,4 +1,6 @@
+// lodash에서 필요한 함수만 하나씩 가져옵니다.
 import groupBy from "lodash-es/groupBy";
+import keyBy from "lodash-es/keyBy";
 import sortBy from "lodash-es/sortBy";
 
 import { getExhibits, unlistedCredit } from "@/entities/exhibit/index.server";
@@ -16,74 +18,101 @@ import { type ScoreMovement, ScoreStage } from "./ScoreStage";
 import type { ArchiveImage } from "@/shared/lib";
 import type { Metadata } from "next";
 
-/** 홈은 제목·설명을 루트 레이아웃의 기본값으로 쓰고 canonical만 정합니다. */
+/** 홈은 제목·설명을 루트 레이아웃의 기본값으로 쓰고 canonical(대표 주소)만 정합니다. */
 export const homeMetadata: Metadata = { alternates: { canonical: "/" } };
 
-/** 첫 화면 무대의 콜라주 자리 수(ScoreStage의 SLOTS) */
-const STAGE_IMAGES = 5;
+/** 계열 하나에서 브라우저로 넘길 그림 수. 첫 화면 무대의 콜라주 자리 수(ScoreStage의 SLOTS)이자 목록의 필름 장수입니다. */
+const IMAGES_PER_PANTHEON = 5;
 
-/** 저작자 표기 의무가 없는 자료. 작은 필름과 콜라주에는 이런 자료만 씁니다. */
+/** 저작자 표기 의무가 없는 자료인지. 작은 필름과 콜라주에는 이런 자료만 씁니다(화면에 출처를 적을 자리가 없어서). */
 const isAttributionFree = (image: ArchiveImage) =>
   /^(public domain|cc0|no restrictions)/i.test(image.credit.license);
 
+/**
+ * 홈 화면(서버 컴포넌트)입니다.
+ * 서버에서 데이터를 읽어 화면에 필요한 모양으로 다듬은 뒤, 움직임이 있는 세 조각(무대·목록·색인)에 넘깁니다.
+ * 그 조각들은 클라이언트 컴포넌트라, 넘기는 값이 그대로 HTML과 함께 전송됩니다. 그래서 "쓰는 값만" 골라 넘깁니다.
+ */
 export async function HomePage() {
+  // 세 가지를 동시에 읽습니다(워터폴 방지).
   const [pantheons, figures, exhibits] = await Promise.all([
     getPantheons(),
     getFigures(),
     getExhibits(),
   ]);
+
+  // ── 찾기용 표를 한 번씩만 만들어 둡니다 ──
+  // 신 수백 명 × 자료 수백 점을 그때그때 find·filter로 훑으면 비교 횟수가 곱으로 늘어납니다.
+  // 미리 묶어 두면 그 뒤로는 열쇠로 바로 꺼냅니다.
+
   /** 계열마다 그 계열의 신·인물(정해 둔 순서대로) */
   const figuresByPantheon = groupBy(sortBy(figures, "order"), "pantheonSlug");
   const figuresOf = (pantheonSlug: string) => figuresByPantheon[pantheonSlug] ?? [];
+  /** 자료 id → 자료 */
+  const exhibitById = keyBy(exhibits, "id");
+  /** 신의 주소 이름 → 그 신의 자료들 */
+  const exhibitsByFigure = groupBy(exhibits, "figureSlug");
+  /** 신의 주소 이름 → 속한 계열의 주소 이름 */
+  const pantheonOfFigure = new Map(figures.map((figure) => [figure.slug, figure.pantheonSlug]));
+  /** 계열의 주소 이름 → 그 계열 신들의 자료들. groupBy는 원래 순서를 지키므로 자료 목록의 순서가 그대로 남습니다. */
+  const exhibitsByPantheon = groupBy(
+    exhibits,
+    (exhibit) => pantheonOfFigure.get(exhibit.figureSlug) ?? "",
+  );
+
+  /** 신의 대표 그림(첫 자료). 자료가 없으면 null */
   const thumbOf = (figureSlug: string) => {
-    const exhibit = exhibits.find((item) => item.figureSlug === figureSlug);
-    return exhibit ? toThumb(exhibit.image) : null;
+    const [first] = exhibitsByFigure[figureSlug] ?? [];
+    return first ? toThumb(first.image) : null;
   };
 
-  /** 대표 자료를 앞에 두고, 그 계열의 나머지 자료를 잇습니다. */
-  const imagesOf = (pantheon: (typeof pantheons)[number]) => {
-    const slugs = new Set(figuresOf(pantheon.slug).map((figure) => figure.slug));
-    const cover = exhibits.find((exhibit) => exhibit.id === pantheon.coverExhibitId);
-    const others = exhibits
-      .filter((exhibit) => slugs.has(exhibit.figureSlug) && exhibit.id !== cover?.id)
+  // 계열마다 한 번만 계산해 무대와 목록이 함께 씁니다.
+  const pantheonViews = pantheons.map((pantheon) => {
+    const members = figuresOf(pantheon.slug);
+    // 대표 자료. 지정한 id의 자료가 지워졌으면 undefined입니다.
+    const cover = exhibitById[pantheon.coverExhibitId];
+    // 그 계열의 자료 가운데 대표가 아니고 출처 표기 의무가 없는 것(자료 목록의 원래 순서 그대로)
+    const others = (exhibitsByPantheon[pantheon.slug] ?? [])
+      .filter((exhibit) => exhibit.id !== cover?.id)
       .map((exhibit) => exhibit.image)
       .filter(isAttributionFree);
-    return [...(cover ? [cover.image] : []), ...others];
-  };
-
-  const imagesBySlug = new Map(pantheons.map((pantheon) => [pantheon.slug, imagesOf(pantheon)]));
-
-  const movements: ScoreMovement[] = pantheons.map((pantheon) => {
-    const images = imagesBySlug.get(pantheon.slug) ?? [];
-    const cover = exhibits.find((exhibit) => exhibit.id === pantheon.coverExhibitId);
+    // 대표 자료를 앞에 두고 나머지를 이은 뒤, 쓰는 만큼만 잘라 썸네일 정보로 줄입니다.
+    const images = [...(cover ? [cover.image] : []), ...others]
+      .slice(0, IMAGES_PER_PANTHEON)
+      .map(toThumb);
     // 출처는 README의 출처 전체 목록에 모읍니다. 목록에 없는 대표 자료만 무대에 출처를 함께 넘깁니다.
     const coverCredit = cover ? unlistedCredit(cover) : null;
-    return {
-      slug: pantheon.slug,
-      name: pantheon.name,
-      nameEn: pantheon.nameEn,
-      eraLabel: pantheon.eraLabel,
-      // 무대는 콜라주 5장(필름은 그중 3장)만 쓰므로 그만큼만 브라우저로 넘깁니다.
-      images: images.slice(0, STAGE_IMAGES).map(toThumb),
-      ...(coverCredit ? { coverCredit } : {}),
-    };
+    return { pantheon, members, images, coverCredit };
   });
 
-  const rows: ScoreRow[] = pantheons.map((pantheon) => ({
+  /** 첫 화면 무대(악보)에 넘길 값 */
+  const movements: ScoreMovement[] = pantheonViews.map(({ pantheon, images, coverCredit }) => ({
+    slug: pantheon.slug,
+    name: pantheon.name,
+    nameEn: pantheon.nameEn,
+    eraLabel: pantheon.eraLabel,
+    images,
+    // 출처가 있을 때만 키를 넣습니다(없는 키는 전송되지 않습니다).
+    ...(coverCredit ? { coverCredit } : {}),
+  }));
+
+  /** 신화 계열 목록에 넘길 값 */
+  const rows: ScoreRow[] = pantheonViews.map(({ pantheon, members, images }) => ({
     slug: pantheon.slug,
     name: pantheon.name,
     nameEn: pantheon.nameEn,
     eraLabel: pantheon.eraLabel,
     continent: pantheon.continent,
     earliestSource: pantheon.earliestSource,
-    figureCount: figuresOf(pantheon.slug).length,
-    images: (imagesBySlug.get(pantheon.slug) ?? []).slice(0, 5).map(toThumb),
+    figureCount: members.length,
+    images,
   }));
 
-  const indexGroups: FigureIndexGroup[] = pantheons.map((pantheon) => ({
+  /** 신·인물 색인에 넘길 값 */
+  const indexGroups: FigureIndexGroup[] = pantheonViews.map(({ pantheon, members }) => ({
     pantheonSlug: pantheon.slug,
     pantheonName: pantheon.name,
-    figures: figuresOf(pantheon.slug).map((figure) => ({
+    figures: members.map((figure) => ({
       slug: figure.slug,
       name: figure.name,
       nameEn: figure.nameEn,
@@ -97,11 +126,13 @@ export async function HomePage() {
       <ScoreStage movements={movements} />
 
       <section className={`${styles.intro} px-global`} aria-labelledby="intro-title">
+        {/* 눈에는 보이지 않는 제목. 화면 낭독기의 제목 목록에서 이 구역을 찾을 수 있게 합니다. */}
         <h2 id="intro-title" className="sr-only">
           소개
         </h2>
         <RevealText
           className={styles.statement}
+          // 낱말 하나(Ark)에만 다른 글꼴을 주려고 글자 대신 JSX를 넘깁니다.
           text={
             <>
               <span className={styles.brand} lang="en">
