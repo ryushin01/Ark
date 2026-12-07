@@ -28,6 +28,10 @@ const tiles: CanvasTile[] = Array.from({ length: 40 }, (_, index) => ({
   no: String(index + 1).padStart(3, "0"),
   glyph: "A",
   image: index % 5 === 4 ? null : IMAGES[index % 2],
+  // 거르기에 쓰는 값: 세 점마다 한 점은 방패, 나머지는 무기
+  kind: index % 3 === 0 ? "armor" : "weapon",
+  pantheon: "norse",
+  keywords: [`유물 ${index + 1}`],
 }));
 
 const meta = {

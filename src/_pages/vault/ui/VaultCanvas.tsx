@@ -16,10 +16,15 @@ import {
 import { SafeImage } from "@/shared/ui/safe-image";
 
 import { CANVAS_START_X, layoutCanvas, placeCell } from "../model/canvas";
+import { type Filterable, isFiltering, matchesFilter, NO_FILTER } from "../model/filter";
+import { useVaultFilter } from "./use-vault-filter";
 import styles from "./VaultCanvas.module.css";
 
-/** 캔버스 타일 하나에 필요한 값. 서버(VaultPage)가 골라 넘깁니다. */
-export type CanvasTile = {
+/**
+ * 캔버스 타일 하나에 필요한 값. 서버(VaultPage)가 골라 넘깁니다.
+ * `& Filterable`: 거르기에 쓰는 값(갈래·계열·견줄 말)을 더합니다. 전시 목록(VaultIndex)도 이 타입을 그대로 씁니다.
+ */
+export type CanvasTile = Filterable & {
   slug: string;
   name: string;
   /** 전시 번호 (예: 004) */
@@ -72,6 +77,7 @@ const PAD_BUTTONS = [
  * - 타일은 전시 순서대로 놓인 순서 있는 목록의 링크라, 화면 낭독기와 Tab으로 모두 닿습니다. 초점을 받은 타일은 화면 가운데로 옵니다.
  * - 첫 위치는 서버에서 CSS 변수(열 폭 단위)로 그려 두므로, 자바스크립트를 받기 전에도 같은 화면이 보입니다.
  * - 움직임을 끄면(동작 줄이기, 사이트 설정) 또는 자바스크립트가 없으면 CSS가 정적인 벽돌형 목록으로 바꾸고, 페이지를 그대로 스크롤합니다.
+ * - 전시 목록에서 찾거나 거르면(주소의 ?q=&kind=&pantheon=) 맞지 않는 타일의 그림을 어둡게 가라앉히고, 맞는 첫 타일을 가운데로 옮깁니다.
  *
  * 구현의 핵심: 움직임은 React state가 아니라 "DOM 스타일을 직접" 바꿔 그립니다(requestAnimationFrame).
  * 프레임마다 state를 바꾸면 타일 수십 개를 React가 매번 다시 그려야 해서 버벅입니다.
@@ -85,9 +91,19 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
   const tileRefs = useRef<(HTMLLIElement | null)[]>([]);
   // "캔버스를 이만큼 옮겨라" 함수. effect 안에서 만들어지므로 상자에 넣어 버튼의 onClick이 꺼내 씁니다.
   const nudgeRef = useRef<(dx: number, dy: number) => void>(() => {});
+  // "index번째 타일을 가운데로 옮겨라" 함수. 같은 이유로 상자에 넣어, 거르기가 바뀔 때 꺼내 씁니다.
+  const centerRef = useRef<(index: number) => void>(() => {});
   const motionOff = useMotionOff();
   // 넘겨받은 뒤이고 움직임이 켜져 있을 때만 캔버스를 움직입니다.
   const active = useHydrated() && !motionOff;
+  // 거르기 상태. 전시 목록(VaultIndex)이 주소를 고치면 이 컴포넌트도 다시 그려집니다.
+  const { filter, update } = useVaultFilter(tiles);
+  const filtering = isFiltering(filter);
+  // 타일마다 거르기에 맞는지(tiles와 같은 순서). 거르지 않을 때는 모두 맞습니다.
+  const matched = tiles.map((tile) => matchesFilter(tile, filter));
+  const matchedCount = matched.filter(Boolean).length;
+  // 맞는 첫 타일의 자리. 거르지 않거나 맞는 것이 없으면 -1입니다.
+  const firstMatch = filtering ? matched.indexOf(true) : -1;
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -187,6 +203,7 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
         render();
       } else nudge(dx, dy);
     };
+    centerRef.current = center;
 
     /** 마우스 휠·트랙패드 */
     const onWheel = (event: WheelEvent) => {
@@ -322,12 +339,35 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
       // 우리가 넣은 transform을 지워, CSS가 정한 정적인 배치로 돌아가게 합니다.
       for (const element of elements) element?.style.removeProperty("transform");
       nudgeRef.current = () => {};
+      centerRef.current = () => {};
     };
   }, [active, layout, tiles]);
+
+  // 거르기가 바뀌어 "맞는 첫 타일"이 달라지면 그 타일을 가운데로 옮깁니다(캔버스 안에서 찾기).
+  // 위 effect보다 아래에 적어야 합니다. effect는 적힌 순서대로 돌므로, 이때는 centerRef가 채워져 있습니다.
+  useEffect(() => {
+    // 맞는 것이 없으면 그대로 둡니다. 주소에 #유물이 있으면(상세에서 돌아옴) 그 자리가 우선입니다.
+    if (!active || firstMatch < 0 || location.hash) return;
+    centerRef.current(firstMatch);
+  }, [active, firstMatch]);
 
   return (
     // data-lenis-prevent: 이 안에서는 부드러운 스크롤(Lenis)이 휠을 가로채지 않게 합니다.
     <div ref={stageRef} className={styles.stage} data-lenis-prevent="">
+      {/* 거르는 중이라는 안내와 지우기 버튼. 타일이 왜 어두운지, 어떻게 되돌리는지 화면에서 바로 알 수 있게 합니다. */}
+      {filtering && (
+        <div className={styles.filterBar}>
+          {/* role="status": 거르기가 바뀌면 화면 낭독기가 읽어 줍니다. */}
+          <p role="status">
+            {matchedCount > 0
+              ? `${tiles.length}점 가운데 ${matchedCount}점을 비추는 중`
+              : "찾는 유물이 없습니다"}
+          </p>
+          <button type="button" className={styles.filterClear} onClick={() => update(NO_FILTER)}>
+            거르기 지우기
+          </button>
+        </div>
+      )}
       {/* 전시 순서가 있는 목록이라 <ol>입니다. */}
       <ol className={styles.list} aria-label={`전시된 유물 ${tiles.length}점`}>
         {tiles.map((tile, index) => {
@@ -348,6 +388,9 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
                 tileRefs.current[index] = element;
               }}
               className={styles.tile}
+              // 거르기에 맞지 않는 타일 표시. CSS가 그림을 어둡게 합니다. undefined면 속성을 아예 달지 않습니다.
+              // 링크는 그대로 살아 있어, 가리키거나 초점을 주면 다시 밝아지고 이름표도 보입니다.
+              data-dim={matched[index] ? undefined : ""}
               style={cssVars({ "--x": start.x, "--y": start.y, "--h": cell.height })}
             >
               {/* draggable={false}: 브라우저의 기본 "링크 끌어다 놓기"가 캔버스 끌기를 방해하지 않게 합니다. */}
