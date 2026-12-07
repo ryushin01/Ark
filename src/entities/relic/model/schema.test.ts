@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { NO_IMAGE, relicInputSchema } from "./schema";
+import { relicInputSchema } from "./schema";
+import { NO_IMAGE } from "./types";
 
 const valid = {
   slug: "mjolnir",
