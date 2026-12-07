@@ -1,0 +1,11 @@
+/* 보기 방식 버튼: 가운데에 둡니다. */
+.switch {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+/* 자바스크립트가 없으면 버튼이 동작하지 않으므로 숨기고, 목록만 보여 줍니다. */
+:global(html:not(.js)) .switch {
+    display: none;
+}

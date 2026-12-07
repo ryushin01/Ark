@@ -1,0 +1,112 @@
+/*
+ * 계보 나무 그림
+ * 길이는 칸(--column)과 줄(--row) 단위로 계산합니다. 줄 높이는 터치 대상 크기(44px)와 같습니다.
+ */
+.lead {
+    max-width: 40rem;
+    margin: 0 auto 3rem;
+    font-size: var(--text-sm);
+    text-align: center;
+}
+
+/* 넓은 계보는 이 상자 안에서 옆으로 넘깁니다. 페이지 전체가 옆으로 밀리지 않습니다. */
+.scroll {
+    padding-block: 0.5rem;
+    border-block: 1px solid var(--rule);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.canvas {
+    --column: 11rem;
+    --row: 2.75rem;
+
+    position: relative;
+    width: calc(var(--columns) * var(--column));
+    height: calc(var(--rows) * var(--row));
+
+    /* 좁은 계보는 가운데에 둡니다. 넓어서 넘치면 auto 여백이 0이 되어 왼쪽부터 보입니다. */
+    margin-inline: auto;
+}
+
+@media (width >= 768px) {
+    .canvas {
+        --column: 13rem;
+    }
+}
+
+.lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* viewBox를 늘려 그리므로, 선 굵기는 늘어나지 않게(non-scaling-stroke) 화면 px로 고정합니다. */
+.union,
+.child {
+    fill: none;
+    stroke: var(--page-fg);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+}
+
+/* 혼인: 색이 아니라 점선으로 구분합니다. */
+.union {
+    stroke-dasharray: 2 4;
+}
+
+/* 이름표 목록도 그림 전체를 덮게 합니다. 안의 항목이 모두 absolute라 그대로 두면 높이가 0이 됩니다. */
+.nodes {
+    position: absolute;
+    inset: 0;
+}
+
+.node {
+    position: absolute;
+    top: calc(var(--y) * var(--row));
+    left: calc(var(--x) * var(--column));
+    display: flex;
+    align-items: center;
+
+    /* 꺾이는 자리(칸의 10%) 앞에서 글자가 끝나도록 폭을 조금 줄입니다. */
+    width: calc(var(--column) * 0.88);
+    height: var(--row);
+}
+
+/* 종이색 바탕으로 글자 뒤를 지나는 선을 가립니다. 선은 글자가 끝난 자리부터 보입니다. */
+.label {
+    position: relative;
+    max-width: 100%;
+    padding-inline-end: 0.4rem;
+    overflow: hidden;
+    background-color: var(--page-bg);
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.name,
+.link {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    letter-spacing: -0.02em;
+}
+
+/* 줄 높이(44px)만큼을 누를 수 있게 링크의 위아래를 넓힙니다. */
+.link {
+    display: inline-block;
+    padding-block: 0.7rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.link:hover {
+    text-decoration-thickness: 2px;
+}
+
+.small {
+    font-size: 0.75rem;
+}
