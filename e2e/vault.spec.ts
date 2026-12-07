@@ -77,6 +77,48 @@ test.describe("움직임을 끄면 정적인 목록", () => {
     await expect(button).toBeFocused();
   });
 
+  test("전시 목록에서 초성과 갈래로 거르면 주소에 남고, 캔버스에서 맞는 유물만 밝게 보입니다", async ({
+    page,
+  }) => {
+    await page.goto("/vault");
+    await page.getByRole("button", { name: "전시 목록" }).click();
+    const index = page.getByRole("dialog", { name: /전시 목록/ });
+    // 초성으로 찾고(묠니르), 갈래를 무기로 좁힙니다.
+    await index.getByRole("searchbox", { name: "유물·지닌 이·계열로 찾기" }).fill("ㅁㄴㄹ");
+    await index.getByRole("button", { name: /^무기/ }).click();
+    await expect(index.getByRole("button", { name: /^무기/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(index.getByRole("status")).toHaveText("유물 1점");
+    await expect(index.getByRole("link")).toHaveText(/묠니르/);
+    await expect(page).toHaveURL(/[?&]kind=weapon/);
+    // 거른 대화상자도 접근성 검사를 통과해야 합니다.
+    expect(await axeViolations(page)).toEqual([]);
+
+    // Enter로 닫으면 캔버스에서 묠니르만 밝고 나머지는 어둡게 표시됩니다.
+    await index.getByRole("searchbox").press("Enter");
+    await expect(index).toBeHidden();
+    await expect(page.getByRole("status").filter({ hasText: "1점을 비추는 중" })).toBeVisible();
+    await expect(page.locator("li#mjolnir")).not.toHaveAttribute("data-dim");
+    await expect(page.locator("li[data-dim]")).toHaveCount(MOCK_RELICS.length - 1);
+
+    // 거르기를 지우면 주소와 타일이 처음으로 돌아옵니다.
+    await page.getByRole("button", { name: "거르기 지우기" }).click();
+    await expect(page).toHaveURL("/vault");
+    await expect(page.locator("li[data-dim]")).toHaveCount(0);
+  });
+
+  test("거른 주소로 바로 열어도 같은 결과가 보이고, 모르는 값은 무시합니다", async ({ page }) => {
+    await page.goto("/vault?kind=treasure&pantheon=atlantis");
+    const treasures = MOCK_RELICS.filter((relic) => relic.kind === "treasure").length;
+    await expect(page.locator("li[data-dim]")).toHaveCount(MOCK_RELICS.length - treasures);
+    await page.getByRole("button", { name: "전시 목록" }).click();
+    const index = page.getByRole("dialog", { name: /전시 목록/ });
+    await expect(index.getByRole("status")).toHaveText(`유물 ${treasures}점`);
+    await expect(index.getByRole("combobox", { name: "신화 계열" })).toHaveValue("all");
+  });
+
   test("유물 상세에서 기원·힘·대가·문헌을 읽고, 지닌 이와 다음 유물로 이어집니다", async ({
     page,
   }) => {

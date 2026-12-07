@@ -33,6 +33,8 @@ export { isMotionOff, useMotionOff } from "./hooks/use-motion-off";
 // 오류 수집(Sentry, 선택)
 export { initMonitoring, reportError } from "./monitoring";
 export { errorDigest } from "./monitoring/digest";
+// 한글 찾기(초성·입력 중인 글자까지 맞춤)
+export { includesKorean, normalize } from "./text/korean-search";
 // 그림이 없을 때 쓰는 이름 첫 글자
 export { monogram } from "./text/monogram";
 // 번호를 두 자리로 맞추기
