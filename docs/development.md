@@ -350,7 +350,7 @@ PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3333/ PW_TEST_CONNECT_EXPOSE_NETWORK=
 ## 품질 예산
 
 - **번들 분석:** `pnpm analyze`가 어떤 모듈이 어느 경로의 번들에 실리는지 보여 주는 화면을 띄웁니다. Turbopack 빌드라 webpack용 `@next/bundle-analyzer`는 쓰지 않고 Next.js 내장 `next analyze`를 씁니다(결과만 저장하려면 `pnpm analyze --output`).
-- **번들 크기:** `pnpm size`가 전체 JS 400 kB, CSS 145 kB(gzip)를 넘으면 실패합니다. 기준은 `.size-limit.json`에 있습니다.
+- **번들 크기:** `pnpm size`가 전체 JS 400 kB, CSS 145 kB(gzip)를 넘으면 실패합니다. 기준은 `.size-limit.json`에 있습니다. 브라우저에서 도는 코드가 엔티티의 `index.ts`에서 무엇이든 가져오면 그 파일이 내보내는 값이 모두 묶음에 들어올 수 있으므로, zod 입력 규칙(`model/schema.ts`)의 값은 `index.server.ts`에서만 내보내고 `index.ts`에서는 `export type`만 씁니다(`scripts/client-entry.test.ts`가 검사).
 - **Lighthouse:** `pnpm lhci`가 첫 화면·인물 목록·인물 상세·신화권·비밀 전시실·유물 상세(`/vault`, `/vault/mjolnir`)가 데스크톱 기준 성능 90·접근성 100·권장 사항 95·SEO 90점, LCP 2.5초·TBT 200ms·CLS 0.1 이하인지 3번씩 재서 확인합니다. 기준은 `lighthouserc.json`에 있습니다.
 - **접근성 린트:** `eslint-config-next`는 jsx-a11y 규칙을 몇 개만 켭니다. 플러그인은 이미 등록되어 있어 `eslint.config`에서 recommended 규칙만 더해 모두 켭니다.
 

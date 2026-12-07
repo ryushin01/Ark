@@ -2,10 +2,7 @@ import { z } from "zod";
 
 import { optionalText, slugField } from "@/shared/lib";
 
-import { RELIC_KINDS } from "./types";
-
-/** 어드민의 그림 고르기에서 "그림 없음"을 뜻하는 값입니다. (Radix Select는 빈 값을 쓸 수 없어 따로 정합니다) */
-export const NO_IMAGE = "none";
+import { NO_IMAGE, RELIC_KINDS } from "./types";
 
 /** 꼭 채워야 하는 글자 칸의 규칙. 같은 모양이 여러 번 나와 함수로 뺐습니다. */
 const requiredText = (message: string) => z.string().trim().min(1, message);

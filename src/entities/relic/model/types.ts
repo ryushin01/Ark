@@ -12,6 +12,13 @@ export const RELIC_KIND_LABEL: Record<RelicKind, string> = {
 };
 
 /**
+ * 어드민의 그림 고르기에서 "그림 없음"을 뜻하는 값입니다. (Radix Select는 빈 값을 쓸 수 없어 따로 정합니다)
+ * 입력 규칙(schema.ts)이 아니라 여기에 두는 이유: 폼(브라우저)도 이 값을 쓰는데, schema.ts에서 가져오면
+ * 검증 라이브러리 zod(gzip 31 kB)까지 브라우저 묶음에 딸려 옵니다. 이 파일에는 가져오는 것이 없어 가볍습니다.
+ */
+export const NO_IMAGE = "none";
+
+/**
  * 신화 속 유물: 신·영웅이 지니거나 다툰 물건
  * 힘(power)만이 아니라 어떻게 생겨났는지(origin), 그 힘이 무엇을 치르게 했는지(price)를 함께 적습니다.
  */
