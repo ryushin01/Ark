@@ -6,7 +6,7 @@ import type { Relic, RelicKind } from "../model/types";
 
 import "server-only";
 
-/** 신화 속 유물 저장소 (Supabase `relics` 또는 메모리 목업) */
+/** 신화 속 유물 저장소 (Supabase `relics` 또는 메모리 목업). 구조 설명은 figure/api/table.ts에 있습니다. */
 export const relicRepository = createRepository<"relics", Relic>({
   table: "relics",
   keyColumn: "slug",
@@ -29,6 +29,7 @@ export const relicRepository = createRepository<"relics", Relic>({
     slug: row.slug,
     name: row.name,
     nameEn: row.name_en,
+    // DB에서는 그냥 글자지만, 넣을 때 zod가 정해진 갈래만 통과시킵니다.
     kind: row.kind as RelicKind,
     figureSlugs: row.figure_slugs,
     origin: row.origin,

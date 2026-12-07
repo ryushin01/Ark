@@ -5,9 +5,9 @@
 export type { ArchiveImage, ImageCredit, ShownImage, ThumbImage } from "./archive-image";
 export { formatCredit, hasKnownArtist, toShown, toThumb } from "./archive-image";
 // CSS 변수를 style에 넣는 도우미
-export { cssVars } from "./css-vars";
+export { cssVars } from "./style/css-vars";
 // 클래스 이름 이어 붙이기
-export { cx } from "./cx";
+export { cx } from "./style/cx";
 // 어드민 폼의 입력 규칙과 결과 상태
 export { optionalText, SLUG_PATTERN, slugField } from "./form/form-fields";
 export {
@@ -30,10 +30,10 @@ export { isMotionOff, useMotionOff } from "./hooks/use-motion-off";
 // 오류 수집(Sentry, 선택)
 export { initMonitoring, reportError } from "./monitoring";
 // 그림이 없을 때 쓰는 이름 첫 글자
-export { monogram } from "./monogram";
+export { monogram } from "./text/monogram";
 // 자료 그림 주소 고르기(원본 그대로 / 작은 그림)
 export { skipsOptimization, smallSrc, tinySrc } from "./original-images";
 // 주소의 검색 조건 읽기
 export { firstParam } from "./search-params";
 // 문장을 단어로 나누기
-export { splitWords } from "./split-words";
+export { splitWords } from "./text/split-words";
