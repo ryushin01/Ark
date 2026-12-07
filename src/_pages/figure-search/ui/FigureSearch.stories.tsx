@@ -117,6 +117,41 @@ export const SearchByChoseongAndRelic: Story = {
   },
 };
 
+/** 왜 찾아졌는지 보여 줍니다: 맞은 글자를 강조하고, 카드에 없는 글(영역·유물)에서 찾았으면 한 줄을 덧붙입니다. */
+export const ShowsWhyFound: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("searchbox", { name: "이름·별칭·영역·유물로 찾기" });
+    // 유물 이름으로 찾으면 카드에 "유물 · 아이기스"가 붙고, 맞은 글자(아이기)가 강조됩니다.
+    await userEvent.type(input, "아이기");
+    const zeus = canvas.getByRole("link", { name: /^제우스/ });
+    await expect(zeus).toHaveTextContent("유물 · 아이기스");
+    await expect(zeus.querySelector("mark")).toHaveTextContent("아이기");
+    // 이름에서 맞으면 덧붙이는 줄 없이 이름 안에서 강조합니다.
+    await userEvent.clear(input);
+    await userEvent.type(input, "ㅈㅇ");
+    await expect(zeus.querySelector("mark")).toHaveTextContent("제우");
+    await expect(zeus).not.toHaveTextContent("유물 ·");
+  },
+};
+
+/** 정렬을 고르면 주소(?sort=)에 남고 순서가 바뀝니다. 기본은 받은 순서(시대순)입니다. */
+export const SortByName: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const sort = within(canvas.getByRole("group", { name: "정렬" }));
+    await expect(sort.getByRole("button", { name: "시대순" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await userEvent.click(sort.getByRole("button", { name: "이름순" }));
+    await expect(window.location.search).toContain("sort=name");
+    // 가나다순이면 맨 앞이 '샹고'입니다(스토리의 자료 기준).
+    const [first] = canvas.getAllByRole("link");
+    await expect(first).toHaveTextContent(/샹고/);
+  },
+};
+
 /** 띄어쓰기를 지우지 않습니다. (검색어는 주소에 그대로 남고, 입력창이 주소를 다시 읽음) */
 export const KeepsSpaces: Story = {
   play: async ({ canvasElement }) => {

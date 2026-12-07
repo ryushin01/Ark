@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { matches, type SearchItem } from "./search";
+import { findMatch, matches, type SearchItem, sortItems } from "./search";
 
 const thor: SearchItem = {
   slug: "thor",
@@ -55,5 +55,53 @@ describe("matches", () => {
     expect(matches(thor, "ㅊㄷ")).toBe(true);
     expect(matches(thor, "ㅁㄴㄹ")).toBe(true);
     expect(matches(thor, "ㅂㄷ")).toBe(false);
+  });
+});
+
+describe("findMatch (왜 찾아졌는지)", () => {
+  it("카드에 보이는 글에서 맞으면 그 자리를 돌려줍니다", () => {
+    expect(findMatch(thor, "토")).toEqual({ where: "name", range: [0, 1] });
+    expect(findMatch(thor, "hor")).toEqual({ where: "nameEn", range: [1, 4] });
+    expect(findMatch(thor, "천둥")).toEqual({ where: "epithet", range: [0, 2] });
+  });
+
+  it("보이지 않는 글에서 맞으면 이름표와 글을 함께 돌려줍니다", () => {
+    expect(findMatch(thor, "농경")).toEqual({
+      where: "extra",
+      label: "영역",
+      text: "농경",
+      range: [0, 2],
+    });
+    expect(findMatch(thor, "묠니")).toMatchObject({
+      where: "extra",
+      label: "유물",
+      text: "묠니르",
+    });
+    expect(findMatch(thor, "북유럽")).toMatchObject({ where: "extra", label: "계열" });
+  });
+
+  it("맞은 곳이 없으면 null", () => {
+    expect(findMatch(thor, "제우스")).toBeNull();
+    expect(findMatch(thor, "")).toBeNull();
+  });
+});
+
+describe("sortItems", () => {
+  const zeus: SearchItem = { ...thor, slug: "zeus", name: "제우스", exhibitCount: 3 };
+  const odin: SearchItem = { ...thor, slug: "odin", name: "오딘", exhibitCount: 3 };
+  const items = [thor, zeus, odin];
+  const names = (list: SearchItem[]) => list.map((item) => item.name);
+
+  it("기본은 받은 순서 그대로입니다", () => {
+    expect(sortItems(items, "default")).toBe(items);
+  });
+
+  it("이름순은 가나다순입니다", () => {
+    expect(names(sortItems(items, "name"))).toEqual(["오딘", "제우스", "토르"]);
+  });
+
+  it("자료 많은 순은 같으면 이름순이고, 원래 배열을 바꾸지 않습니다", () => {
+    expect(names(sortItems(items, "exhibits"))).toEqual(["오딘", "제우스", "토르"]);
+    expect(names(items)).toEqual(["토르", "제우스", "오딘"]);
   });
 });
