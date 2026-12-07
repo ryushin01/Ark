@@ -8,10 +8,13 @@ process.env.OFFLINE_FALLBACK_URL = `http://localhost:${FALLBACK_PORT}`;
 
 /**
  * E2E 테스트 (pnpm test:e2e)
- * 프로덕션 빌드를 실행해 검사하므로 먼저 pnpm build가 필요합니다.
+ * 프로덕션 빌드를 실행해 검사하므로 먼저 빌드가 필요합니다. 로컬에서는 `pnpm check build`로 빌드합니다
+ * (Supabase 값을 비우고 빌드합니다. 그냥 `pnpm build`는 .env.local의 Supabase로 화면을 미리 만듭니다).
  */
 export default defineConfig({
   testDir: "./e2e",
+  // 테스트를 시작하기 전에 빌드가 검사에 맞는지 한 번 확인합니다(e2e/global-setup.ts).
+  globalSetup: "./e2e/global-setup.ts",
   timeout: 60_000,
   // 시각 회귀 기준 이미지. 운영체제 이름을 붙이지 않습니다(기준은 Linux CI 하나, visual.spec.ts 참고).
   snapshotPathTemplate: "{testDir}/__screenshots__/{testFilePath}/{arg}{ext}",

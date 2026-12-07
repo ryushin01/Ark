@@ -113,7 +113,7 @@ pnpm dev                     # http://localhost:3000, 어드민은 /admin
 | `pnpm test`                              | 단위 테스트                                                                |
 | `pnpm test:coverage`                     | 단위 테스트 커버리지 (로직 계층 80%, 전체 기준선)                          |
 | `pnpm test:storybook`                    | 모든 스토리 렌더링과 접근성 검사                                           |
-| `pnpm test:e2e`                          | 프로덕션 빌드의 실제 화면 검사 (먼저 `build` 필요)                         |
+| `pnpm test:e2e`                          | 프로덕션 빌드의 실제 화면 검사 (먼저 `pnpm check build`)                   |
 | `pnpm test:e2e:offline`                  | 외부 요청을 막고 비밀 값 없이 모든 화면이 뜨는지 검사 (먼저 `build` 필요)  |
 | `pnpm test:visual`                       | 주요 화면·스토리 시각 회귀 (Linux 기준 이미지, 먼저 `build` 필요)          |
 | `pnpm test:vitals`                       | 무거운 화면의 LCP·CLS·INP 검사 (먼저 `build` 필요)                         |
