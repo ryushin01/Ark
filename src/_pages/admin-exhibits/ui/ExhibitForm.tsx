@@ -1,3 +1,4 @@
+// 폼의 결과 상태를 다루므로 클라이언트 컴포넌트입니다.
 "use client";
 
 import { useActionState } from "react";
@@ -5,7 +6,7 @@ import Link from "next/link";
 import { Button, Callout, Flex, Grid } from "@radix-ui/themes";
 
 import { type Exhibit, EXHIBIT_KIND_LABEL, EXHIBIT_KINDS } from "@/entities/exhibit";
-import { INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
+import { fieldProps, type FormValues, INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
 import {
   ConfirmDeleteButton,
   FileInput,
@@ -25,32 +26,36 @@ type ExhibitFormProps = {
   canUpload: boolean;
 };
 
-/** 자료 만들기·고치기 폼. 새 자료는 이미지가 꼭 필요하고, 고칠 때는 이미지를 고른 경우에만 바꿉니다. */
+/**
+ * 자료(또는 빈 값)를 폼의 처음 값으로 바꿉니다.
+ * 모델에서는 대체 텍스트와 출처가 image 안에 묶여 있지만, 폼에서는 한 줄로 늘어선 칸이라 풀어 놓습니다.
+ */
+const toValues = (exhibit?: Exhibit): FormValues => ({
+  id: exhibit?.id ?? "",
+  figureSlug: exhibit?.figureSlug ?? "",
+  title: exhibit?.title ?? "",
+  kind: exhibit?.kind ?? "",
+  dateLabel: exhibit?.dateLabel ?? "",
+  holder: exhibit?.holder ?? "",
+  note: exhibit?.note ?? "",
+  alt: exhibit?.image.alt ?? "",
+  artist: exhibit?.image.credit.artist ?? "",
+  license: exhibit?.image.credit.license ?? "",
+  licenseUrl: exhibit?.image.credit.licenseUrl ?? "",
+  sourceUrl: exhibit?.image.credit.sourceUrl ?? "",
+});
+
+/**
+ * 자료 만들기·고치기 폼입니다. 새 자료는 이미지가 꼭 필요하고, 고칠 때는 이미지를 고른 경우에만 바꿉니다.
+ * 구조 설명은 admin-figures의 FigureForm에 자세히 적었습니다.
+ */
 export function ExhibitForm({ exhibit, figures, canUpload }: ExhibitFormProps) {
   const [state, action, isPending] = useActionState(
     saveExhibitAction.bind(null, exhibit?.id ?? null),
     INITIAL_FORM_STATE,
   );
   const lock = useSubmitLock(state);
-  const values: Record<string, string | string[]> = state.values ?? {
-    id: exhibit?.id ?? "",
-    figureSlug: exhibit?.figureSlug ?? "",
-    title: exhibit?.title ?? "",
-    kind: exhibit?.kind ?? "",
-    dateLabel: exhibit?.dateLabel ?? "",
-    holder: exhibit?.holder ?? "",
-    note: exhibit?.note ?? "",
-    alt: exhibit?.image.alt ?? "",
-    artist: exhibit?.image.credit.artist ?? "",
-    license: exhibit?.image.credit.license ?? "",
-    licenseUrl: exhibit?.image.credit.licenseUrl ?? "",
-    sourceUrl: exhibit?.image.credit.sourceUrl ?? "",
-  };
-  const field = (name: string) => ({
-    name,
-    defaultValue: String(values[name] ?? ""),
-    error: state.fieldErrors?.[name]?.[0],
-  });
+  const field = fieldProps(state, toValues(exhibit));
 
   return (
     <Flex direction="column" gap="5">
@@ -63,6 +68,7 @@ export function ExhibitForm({ exhibit, figures, canUpload }: ExhibitFormProps) {
         </Callout.Root>
       )}
       <FormStatus state={state} />
+      {/* 파일이 든 폼도 React가 알아서 multipart로 보내 줍니다(encType을 적지 않아도 됩니다). */}
       <form action={action} onSubmit={lock} noValidate>
         <Flex key={state.submittedAt ?? "initial"} direction="column" gap="4">
           <FileInput
@@ -70,6 +76,7 @@ export function ExhibitForm({ exhibit, figures, canUpload }: ExhibitFormProps) {
             label={exhibit ? "이미지 바꾸기" : "이미지"}
             required={!exhibit}
             disabled={!canUpload}
+            // 파일 칸은 값을 다시 채울 수 없어 field()를 쓰지 않고 오류만 꺼냅니다.
             error={state.fieldErrors?.image?.[0]}
             hint={`JPG·PNG·WebP, 4MB 이하. 긴 변 1600px로 줄여 저장합니다.${
               exhibit ? " 고르지 않으면 지금 이미지를 그대로 둡니다." : ""
@@ -77,6 +84,7 @@ export function ExhibitForm({ exhibit, figures, canUpload }: ExhibitFormProps) {
           />
           <Grid columns={{ initial: "1", sm: "2" }} gap="4">
             <TextInput {...field("title")} label="자료 이름" required />
+            {/* id는 새로 만들 때만 받습니다. */}
             {!exhibit && (
               <TextInput
                 {...field("id")}

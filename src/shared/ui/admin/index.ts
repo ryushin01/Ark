@@ -3,6 +3,8 @@
 export { ConfirmDeleteButton } from "./ConfirmDeleteButton";
 // 목록 표 끝의 "고치기" 칸
 export { EditLinkCell } from "./EditLinkCell";
+// 체크박스·라디오 묶음(fieldset + legend)
+export { FieldGroup } from "./FieldGroup";
 // 저장 결과 안내(오류면 초점 이동)
 export { FormStatus } from "./FormStatus";
 // 레이블·안내·오류가 연결된 입력 칸들

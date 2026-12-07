@@ -1,9 +1,16 @@
+// 폼의 결과 상태를 다루므로 클라이언트 컴포넌트입니다.
 "use client";
 
 import { useActionState } from "react";
 import { Button, Callout, Card, Flex, Grid, Heading, Text } from "@radix-ui/themes";
 
-import { type ArchiveImage, formatCredit, INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
+import {
+  type ArchiveImage,
+  fieldProps,
+  formatCredit,
+  INITIAL_FORM_STATE,
+  useSubmitLock,
+} from "@/shared/lib";
 import {
   ConfirmDeleteButton,
   FileInput,
@@ -19,24 +26,23 @@ type WorkImagesProps = {
   slug: string;
   title: string;
   images: ArchiveImage[];
+  /** 이미지 업로드를 쓸 수 있는지 (Supabase 연결 여부) */
   canUpload: boolean;
 };
 
-/** 작품 이미지 목록과 추가 폼. 아카이브의 스와이프 갤러리에 나오는 이미지입니다. */
+/** 작품 이미지 목록과 추가 폼입니다. 아카이브의 스와이프 갤러리에 나오는 이미지입니다. */
 export function WorkImages({ slug, title, images, canUpload }: WorkImagesProps) {
   const [state, action, isPending] = useActionState(
     addWorkImageAction.bind(null, slug),
     INITIAL_FORM_STATE,
   );
+  // 이 폼은 저장한 뒤에도 같은 화면에 머무릅니다. 성공해도 잠금을 풀어 다음 그림을 이어서 올릴 수 있게 합니다.
   const lock = useSubmitLock(state, { releaseOnSuccess: true });
-  const values = state.status === "success" ? {} : (state.values ?? {});
-  const field = (name: string) => ({
-    name,
-    defaultValue: String(values[name] ?? ""),
-    error: state.fieldErrors?.[name]?.[0],
-  });
+  // 성공했으면 칸을 비우고, 실패했으면 방금 입력한 값을 다시 채웁니다.
+  const field = fieldProps(state.status === "success" ? INITIAL_FORM_STATE : state, {});
 
   return (
+    // asChild: Flex의 배치를 자식(<section>)에 입혀, 의미 있는 요소 하나로 만듭니다.
     <Flex direction="column" gap="4" asChild>
       <section aria-labelledby="work-images-title">
         <Heading as="h2" size="5" id="work-images-title">
@@ -67,6 +73,7 @@ export function WorkImages({ slug, title, images, canUpload }: WorkImagesProps) 
                       <Text size="1" color="gray">
                         {formatCredit(image.credit)}
                       </Text>
+                      {/* 어느 그림을 지울지(작품과 그림 주소)를 액션에 미리 채워 넘깁니다. */}
                       <ConfirmDeleteButton
                         name={`${title} 이미지`}
                         onDelete={removeWorkImageAction.bind(null, slug, image.src)}
@@ -81,6 +88,7 @@ export function WorkImages({ slug, title, images, canUpload }: WorkImagesProps) 
 
         <FormStatus state={state} />
         <form action={action} onSubmit={lock} noValidate>
+          {/* 제출할 때마다 다시 만들어 값을 새로 채웁니다(성공하면 빈 칸으로). */}
           <Flex key={state.submittedAt ?? "initial"} direction="column" gap="4">
             <FileInput
               name="image"

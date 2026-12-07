@@ -2,7 +2,8 @@
 import type { z } from "zod";
 
 /** 폼에서 보낸 값들: 칸 이름 → 글자, 또는(체크박스처럼 여러 개면) 글자 배열 */
-type Values = Record<string, string | string[]>;
+export type FormValues = Record<string, string | string[]>;
+type Values = FormValues;
 
 /** Server Action이 폼에 돌려주는 결과입니다. useActionState가 이 값을 받아 화면을 다시 그립니다. */
 export type FormState = {

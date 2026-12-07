@@ -13,6 +13,7 @@ import { RelicForm } from "./RelicForm";
 /** 신화 속 유물 목록 (비밀 전시실) */
 export async function AdminRelicsPage({ saved, deleted }: { saved?: string; deleted?: string }) {
   const [relics, figures] = await Promise.all([getRelics(), getFigures()]);
+  // "신의 주소 이름 → 이름" 표
   const figureName = new Map(figures.map((figure) => [figure.slug, figure.name]));
 
   return (
@@ -53,6 +54,7 @@ export async function AdminRelicsPage({ saved, deleted }: { saved?: string; dele
               </Table.RowHeaderCell>
               <Table.Cell>{RELIC_KIND_LABEL[relic.kind]}</Table.Cell>
               <Table.Cell>
+                {/* 주소 이름들을 이름으로 바꿔 쉼표로 잇습니다. 못 찾으면 주소 이름을 그대로 둡니다. */}
                 {relic.figureSlugs.map((slug) => figureName.get(slug) ?? slug).join(", ")}
               </Table.Cell>
               <EditLinkCell href={`/admin/relics/${relic.slug}`} name={relic.name} />
@@ -67,12 +69,13 @@ export async function AdminRelicsPage({ saved, deleted }: { saved?: string; dele
 /** 유물 만들기(slug 없음)·고치기 */
 export async function AdminRelicEditPage({ slug }: { slug?: string }) {
   const [relic, relics, figures, exhibits] = await Promise.all([
-    slug ? getRelic(slug) : Promise.resolve(null),
+    slug ? getRelic(slug) : null,
     getRelics(),
     getFigures(),
     getExhibits(),
   ]);
   if (slug && !relic) notFound();
+  // 새 유물의 기본 전시 순서: 지금 가장 큰 순서 + 1. 유물이 하나도 없으면 Math.max(0)이라 1이 됩니다.
   const nextOrder = Math.max(0, ...relics.map((item) => item.order)) + 1;
 
   return (
@@ -84,6 +87,7 @@ export async function AdminRelicEditPage({ slug }: { slug?: string }) {
       <RelicForm
         relic={relic ?? undefined}
         nextOrder={nextOrder}
+        // 폼에는 고르기 목록에 필요한 값만 넘깁니다.
         figures={figures.map(({ slug: value, name }) => ({ slug: value, name }))}
         exhibits={exhibits.map(({ id, title }) => ({ id, title }))}
       />

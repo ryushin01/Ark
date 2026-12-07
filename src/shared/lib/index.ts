@@ -9,6 +9,7 @@ export { cssVars } from "./style/css-vars";
 // 클래스 이름 이어 붙이기
 export { cx } from "./style/cx";
 // 어드민 폼의 입력 규칙과 결과 상태
+export { fieldProps } from "./form/field-props";
 export { optionalText, SLUG_PATTERN, slugField } from "./form/form-fields";
 export {
   duplicateKeyError,
@@ -16,6 +17,7 @@ export {
   fieldErrorsState,
   formError,
   type FormState,
+  type FormValues,
   INITIAL_FORM_STATE,
   readForm,
   splitList,

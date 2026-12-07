@@ -10,10 +10,14 @@ import { SafeImage } from "@/shared/ui/safe-image";
 
 import { ExhibitForm } from "./ExhibitForm";
 
+/** 목록의 작은 미리보기 그림의 폭(px) */
+const THUMB_WIDTH = 48;
+
 /** 소장 자료 목록 */
 export async function AdminExhibitsPage({ saved, deleted }: { saved?: string; deleted?: string }) {
   const [exhibits, figures] = await Promise.all([getExhibits(), getFigures()]);
-  const figureName = (slug: string) => figures.find((figure) => figure.slug === slug)?.name ?? slug;
+  // "신의 주소 이름 → 이름" 표. 자료 수백 줄마다 신 목록을 훑지 않도록 한 번 만들어 둡니다.
+  const figureNames = new Map(figures.map((figure) => [figure.slug, figure.name]));
 
   return (
     <>
@@ -42,10 +46,12 @@ export async function AdminExhibitsPage({ saved, deleted }: { saved?: string; de
               <Table.Cell>
                 <SafeImage
                   src={exhibit.image.src}
+                  // 옆 칸에 자료 이름이 있으므로 미리보기는 장식입니다.
                   alt=""
-                  width={48}
-                  height={Math.round((48 * exhibit.image.height) / exhibit.image.width)}
-                  style={{ maxHeight: 64, width: 48, objectFit: "cover" }}
+                  width={THUMB_WIDTH}
+                  // 원본 비율에 맞춘 높이를 알려 줘, 그림이 뜨기 전에도 자리를 잡아 둡니다(레이아웃 밀림 방지).
+                  height={Math.round((THUMB_WIDTH * exhibit.image.height) / exhibit.image.width)}
+                  style={{ maxHeight: 64, width: THUMB_WIDTH, objectFit: "cover" }}
                 />
               </Table.Cell>
               <Table.RowHeaderCell>
@@ -57,7 +63,7 @@ export async function AdminExhibitsPage({ saved, deleted }: { saved?: string; de
                   </Text>
                 </Flex>
               </Table.RowHeaderCell>
-              <Table.Cell>{figureName(exhibit.figureSlug)}</Table.Cell>
+              <Table.Cell>{figureNames.get(exhibit.figureSlug) ?? exhibit.figureSlug}</Table.Cell>
               <Table.Cell>{exhibit.image.credit.license}</Table.Cell>
               <EditLinkCell href={`/admin/exhibits/${exhibit.id}`} name={exhibit.title} />
             </Table.Row>
@@ -70,19 +76,19 @@ export async function AdminExhibitsPage({ saved, deleted }: { saved?: string; de
 
 /** 자료 만들기(id 없음)·고치기 */
 export async function AdminExhibitEditPage({ id }: { id?: string }) {
-  const [exhibit, figures] = await Promise.all([
-    id ? getExhibit(id) : Promise.resolve(null),
-    getFigures(),
-  ]);
+  const [exhibit, figures] = await Promise.all([id ? getExhibit(id) : null, getFigures()]);
   if (id && !exhibit) notFound();
+  // 두 화면이 같은 폼을 쓰므로 변수에 담아 둡니다(JSX도 값입니다).
   const form = (
     <ExhibitForm
       exhibit={exhibit ?? undefined}
       figures={figures.map(({ slug, name }) => ({ slug, name }))}
+      // 업로드는 Supabase가 있어야 됩니다. 서버만 아는 값이라 여기서 확인해 넘깁니다.
       canUpload={isSupabaseEnabled()}
     />
   );
 
+  // 새로 만들기: 폼만
   if (!exhibit) {
     return (
       <>
@@ -92,9 +98,11 @@ export async function AdminExhibitEditPage({ id }: { id?: string }) {
     );
   }
 
+  // 고치기: 왼쪽에 지금 이미지, 오른쪽에 폼
   return (
     <>
       <PageHeader title={`${exhibit.title} 고치기`} />
+      {/* 좁은 화면은 위아래로, 넓은 화면은 좌우로 놓습니다. */}
       <Flex gap="6" direction={{ initial: "column", md: "row" }} align="start">
         <figure style={{ margin: 0, flex: "0 0 240px" }}>
           <SafeImage
@@ -109,6 +117,7 @@ export async function AdminExhibitEditPage({ id }: { id?: string }) {
             지금 이미지
           </Text>
         </figure>
+        {/* minWidth: 0 → flex 안에서 긴 내용이 칸을 밀어내지 않게 합니다. */}
         <div style={{ flex: 1, minWidth: 0, width: "100%" }}>{form}</div>
       </Flex>
     </>

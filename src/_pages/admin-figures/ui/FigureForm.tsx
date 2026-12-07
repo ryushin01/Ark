@@ -1,5 +1,7 @@
+// 폼의 결과 상태를 다루므로 클라이언트 컴포넌트입니다.
 "use client";
 
+// useActionState: 서버 액션의 결과와 진행 상태를 폼에 이어 주는 훅(React 19)
 import { useActionState } from "react";
 import Link from "next/link";
 import { Button, Flex, Grid } from "@radix-ui/themes";
@@ -11,7 +13,7 @@ import {
   MONSTER_GRADE_LABEL,
   MONSTER_GRADES,
 } from "@/entities/figure";
-import { type FormState, INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
+import { fieldProps, type FormValues, INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
 import {
   ConfirmDeleteButton,
   FormStatus,
@@ -28,7 +30,11 @@ type FigureFormProps = {
   pantheons: { slug: string; name: string }[];
 };
 
-const toValues = (figure?: Figure): NonNullable<FormState["values"]> => ({
+/**
+ * 신(또는 빈 값)을 폼의 처음 값으로 바꿉니다. 폼의 값은 모두 글자이므로, 배열은 다시 한 줄 글자로 잇습니다.
+ * (저장할 때 zod가 반대로 나눕니다: 쉼표 → 영역 목록, 빈 줄 → 문단 목록)
+ */
+const toValues = (figure?: Figure): FormValues => ({
   slug: figure?.slug ?? "",
   pantheonSlug: figure?.pantheonSlug ?? "",
   name: figure?.name ?? "",
@@ -44,24 +50,27 @@ const toValues = (figure?: Figure): NonNullable<FormState["values"]> => ({
 
 /** 신·인물 만들기·고치기 폼 */
 export function FigureForm({ figure, pantheons }: FigureFormProps) {
+  // state: 액션의 결과, action: <form action>에 꽂을 함수, isPending: 보내는 중인지
+  // bind(null, slug): 액션의 첫 인자(원래 slug)를 미리 채운 새 함수를 만듭니다. 새로 만들 때는 null입니다.
   const [state, action, isPending] = useActionState(
     saveFigureAction.bind(null, figure?.slug ?? null),
     INITIAL_FORM_STATE,
   );
+  // 두 번 보내지 않게 막는 잠금
   const lock = useSubmitLock(state);
-  const values = state.values ?? toValues(figure);
-  const field = (name: string) => ({
-    name,
-    defaultValue: String(values[name] ?? ""),
-    error: state.fieldErrors?.[name]?.[0],
-  });
+  // 칸마다 name·defaultValue·error를 만들어 주는 함수
+  const field = fieldProps(state, toValues(figure));
 
   return (
     <Flex direction="column" gap="5">
+      {/* 저장 결과 안내. 오류면 여기로 초점이 옵니다. */}
       <FormStatus state={state} />
+      {/* noValidate: 브라우저의 기본 검사 말풍선을 끄고, 서버가 돌려준 오류를 칸마다 보여 줍니다. */}
       <form action={action} onSubmit={lock} noValidate>
-        {/* 제출할 때마다 다시 그려, 돌려받은 값을 기본값으로 다시 채웁니다. */}
+        {/* key가 바뀌면 React가 안쪽을 새로 만듭니다. 제출할 때마다 다시 만들어, 돌려받은 값이 기본값으로 다시 채워지게 합니다.
+            (입력 칸은 defaultValue를 처음 만들어질 때 한 번만 읽기 때문입니다) */}
         <Flex key={state.submittedAt ?? "initial"} direction="column" gap="4">
+          {/* 좁은 화면은 한 칸, 넓은 화면은 두 칸 */}
           <Grid columns={{ initial: "1", sm: "2" }} gap="4">
             <TextInput {...field("name")} label="이름" required />
             <TextInput {...field("nameEn")} label="영문 이름" required lang="en" />
@@ -69,6 +78,7 @@ export function FigureForm({ figure, pantheons }: FigureFormProps) {
               {...field("slug")}
               label="주소 이름"
               required
+              // 고칠 때는 읽기 전용입니다(서버에서도 바꾸지 못하게 막습니다).
               readOnly={Boolean(figure)}
               autoComplete="off"
               hint={
@@ -112,6 +122,7 @@ export function FigureForm({ figure, pantheons }: FigureFormProps) {
               label="계열 안 순서"
               required
               type="number"
+              // 휴대폰에서 숫자 자판을 띄웁니다.
               inputMode="numeric"
               min={1}
               hint="1부터, 작은 수가 먼저 나옵니다."
@@ -141,6 +152,7 @@ export function FigureForm({ figure, pantheons }: FigureFormProps) {
           </Flex>
         </Flex>
       </form>
+      {/* 삭제는 고칠 때만 보입니다. 폼 밖에 두어 저장 폼과 섞이지 않게 합니다. */}
       {figure && (
         <ConfirmDeleteButton
           name={figure.name}

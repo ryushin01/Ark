@@ -1,19 +1,24 @@
+// 폼의 결과 상태를 다루므로 클라이언트 컴포넌트입니다.
 "use client";
 
 import { useActionState } from "react";
 import Link from "next/link";
 import { Button, Flex } from "@radix-ui/themes";
 
-import { INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
+import { fieldProps, INITIAL_FORM_STATE, useSubmitLock } from "@/shared/lib";
 import { FormStatus, TextAreaInput, TextInput } from "@/shared/ui/admin";
 
 import { saveGenealogyAction } from "../api/actions";
 
 import type { Genealogy } from "@/entities/genealogy";
 
+/** 안내 문구에 넣는 입력 예시 */
 const EXAMPLE = `[{ "name": "크로노스", "nameEn": "Cronus", "unions": [{ "partner": { "name": "레아", "nameEn": "Rhea" }, "children": [{ "name": "제우스", "nameEn": "Zeus", "slug": "zeus" }] }] }]`;
 
-/** 계보 고치기. 계보는 JSON으로 입력합니다. */
+/**
+ * 계보 고치기 폼입니다. 계보는 나무 구조라 칸으로 나누기 어려워 JSON 글자로 입력합니다.
+ * 구조 설명은 admin-figures의 FigureForm에 자세히 적었습니다.
+ */
 export function GenealogyForm({
   pantheonSlug,
   genealogy,
@@ -22,18 +27,15 @@ export function GenealogyForm({
   genealogy: Genealogy | null;
 }) {
   const [state, action, isPending] = useActionState(
+    // 어느 계열의 계보인지를 액션의 첫 인자로 미리 채워 둡니다.
     saveGenealogyAction.bind(null, pantheonSlug),
     INITIAL_FORM_STATE,
   );
   const lock = useSubmitLock(state);
-  const values: Record<string, string | string[]> = state.values ?? {
+  const field = fieldProps(state, {
     source: genealogy?.source ?? "",
+    // 객체를 보기 좋게 들여 쓴(2칸) JSON 글자로 바꿉니다. 계보가 없으면 빈 배열 []
     roots: JSON.stringify(genealogy?.roots ?? [], null, 2),
-  };
-  const field = (name: string) => ({
-    name,
-    defaultValue: String(values[name] ?? ""),
-    error: state.fieldErrors?.[name]?.[0],
   });
 
   return (
