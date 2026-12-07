@@ -46,6 +46,8 @@ const STEP = 0.75;
 const FRICTION = 0.92;
 /** 목표 자리까지 프레임마다 다가가는 비율(클수록 빨리 따라붙음) */
 const EASE = 0.16;
+/** 화면 밖 이만큼(열 폭 단위)까지 들어온 타일의 그림은 미리 받습니다. */
+const PRELOAD_MARGIN = 1;
 /** 이보다 작은 차이는 "멈췄다"고 봅니다. */
 const EPSILON = 1e-4;
 
@@ -127,6 +129,11 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
     let pointer: { id: number; x: number; y: number; moved: number } | null = null;
     // 끈 직후의 클릭을 막을지
     let suppressClick = false;
+    // 캔버스의 크기(열 폭 단위). 어떤 타일이 화면 가까이 왔는지 가리는 데 씁니다.
+    let viewWidth = stage.clientWidth / unit;
+    let viewHeight = stage.clientHeight / unit;
+    // 그림을 미리 받게 해 둔 타일의 번호. 한 번 처리한 타일은 다시 보지 않습니다.
+    const preloaded = new Set<number>();
 
     /** 지금 자리(x, y)대로 모든 타일을 옮깁니다. */
     const render = () => {
@@ -136,6 +143,20 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
         const position = placeCell(cell, layout, x, y);
         // translate3d는 레이아웃을 다시 계산하지 않고 GPU 합성으로만 움직입니다.
         element.style.transform = `translate3d(${position.x * unit}px, ${position.y * unit}px, 0)`;
+        // 화면 바로 밖(한 열 이내)까지 온 타일의 그림을 미리 받습니다.
+        // 브라우저의 지연 로딩(loading="lazy")은 보통 화면에 닿기 전에 미리 받지만, 이 캔버스처럼
+        // overflow: clip으로 잘린 영역 안에서는 그 여유를 주지 않아 타일이 보인 뒤에야 받기 시작합니다.
+        // 그래서 끌 때 가장자리 그림이 한 박자 늦게 떴습니다. loading을 eager로 바꾸면 브라우저가 바로 받습니다.
+        if (
+          !preloaded.has(index) &&
+          position.x + 1 > -PRELOAD_MARGIN &&
+          position.x < viewWidth + PRELOAD_MARGIN &&
+          position.y + cell.height > -PRELOAD_MARGIN &&
+          position.y < viewHeight + PRELOAD_MARGIN
+        ) {
+          preloaded.add(index);
+          element.querySelector("img")?.setAttribute("loading", "eager");
+        }
       });
     };
 
@@ -299,6 +320,8 @@ export function VaultCanvas({ tiles }: { tiles: CanvasTile[] }) {
     /** 창 크기가 바뀌면 열 폭을 다시 재고 그립니다. */
     const onResize = () => {
       unit = elements[0]?.offsetWidth || unit;
+      viewWidth = stage.clientWidth / unit;
+      viewHeight = stage.clientHeight / unit;
       render();
     };
 
