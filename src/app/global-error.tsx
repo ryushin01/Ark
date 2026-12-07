@@ -5,8 +5,12 @@ import type { CSSProperties } from "react";
 
 /**
  * 이 화면은 전역 CSS와 글꼴 없이 그려지므로(그것들을 불러오는 루트 레이아웃이 실패한 상황),
- * 필요한 모양을 인라인 스타일로 직접 줍니다. 디자인 토큰(CSS 변수)도 쓸 수 없어 색을 값으로 적습니다.
+ * 필요한 모양을 인라인 스타일로 직접 줍니다. 디자인 토큰(CSS 변수)도 쓸 수 없어, globals.css의
+ * 종이색(--paper)과 잉크색(--ink)과 같은 값을 여기에 적습니다. 토큰을 바꾸면 이 두 값도 함께 바꿉니다.
  */
+const PAPER = "#f9f9f9";
+const INK = "#131313";
+
 const BODY_STYLE: CSSProperties = {
   margin: 0,
   // dvh: 휴대폰 브라우저의 주소창이 접히고 펴지는 것을 반영한 화면 높이
@@ -15,8 +19,8 @@ const BODY_STYLE: CSSProperties = {
   placeContent: "center",
   gap: 16,
   padding: 16,
-  background: "#eadfd2",
-  color: "#8a4a1f",
+  background: PAPER,
+  color: INK,
   fontFamily: "system-ui, sans-serif",
 };
 /** 터치 대상 크기(44px)를 지킨 버튼 */
