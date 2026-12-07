@@ -45,6 +45,7 @@
 - 타일은 전시 순서대로 놓인 순서 있는 목록의 링크라 화면 낭독기와 Tab으로 모두 닿고, 초점을 받은 타일이 화면 밖이면 가운데로 옮깁니다. 끌고 난 뒤의 클릭은 링크로 가지 않습니다. `/vault#유물` 주소로 열면 그 타일을 가운데에 둡니다.
 - 캔버스는 `html.js`이고 움직임이 켜져 있을 때만 CSS가 켭니다(`prefers-reduced-motion: no-preference`와 `data-motion`). 움직임을 끄면 같은 목록이 정적인 벽돌형 목록과 바닥글이 되어 페이지를 그대로 스크롤합니다.
 - 전시 목록(`VaultIndex`)에서 찾는 말(이름·영문 이름·지닌 이·계열, 초성과 입력 중인 글자 포함)·갈래·신화 계열로 거릅니다. 상태는 주소 `?q=&kind=&pantheon=`에 두고(`model/filter.ts`, `ui/use-vault-filter.ts`의 `useSyncExternalStore`), 목록과 캔버스가 같은 주소를 구독합니다. 캔버스는 맞지 않는 타일에 `data-dim`을 달아 그림을 어둡게 하고 맞는 첫 타일을 가운데로 옮기며, "거르는 중" 안내(`role="status"`)와 지우기 버튼을 보여 줍니다. 움직임을 끈 정적인 목록에서도 같습니다. 한글 찾기 도우미(`normalize`, `includesKorean`)는 신 찾기와 함께 쓰도록 `shared/lib/text/korean-search.ts`에 있습니다.
+- 타일 그림은 첫 화면 밖이면 `loading="lazy"`입니다. 다만 캔버스는 `overflow: clip`으로 잘려 있어 브라우저가 미리 받는 여유를 주지 않으므로, 화면 바로 밖 한 열(`PRELOAD_MARGIN`) 이내로 온 타일은 `render()`가 `loading`을 `eager`로 바꿔 미리 받습니다.
 - 캔버스는 화면 높이에 고정되고 휠을 직접 받으므로 `data-lenis-prevent`로 Lenis가 휠을 가져가지 않게 합니다.
 - 유물 상세의 이야기 듣기(`LorePlayer`)는 브라우저 음성 합성(Web Speech API, `ko-KR`)으로 이름·기원·힘·대가를 읽습니다. 긴 글을 한 번에 읽히면 일부 브라우저가 15초쯤에서 멈추므로 문장 단위로 나눠 차례로 넣습니다. 전체 시간은 1초에 7자로 어림하고, 진행은 읽은 글자 위치(`onboundary`)로 셉니다. 음성 합성을 지원하지 않으면 버튼 대신 안내를 보여 줍니다.
 
