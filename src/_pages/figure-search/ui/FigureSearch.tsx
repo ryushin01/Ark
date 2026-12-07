@@ -10,7 +10,7 @@ import { CONTINENT_LABEL, CONTINENTS } from "@/entities/pantheon";
 import { FilterGroup } from "@/shared/ui";
 import { FigureGrid } from "@/widgets/figure-grid";
 
-import { matches, type SearchItem } from "../model/search";
+import { findMatch, matches, type SearchItem, SORT_LABEL, sortItems, SORTS } from "../model/search";
 import { parseSearch, type SearchState, toSearch } from "../model/url-state";
 import styles from "./FigureSearch.module.css";
 
@@ -40,7 +40,8 @@ const getServerSearch = () => "";
 /**
  * 신·인물 찾기
  * 입력하는 대로 목록을 거르고, 결과 개수를 화면 낭독기에 알립니다. 초성(ㅈㅇㅅ)과 입력하는 중인 글자(오디 → 오딘)로도 찾습니다.
- * 검색어와 거르기는 주소(?q=&continent=&kind=)에 남겨, 결과를 공유하거나 뒤로 가기로 돌아올 수 있습니다.
+ * 왜 찾아졌는지 보이도록 맞은 글자를 강조하고, 카드에 보이지 않는 글(영역·유물 등)에서 찾았으면 그 글을 한 줄 덧붙입니다.
+ * 검색어와 거르기, 정렬은 주소(?q=&continent=&kind=&sort=)에 남겨, 결과를 공유하거나 뒤로 가기로 돌아올 수 있습니다.
  * 자바스크립트가 없으면 거르지 않은 전체 목록이 보입니다.
  *
  * 상태를 useState가 아니라 "주소"에 둔 것이 핵심입니다. 주소가 유일한 원본이고, 화면은 주소를 읽어 그립니다.
@@ -51,12 +52,12 @@ export function FigureSearch({ items }: { items: SearchItem[] }) {
   // 주소의 검색 부분을 구독합니다. 바뀌면 이 컴포넌트가 다시 그려집니다.
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
   // 글자를 상태로 풀어 냅니다.
-  const { query, continent, kind } = parseSearch(search);
+  const { query, continent, kind, sort } = parseSearch(search);
 
   /** 상태의 일부만 바꿉니다. `Partial<SearchState>`: SearchState의 칸을 모두 "있어도 되고 없어도 되게" 만든 타입 */
   const update = (patch: Partial<SearchState>) => {
     // 지금 상태 위에 바꿀 부분을 덮어써 새 주소를 만듭니다.
-    const next = toSearch({ query, continent, kind, ...patch }, window.location.search);
+    const next = toSearch({ query, continent, kind, sort, ...patch }, window.location.search);
     // pushState가 아니라 replaceState: 기록을 쌓지 않아 뒤로 가기가 글자마다 멈추지 않습니다.
     // 첫 인자에 지금의 history.state를 그대로 넘겨 Next.js가 넣어 둔 값을 지킵니다.
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${next}`);
@@ -71,7 +72,12 @@ export function FigureSearch({ items }: { items: SearchItem[] }) {
   const inContinent = (item: SearchItem) => continent === "all" || item.continent === continent;
   const ofKind = (item: SearchItem) => kind === "all" || item.kind === kind;
   // 화면에 보여 줄 사람들: 세 조건을 모두 만족
-  const shown = byQuery.filter((item) => inContinent(item) && ofKind(item));
+  const filtered = byQuery.filter((item) => inContinent(item) && ofKind(item));
+  // 고른 방식으로 정렬하고, 카드마다 "어디에서 맞았는지"를 붙입니다. 검색어가 없으면 match는 null입니다.
+  const shown = sortItems(filtered, sort).map((item) => ({
+    ...item,
+    match: findMatch(item, query),
+  }));
   // 각 버튼의 개수는 "다른 거르기만 적용한 상태"에서 셉니다.
   // 대륙 버튼의 숫자는 분류만 적용한 목록에서, 분류 버튼의 숫자는 대륙만 적용한 목록에서 세야
   // "이 버튼을 누르면 몇 명이 나오는지"가 됩니다.
@@ -129,6 +135,13 @@ export function FigureSearch({ items }: { items: SearchItem[] }) {
           options={kindOptions}
           value={kind}
           onChange={(value) => update({ kind: value })}
+        />
+        {/* 정렬에는 개수가 뜻이 없어 count 없이 이름만 넘깁니다. */}
+        <FilterGroup
+          label="정렬"
+          options={SORTS.map((value) => ({ value, label: SORT_LABEL[value] }))}
+          value={sort}
+          onChange={(value) => update({ sort: value })}
         />
       </search>
 

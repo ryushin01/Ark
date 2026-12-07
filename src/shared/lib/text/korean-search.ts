@@ -65,6 +65,40 @@ function charMatches(query: string, target: string, isLast: boolean) {
   );
 }
 
+/**
+ * 원래 글에서 검색어와 맞은 자리를 [시작, 끝) 으로 돌려줍니다. 맞은 곳이 없거나 검색어가 비었으면 null입니다.
+ * 돌려주는 숫자는 `text.normalize("NFC")`의 자리입니다(대부분의 글은 이미 NFC라 원래 글과 같습니다).
+ *
+ * 찾을 때는 띄어쓰기와 대소문자를 무시하지만(normalize), 화면에 강조하려면 "원래 글의 몇 번째부터 몇 번째까지"가
+ * 필요합니다. 그래서 공백을 뺀 글자마다 원래 자리를 함께 적어 두고, 맞은 글자들의 첫 자리와 끝 자리를 돌려줍니다.
+ * 예) matchRange("바바 야가", "바야") → [1, 4]  ("바 야"가 맞음)
+ */
+export function matchRange(text: string, query: string): [start: number, end: number] | null {
+  const needle = [...normalize(query)];
+  if (needle.length === 0) return null;
+  const source = text.normalize("NFC");
+  /** 공백이 아닌 글자와 그 글자의 원래 자리(시작, 끝). 이모지처럼 두 칸짜리 글자도 있어 끝을 따로 적습니다. */
+  const chars: { char: string; start: number; end: number }[] = [];
+  let offset = 0;
+  for (const char of source) {
+    // \s: 띄어쓰기·탭·줄바꿈. 찾을 때는 없는 셈 치지만 자리는 세어야 합니다.
+    if (!/\s/.test(char)) {
+      chars.push({ char: char.toLowerCase(), start: offset, end: offset + char.length });
+    }
+    offset += char.length;
+  }
+  for (let from = 0; from + needle.length <= chars.length; from += 1) {
+    const hit = needle.every((char, index) =>
+      charMatches(char, chars[from + index]?.char ?? "", index === needle.length - 1),
+    );
+    // 맞은 첫 글자의 시작부터 마지막 글자의 끝까지
+    const first = chars[from];
+    const last = chars[from + needle.length - 1];
+    if (hit && first && last) return [first.start, last.end];
+  }
+  return null;
+}
+
 /** 정규화한 대상 글에 정규화한 검색어가 (초성·입력 중인 글자를 고려해) 들어 있는지 봅니다. */
 export function includesKorean(target: string, needle: string) {
   // [...글자]: 글자를 한 자씩 배열로 나눕니다(이모지처럼 두 칸짜리 글자도 한 자로 나눕니다).

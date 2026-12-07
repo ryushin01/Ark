@@ -90,8 +90,21 @@
 }
 
 .meta,
-.count {
+.count,
+.found {
     font-size: var(--text-sm);
+}
+
+/*
+ * 찾은 글자 강조: 형광펜을 아래쪽 절반에만 그은 모양입니다.
+ * 브라우저 기본 <mark>의 노란 바탕 대신 글자색을 옅게 깔아 흑백 디자인을 지키고, 글자색은 그대로 두어 대비가 변하지 않습니다.
+ */
+.mark {
+    background: linear-gradient(
+        transparent 55%,
+        color-mix(in srgb, currentcolor 22%, transparent) 55%
+    );
+    color: inherit;
 }
 
 @media (width >= 768px) {
