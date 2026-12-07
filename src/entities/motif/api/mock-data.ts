@@ -1,22 +1,17 @@
-import type { Motif, Tradition } from "./types";
-
-export const TRADITIONS: readonly Tradition[] = [
-  { id: "greek", label: "그리스", pantheonSlug: "greek" },
-  { id: "norse", label: "북유럽", pantheonSlug: "norse" },
-  { id: "korean-shamanic", label: "한국 무속", pantheonSlug: "korean" },
-  { id: "mesopotamian", label: "메소포타미아", pantheonSlug: "mesopotamian" },
-  { id: "hindu", label: "인도", pantheonSlug: "hindu" },
-];
+import type { Motif } from "../model/types";
 
 /**
  * 다섯 모티프(창세·인류의 기원·신들의 다툼·홍수·저승)를 그리스, 북유럽, 한국 무속, 메소포타미아, 인도 신화에서 나란히 봅니다.
  * 순서는 이야기의 흐름을 따릅니다: 세계가 열리고, 사람이 생기고, 신들이 세계를 두고 다투고, 큰물이 덮치고, 죽은 이가 건너갑니다.
  * 줄거리는 널리 알려진 판본의 큰 줄기만 적고, 전승마다 세부가 다른 부분은 단정하지 않습니다.
- * 모든 모티프는 TRADITIONS와 같은 순서로 전통마다 이야기 하나씩을 가집니다(archetypes.test.ts가 확인합니다).
+ * 모든 모티프는 TRADITIONS와 같은 순서로 전통마다 이야기 하나씩을 가집니다(mock-data.test.ts가 확인합니다).
  */
-export const MOTIFS: readonly Motif[] = [
+/** order를 뺀 모양. 순서는 아래에서 적힌 차례대로 매깁니다. */
+type MotifSeed = Omit<Motif, "order">;
+
+const SEEDS: MotifSeed[] = [
   {
-    id: "creation",
+    slug: "creation",
     label: "창세",
     archetype: "아무것도 나뉘지 않은 처음에서, 하늘과 땅이 갈라지며 세계가 열립니다.",
     common: [
@@ -75,7 +70,7 @@ export const MOTIFS: readonly Motif[] = [
     ],
   },
   {
-    id: "human",
+    slug: "human",
     label: "인류의 기원",
     archetype: "사람은 저절로 생기지 않고, 신이 흙이나 나무 같은 재료에 숨과 피를 더해 만듭니다.",
     common: [
@@ -134,7 +129,7 @@ export const MOTIFS: readonly Motif[] = [
     ],
   },
   {
-    id: "contest",
+    slug: "contest",
     label: "신들의 다툼",
     archetype:
       "세계의 질서는 처음부터 주어지지 않고, 신들이 세계의 주인 자리를 두고 다툰 끝에 정해집니다.",
@@ -193,7 +188,7 @@ export const MOTIFS: readonly Motif[] = [
     ],
   },
   {
-    id: "flood",
+    slug: "flood",
     label: "홍수",
     archetype: "큰물이 세상을 쓸어 가고, 살아남은 소수가 새 인류의 뿌리가 됩니다.",
     common: [
@@ -252,7 +247,7 @@ export const MOTIFS: readonly Motif[] = [
     ],
   },
   {
-    id: "underworld",
+    slug: "underworld",
     label: "저승",
     archetype:
       "죽은 이는 강이나 다리 같은 경계를 건너 저승에 이르고, 저승을 다스리는 존재를 만납니다.",
@@ -313,3 +308,6 @@ export const MOTIFS: readonly Motif[] = [
     ],
   },
 ];
+
+/** 모티프의 처음 데이터(시드). Supabase를 쓰지 않을 때의 데이터이자, 운영 DB에 반영되는 내용입니다. */
+export const MOCK_MOTIFS: Motif[] = SEEDS.map((seed, index) => ({ ...seed, order: index + 1 }));

@@ -8,6 +8,9 @@ import { MOCK_EXHIBITS } from "../src/entities/exhibit/api/mock-data";
 import { MOCK_FIGURES } from "../src/entities/figure/api/mock-data";
 import { MOCK_GENEALOGIES } from "../src/entities/genealogy/api/mock-data";
 import { genealogyNodesSchema } from "../src/entities/genealogy/model/schema";
+import { MOCK_MOTIFS } from "../src/entities/motif/api/mock-data";
+import { entriesSchema } from "../src/entities/motif/model/schema";
+import { TRADITIONS } from "../src/entities/motif/model/types";
 import { MOCK_RELICS } from "../src/entities/relic/api/mock-data";
 import { MOCK_WORKS } from "../src/entities/work/api/mock-data";
 
@@ -54,5 +57,14 @@ describe("시드 데이터와 행 검사 규칙", () => {
       expect(genealogyNodesSchema.safeParse(genealogy.roots).success, genealogy.pantheonSlug).toBe(
         true,
       );
+  });
+
+  it("모든 모티프의 전통별 이야기가 규칙에 맞고, 가리키는 신화 계열이 Ark에 있다", async () => {
+    for (const motif of MOCK_MOTIFS)
+      expect(entriesSchema.safeParse(motif.entries).success, motif.slug).toBe(true);
+    const { MOCK_PANTHEONS } = await import("../src/entities/pantheon/api/mock-data");
+    const pantheons = new Set(MOCK_PANTHEONS.map((pantheon) => pantheon.slug));
+    for (const tradition of TRADITIONS)
+      expect(pantheons.has(tradition.pantheonSlug), tradition.id).toBe(true);
   });
 });

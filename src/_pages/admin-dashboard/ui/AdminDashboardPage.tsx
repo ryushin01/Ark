@@ -4,6 +4,7 @@ import { Callout, Flex, Heading } from "@radix-ui/themes";
 import { getExhibits } from "@/entities/exhibit/index.server";
 import { getFigures } from "@/entities/figure/index.server";
 import { getGenealogies } from "@/entities/genealogy/index.server";
+import { getMotifs } from "@/entities/motif/index.server";
 import { getPantheons } from "@/entities/pantheon/index.server";
 import { getRelics } from "@/entities/relic/index.server";
 import { getWorks } from "@/entities/work/index.server";
@@ -21,13 +22,14 @@ const MIN_ALT_LENGTH = 5;
  * 항목은 번호와 사선이 붙은 큰 세리프 목록으로 보여 줍니다. 번호는 CSS 카운터라 읽는 이름에 들어가지 않습니다.
  */
 export async function AdminDashboardPage() {
-  // 여섯 가지를 동시에 읽습니다(워터폴 방지).
-  const [pantheons, figures, genealogies, exhibits, relics, works] = await Promise.all([
+  // 일곱 가지를 동시에 읽습니다(워터폴 방지).
+  const [pantheons, figures, genealogies, exhibits, relics, motifs, works] = await Promise.all([
     getPantheons(),
     getFigures(),
     getGenealogies(),
     getExhibits(),
     getRelics(),
+    getMotifs(),
     getWorks(),
   ]);
   // 손봐야 할 것들의 개수
@@ -70,6 +72,12 @@ export async function AdminDashboardPage() {
       label: "유물",
       count: relics.length,
       note: `그림 없는 유물 ${relicsWithoutImage}점`,
+    },
+    {
+      href: "/admin/motifs",
+      label: "원형 비교",
+      count: motifs.length,
+      note: "전통을 나란히 견주는 모티프",
     },
     {
       href: "/admin/works",

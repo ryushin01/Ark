@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import type * as Exhibit from "../../src/entities/exhibit/api/mock-data";
 import type * as Figure from "../../src/entities/figure/api/mock-data";
 import type * as Genealogy from "../../src/entities/genealogy/api/mock-data";
+import type * as Motif from "../../src/entities/motif/api/mock-data";
 import type * as Pantheon from "../../src/entities/pantheon/api/mock-data";
 import type * as Relic from "../../src/entities/relic/api/mock-data";
 import type * as Work from "../../src/entities/work/api/mock-data";
@@ -20,6 +21,7 @@ export const TABLES = {
   works: "slug",
   genealogies: "pantheon_slug",
   relics: "slug",
+  motifs: "slug",
 } as const;
 
 export type TableName = keyof typeof TABLES;
@@ -40,6 +42,7 @@ export async function buildRows(root = new URL("../../", import.meta.url)): Prom
   const { MOCK_WORKS = [] } = (await load<typeof Work>(root, "work")) ?? {};
   const { MOCK_GENEALOGIES = [] } = (await load<typeof Genealogy>(root, "genealogy")) ?? {};
   const { MOCK_RELICS = [] } = (await load<typeof Relic>(root, "relic")) ?? {};
+  const { MOCK_MOTIFS = [] } = (await load<typeof Motif>(root, "motif")) ?? {};
 
   return {
     pantheons: MOCK_PANTHEONS.map((pantheon) => ({
@@ -107,6 +110,15 @@ export async function buildRows(root = new URL("../../", import.meta.url)): Prom
       source: relic.source,
       exhibit_id: relic.exhibitId,
       sort_order: relic.order,
+    })),
+    motifs: MOCK_MOTIFS.map((motif) => ({
+      slug: motif.slug,
+      label: motif.label,
+      archetype: motif.archetype,
+      common: motif.common,
+      differences: motif.differences,
+      entries: motif.entries,
+      sort_order: motif.order,
     })),
   };
 }

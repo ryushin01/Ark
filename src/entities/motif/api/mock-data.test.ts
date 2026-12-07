@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { MOTIFS, TRADITIONS } from "./archetypes";
+import { TRADITIONS } from "../model/types";
+import { MOCK_MOTIFS as MOTIFS } from "./mock-data";
 
 describe("원형 비교 데이터", () => {
   it("다섯 모티프가 이야기의 흐름(창세 → 인류의 기원 → 신들의 다툼 → 홍수 → 저승) 순서로 있다", () => {
-    expect(MOTIFS.map((motif) => motif.id)).toEqual([
+    expect(MOTIFS.map((motif) => motif.slug)).toEqual([
       "creation",
       "human",
       "contest",

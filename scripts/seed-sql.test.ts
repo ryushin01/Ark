@@ -11,6 +11,7 @@ const empty: SeedRows = {
   works: [],
   genealogies: [],
   relics: [],
+  motifs: [],
 };
 
 describe("seed SQL", () => {

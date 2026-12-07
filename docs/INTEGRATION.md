@@ -2,7 +2,7 @@
 
 | 대상                       | 쓰임                                                                                                                                          | 설정(이름만)                                                                             |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Supabase(Postgres·Storage) | 계열·신·자료·유물 데이터와 업로드 이미지. 값이 없으면 메모리 목업                                                                             | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`(서버 전용), 운영 DB 비밀번호는 `.env.prod-secrets` |
+| Supabase(Postgres·Storage) | 계열·신·자료·유물·계보·모티프 데이터와 업로드 이미지. 값이 없으면 메모리 목업                                                                 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`(서버 전용), 운영 DB 비밀번호는 `.env.prod-secrets` |
 | Cloudflare Workers         | 운영 호스팅(`main` 병합 때 Deploy 워크플로가 `pnpm cf:deploy`). 2026-12-06 Vercel 일시 중지로 이전                                            | 없음(데모 배포는 비밀 값을 넣지 않음)                                                    |
 | Vercel(일시 중지)          | 이전 운영 호스팅, Cron(`/api/keep-alive`), 배포 훅. 2027-01-05 이후 되돌릴 수 있음                                                            | GitHub 비밀 값 `VERCEL_DEPLOY_HOOK_URL`                                                  |
 | Sentry(선택)               | 브라우저·서버 오류 수집                                                                                                                       | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_DSN`                                                   |

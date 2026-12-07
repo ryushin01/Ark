@@ -14,5 +14,5 @@ await writeFile(
   `-- 자동 생성 파일입니다. 고치지 말고 pnpm db:seed:generate로 다시 만듭니다.\n${transactionSql(rows, "skip")}`,
 );
 console.log(
-  `supabase/seed.sql: 계열 ${rows.pantheons.length}, 신 ${rows.figures.length}, 자료 ${rows.exhibits.length}, 작품 ${rows.works.length}, 계보 ${rows.genealogies.length}, 유물 ${rows.relics.length}`,
+  `supabase/seed.sql: 계열 ${rows.pantheons.length}, 신 ${rows.figures.length}, 자료 ${rows.exhibits.length}, 작품 ${rows.works.length}, 계보 ${rows.genealogies.length}, 유물 ${rows.relics.length}, 모티프 ${rows.motifs.length}`,
 );

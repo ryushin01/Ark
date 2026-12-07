@@ -14,6 +14,7 @@ const ITEMS = [
   { href: "/admin/genealogies", label: "계보" },
   { href: "/admin/exhibits", label: "소장 자료" },
   { href: "/admin/relics", label: "유물" },
+  { href: "/admin/motifs", label: "원형 비교" },
   { href: "/admin/works", label: "영향 작품" },
 ];
 
