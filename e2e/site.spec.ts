@@ -429,7 +429,8 @@ test.describe("화면 전환", () => {
       await expect
         .poll(async () => Math.abs((await settledScrollY(page)) - listScroll), { timeout: 15_000 })
         .toBeLessThan(5);
-      await page.unroute("**/_next/static/chunks/**");
+      // 늦춰 둔 요청이 아직 남아 있어도 오류 없이 걷어 냅니다. (unroute는 남은 처리기가 뒤늦게 응답하면 오류를 냅니다)
+      await page.unrouteAll({ behavior: "ignoreErrors" });
     });
   }
 });

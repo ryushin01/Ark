@@ -16,6 +16,16 @@ import { appendFileSync } from "node:fs";
 
 const isCI = Boolean(process.env.CI);
 
+/**
+ * 검사용 빌드는 Supabase 값을 비우고 만듭니다(이 Mac에서 돌릴 때만. CI는 작업마다 값을 직접 정합니다).
+ * 로컬의 .env.local은 로컬 Supabase를 가리키는데, 그것이 꺼져 있으면 빌드가 "오프라인 데이터로 표시 중" 안내가
+ * 붙은 화면을 미리 만들어 둡니다. E2E 서버는 Supabase 없이 뜨므로 처음에는 안내가 있는 화면을, 다시 만든 뒤에는
+ * 없는 화면을 내주게 되어, 그 사이 화면 높이가 달라지고 "보던 자리로 돌아오기" 같은 테스트가 가끔 실패합니다.
+ * 이미 정해진 환경 변수는 Next.js가 .env.local 값으로 덮어쓰지 않으므로(빈 값이어도), 빈 값으로 넘기면 됩니다.
+ */
+const BUILD_ENV =
+  isCI || process.env.E2E_USE_LOCAL_SUPABASE ? {} : { SUPABASE_URL: "", SUPABASE_SECRET_KEY: "" };
+
 /** @type {Record<string, (extra: string[]) => string[][]>} */
 const GROUPS = {
   static: () => [
@@ -75,7 +85,11 @@ for (const name of selected) {
     const step = `pnpm ${command.join(" ")}`;
     console.log(`\n▶ [${name}] ${step}`);
     const started = performance.now();
-    const result = spawnSync("pnpm", command, { stdio: "inherit" });
+    const result = spawnSync("pnpm", command, {
+      stdio: "inherit",
+      // 빌드 단계에만 검사용 환경 변수를 더합니다. 나머지 단계는 지금 환경 그대로입니다.
+      env: args[0] === "build" ? { ...process.env, ...BUILD_ENV } : process.env,
+    });
     const ok = result.status === 0;
     timings.push({ step, seconds: (performance.now() - started) / 1000, ok });
     if (!ok) {
