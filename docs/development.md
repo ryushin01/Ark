@@ -10,14 +10,14 @@
 - Next.js `app` 폴더와 겹치지 않게 FSD의 app·pages 계층은 `_app`, `_pages`로 씁니다. 그래서 Steiger의 `fsd/typo-in-layer-name`만 끄고, 라우트 폴더 `src/app/`은 검사에서 뺍니다.
 - 한 페이지에서만 쓰는 UI와 Server Action은 그 페이지 슬라이스의 `ui`·`api`에 둡니다(예: 홈의 연대기, 어드민 편집 폼). 두 곳 이상에서 쓰게 되면 `widgets`·`features`로 올립니다.
 
-| 계층       | 슬라이스                                                                                                                                                                                                                                                  |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_app`     | `layouts`(루트·사이트·어드민), `scroll`(부드러운 스크롤, 스크롤 위치 되돌리기), `transitions`(화면 전환), `seo`, `styles`                                                                                                                                 |
-| `_pages`   | `home`(악보 무대, 계열 목록, 신 색인), `pantheon`, `figure`(자료 목록), `figure-search`(신 찾기), `archive`(스와이프 갤러리), `vault`(비밀 전시실 무한 캔버스·유물 상세·이야기 듣기), `error`, `not-found`, `admin-*`(목록과 편집 폼, 저장 Server Action) |
-| `widgets`  | `site-header`, `site-footer`, `figure-grid`(신 카드 목록: 계열 상세·신 찾기), `admin-shell`                                                                                                                                                               |
-| `features` | `admin-auth`                                                                                                                                                                                                                                              |
-| `entities` | `pantheon`(신화 계열), `figure`(신·인물), `exhibit`(소장 자료), `work`(영향받은 작품), `relic`(신화 속 유물)                                                                                                                                              |
-| `shared`   | `ui`(Divider, FilterGroup, 손글씨 주석, RevealText, RevealImage, VisuallyHidden), `lib`(훅, 이미지 출처), `config`                                                                                                                                        |
+| 계층       | 슬라이스                                                                                                                                                                                                                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `_app`     | `layouts`(루트·사이트·어드민), `scroll`(부드러운 스크롤, 스크롤 위치 되돌리기), `transitions`(화면 전환), `seo`, `styles`                                                                                                                                                                                          |
+| `_pages`   | `home`(악보 무대, 계열 목록, 신 색인), `pantheon`, `figure`(자료 목록), `figure-search`(신 찾기), `archetypes`(원형 비교), `archive`(스와이프 갤러리), `vault`(비밀 전시실 무한 캔버스·유물 상세·이야기 듣기), `error`, `not-found`, `admin-error`, `admin-loading`, `admin-*`(목록과 편집 폼, 저장 Server Action) |
+| `widgets`  | `site-header`, `site-footer`, `figure-grid`(신 카드 목록: 계열 상세·신 찾기), `admin-shell`                                                                                                                                                                                                                        |
+| `features` | `admin-auth`                                                                                                                                                                                                                                                                                                       |
+| `entities` | `pantheon`(신화 계열), `figure`(신·인물), `exhibit`(소장 자료), `work`(영향받은 작품), `genealogy`(계보), `relic`(신화 속 유물)                                                                                                                                                                                    |
+| `shared`   | `ui`(Divider, FilterGroup, 손글씨 주석, RevealText, RevealImage, VisuallyHidden), `ui/admin`(어드민 입력 부품), `lib`(훅, 폼 도우미, 이미지 출처, 모니터링), `api`(저장소: Supabase·목업), `auth`(세션, 로그인 제한), `feed`(RSS·변경 기록 읽기), `config`                                                         |
 
 ## 디자인
 
@@ -131,15 +131,15 @@
 
 | 역할   | 로그인                    | 할 수 있는 일                                                                                              |
 | ------ | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 관리자 | `ADMIN_PASSWORD` 비밀번호 | 계열 고치기, 신·작품 만들기·고치기·삭제, 자료 설명·출처 고치기·삭제                                        |
+| 관리자 | `ADMIN_PASSWORD` 비밀번호 | 계열·신·자료·유물·작품 만들기·고치기·삭제, 계보 고치기, 자료·작품 이미지 올리기                            |
 | 데모   | 버튼 하나                 | 모든 화면 보기. 저장은 서버에서 막습니다. 배포본에서 방문자가 공개 데이터를 바꾸지 못하게 하려는 것입니다. |
 
 - 비밀번호 로그인은 같은 곳에서 15분 안에 5번 틀리면 잠깁니다. 실패 기록은 `admin_login_attempts` 테이블(IP는 SHA-256 해시만)에 남고, 성공하면 지웁니다. 하루 지난 기록은 크론이 지웁니다. 데모 로그인은 제한하지 않습니다.
-- 세션은 HMAC 서명 쿠키(`ark_admin`, path `/admin`, httpOnly, 24시간)입니다. 24시간은 시간 제한 안내가 필요 없는 길이입니다(KWCAG 6.2.1). `src/proxy.ts`가 로그인하지 않은 요청을 로그인 화면으로 보내고, 저장하는 Server Action은 `checkWritePermission()`으로 권한을 다시 확인합니다. 서명 키에는 `ADMIN_SESSION_SECRET`과 함께 관리자 비밀번호를 섞습니다. 세션을 서버에 저장하지 않아 로그아웃만으로는 이미 나간 토큰을 거둘 수 없으므로, 의심되면 Vercel의 `ADMIN_PASSWORD`를 바꿔 다시 배포하면 이전 세션이 모두 끊깁니다.
+- 세션은 HMAC 서명 쿠키(`ark_admin`, path `/admin`, httpOnly, 24시간)입니다. 24시간은 시간 제한 안내가 필요 없는 길이입니다(KWCAG 6.2.1). `src/proxy.ts`가 로그인하지 않은 요청을 로그인 화면으로 보내고, 저장하는 Server Action은 `checkWritePermission()`으로 권한을 다시 확인합니다. 서명 키에는 `ADMIN_SESSION_SECRET`과 함께 관리자 비밀번호를 섞습니다. 세션을 서버에 저장하지 않아 로그아웃만으로는 이미 나간 토큰을 거둘 수 없으므로, 의심되면 운영 환경의 `ADMIN_PASSWORD`를 바꿔 다시 배포하면 이전 세션이 모두 끊깁니다.
 - 입력값은 엔티티의 zod 스키마(`model/schema.ts`)로 검사합니다. 주소 이름과 비워 둘 수 있는 칸은 `shared/lib`의 `slugField`·`SLUG_PATTERN`·`optionalText`를 씁니다. 오류가 나면 칸마다 `aria-invalid`와 오류 메시지를 연결하고, 오류 요약으로 초점을 옮깁니다. 입력한 값은 그대로 남깁니다.
 - 미리보기 배포에는 `ADMIN_PASSWORD`를 두지 않아 저장할 수 없습니다. 운영과 같은 데이터베이스를 읽기 때문입니다.
 - 모든 저장·삭제·로그인 폼은 두 번 보내지 않습니다. `isPending`은 다음 렌더에야 바뀌어 빠른 연속 클릭을 막지 못하므로, `shared/lib`의 `useSubmitLock`이 보내는 순간 `useRef`로 잠그고(`<form action={action} onSubmit={lock}>`, 잠겨 있으면 submit 기본 동작을 막아 React가 액션을 부르지 않음) 실패했을 때만 풉니다. 같은 화면에 머무는 작품 이미지 추가는 성공해도 풉니다. 삭제 확인 버튼(`ConfirmDeleteButton`)도 같은 방식입니다. 단위 테스트(더블 클릭)와 어드민 E2E(신 만들기를 더블 클릭해도 Server Action 요청 1번)가 지킵니다.
-- 저장 액션의 오류 상태와 마무리는 공통 도우미를 씁니다. `formError`(폼 전체), `fieldError`(한 칸), `fieldErrorsState`(여러 칸, 고칠 칸 수 요약), `duplicateKeyError`(주소 이름·id 중복과 고치는 방법), `finishAdminAction`(캐시 갱신과 목록 이동, `shared/lib/index.server`)
+- 저장 액션의 오류 상태와 마무리는 공통 도우미를 씁니다. `formError`(폼 전체), `fieldError`(한 칸), `fieldErrorsState`(여러 칸, 고칠 칸 수 요약), `duplicateKeyError`(주소 이름·id 중복과 고치는 방법), `finishAdminAction`(캐시 갱신과 목록 이동, `shared/lib/index.server`). 폼 쪽은 `fieldProps`(칸마다 `name`·`defaultValue`·오류를 만들어 줌, 오류가 나도 입력값 유지)와 `shared/ui/admin`의 `FieldGroup`(체크박스·라디오 묶음의 `fieldset`·`legend`)을 함께 씁니다.
 - 저장하면 `updateTag`로 캐시를 갱신합니다. 미리 그린 공개 페이지는 저장 뒤 첫 요청에 이전 내용을 보여 주고, 곧바로 새 내용으로 다시 그립니다.
 - 로그인하지 않고 어드민 주소로 오면, 로그인한 뒤 그 화면으로 돌아갑니다. 돌아갈 주소는 `/admin` 아래 경로만 받습니다.
 - 계열은 만들고 고치고 지울 수 있습니다. 신이 속한 계열은 지울 수 없습니다.
@@ -173,7 +173,8 @@
 | 환경                | 데이터베이스                            | 설정 파일                                          |
 | ------------------- | --------------------------------------- | -------------------------------------------------- |
 | 로컬 개발·로컬 빌드 | 로컬 Supabase (`pnpm db:start`, Docker) | `.env.local` (로컬 주소와 로컬 기본 키)            |
-| 운영 (Vercel)       | Supabase 프로젝트 `ark`                 | Vercel 환경 변수                                   |
+| 공개 데모 (Workers) | 없음(메모리 목업, 시드)                 | 비밀 값을 넣지 않음                                |
+| 운영 서버 모드      | Supabase 프로젝트 `ark`                 | 호스팅의 환경 변수(Vercel로 되돌릴 때)             |
 | 운영 마이그레이션   | Supabase 프로젝트 `ark`                 | `.env.prod-secrets` (Next.js가 자동으로 읽지 않음) |
 
 로컬에서 저장하거나 업로드해도 운영 데이터는 바뀌지 않습니다. 운영 비밀 값은 Next.js가 읽지 않는 `.env.prod-secrets`에만 두고, `pnpm db:push`만 이 파일을 읽습니다. 두 파일 모두 커밋하지 않습니다.
@@ -188,11 +189,18 @@ Supabase 클라이언트는 요청마다 5초 시간 제한을 둡니다(`shared
 
 ## 환경 변수
 
-| 이름                          | 필요한 곳 | 내용                                                                               |
-| ----------------------------- | --------- | ---------------------------------------------------------------------------------- |
-| `ADMIN_PASSWORD`              | 저장할 때 | 관리자 비밀번호. 없으면 데모 로그인만 됩니다.                                      |
-| `ADMIN_SESSION_SECRET`        | 운영      | 세션 서명 키. 운영 환경에서 없으면 로그인을 막습니다. 개발 환경은 기본값을 씁니다. |
-| `NEXT_PUBLIC_FEATURE_ARCHIVE` | 선택      | 아래 기능 플래그                                                                   |
+| 이름                          | 필요한 곳 | 내용                                                                                         |
+| ----------------------------- | --------- | -------------------------------------------------------------------------------------------- |
+| `SUPABASE_URL`                | 서버 모드 | Supabase 주소. 없으면 메모리 목업으로 동작합니다.                                            |
+| `SUPABASE_SECRET_KEY`         | 서버 모드 | 서버 전용 키(RLS를 거치지 않음). 브라우저로 보내지 않습니다.                                 |
+| `ADMIN_PASSWORD`              | 저장할 때 | 관리자 비밀번호. 없으면 데모 로그인만 됩니다.                                                |
+| `ADMIN_SESSION_SECRET`        | 운영      | 세션 서명 키. 운영 환경에서 비밀번호만 있고 이 값이 없으면 로그인을 막습니다. 개발은 기본값. |
+| `CRON_SECRET`                 | 선택      | 있으면 `/api/keep-alive`가 `Authorization: Bearer <값>`인 요청만 받습니다.                   |
+| `NEXT_PUBLIC_FEATURE_ARCHIVE` | 선택      | 아래 기능 플래그                                                                             |
+| `NEXT_PUBLIC_SENTRY_DSN`      | 선택      | 브라우저·서버 오류 수집을 켭니다(빌드 때 들어감). 아래 "모니터링"                            |
+| `SENTRY_DSN`                  | 선택      | 서버 오류만 다른 Sentry 프로젝트로 보낼 때(`.env.example`에는 없음)                          |
+
+`ADMIN_SESSION_SECRET`과 `ADMIN_PASSWORD`가 모두 없고 개발·테스트 환경이 아니면(공개 데모) 공개된 데모 전용 키로 demo 세션만 인정합니다(`shared/auth/session.ts`).
 
 ## 오류 화면과 보안 헤더
 
@@ -340,7 +348,7 @@ PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3333/ PW_TEST_CONNECT_EXPOSE_NETWORK=
 
 - **번들 분석:** `pnpm analyze`가 어떤 모듈이 어느 경로의 번들에 실리는지 보여 주는 화면을 띄웁니다. Turbopack 빌드라 webpack용 `@next/bundle-analyzer`는 쓰지 않고 Next.js 내장 `next analyze`를 씁니다(결과만 저장하려면 `pnpm analyze --output`).
 - **번들 크기:** `pnpm size`가 전체 JS 400 kB, CSS 145 kB(gzip)를 넘으면 실패합니다. 기준은 `.size-limit.json`에 있습니다.
-- **Lighthouse:** `pnpm lhci`가 첫 화면·인물 목록·인물 상세·신화권이 데스크톱 기준 성능 90·접근성 100·권장 사항 95·SEO 90점, LCP 2.5초·TBT 200ms·CLS 0.1 이하인지 3번씩 재서 확인합니다. 기준은 `lighthouserc.json`에 있습니다.
+- **Lighthouse:** `pnpm lhci`가 첫 화면·인물 목록·인물 상세·신화권·비밀 전시실·유물 상세(`/vault`, `/vault/mjolnir`)가 데스크톱 기준 성능 90·접근성 100·권장 사항 95·SEO 90점, LCP 2.5초·TBT 200ms·CLS 0.1 이하인지 3번씩 재서 확인합니다. 기준은 `lighthouserc.json`에 있습니다.
 - **접근성 린트:** `eslint-config-next`는 jsx-a11y 규칙을 몇 개만 켭니다. 플러그인은 이미 등록되어 있어 `eslint.config`에서 recommended 규칙만 더해 모두 켭니다.
 
 두 검사 모두 프로덕션 빌드가 먼저 있어야 하며, CI는 빌드 뒤에 돌립니다.

@@ -4,10 +4,12 @@
 
 ## 완료한 것
 
-- 신화 도서관 공개 웹(신·영웅·몬스터 색인, 계열, 자료), 비밀 전시실(`/vault`), 어드민(`/admin`)
+- 신화 도서관 공개 웹(신·영웅·몬스터 색인, 계열, 자료), 비밀 전시실(`/vault`), 원형 비교(`/archetypes`, 1.9.0), 어드민(`/admin`)
 - Supabase 연동과 메모리 목업·시드 대체 동작, 오프라인 E2E
 - 번들 크기·Lighthouse 예산, Storybook, 시각 회귀·Web Vitals 검사
-- 릴리스 자동화(마이그레이션 → 콘텐츠 반영 → Vercel 배포 훅)
+- 릴리스 자동화: `main`에 병합하면 Deploy 워크플로가 Cloudflare Workers에 배포하고, Release 워크플로가 운영 DB에 마이그레이션과 콘텐츠를 반영
+- 호스팅을 Vercel에서 Cloudflare Workers로 이전(2026-12-06, 1.8.11). 되돌리는 방법은 `docs/DEPLOYMENT.md`
+- 소스 정리와 줄별 설명 주석(1.9.1)
 
 ## 진행·예정
 
