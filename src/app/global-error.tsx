@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 /**
  * 이 화면은 전역 CSS와 글꼴 없이 그려지므로(그것들을 불러오는 루트 레이아웃이 실패한 상황),
- * 필요한 모양을 인라인 스타일로 직접 줍니다. 색은 사이트의 종이색과 글자색입니다.
+ * 필요한 모양을 인라인 스타일로 직접 줍니다. 디자인 토큰(CSS 변수)도 쓸 수 없어 색을 값으로 적습니다.
  */
 const BODY_STYLE: CSSProperties = {
   margin: 0,
