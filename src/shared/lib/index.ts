@@ -24,7 +24,8 @@ export {
   withValues,
 } from "./form/form-state";
 export { useSubmitLock } from "./form/use-submit-lock";
-// 화면에 들어왔는지, 움직임을 꺼야 하는지 알려 주는 훅
+// React가 넘겨받았는지, 화면에 들어왔는지, 움직임을 꺼야 하는지 알려 주는 훅
+export { useHydrated } from "./hooks/use-hydrated";
 export { useInView } from "./hooks/use-in-view";
 export { isMotionOff, useMotionOff } from "./hooks/use-motion-off";
 // 오류 수집(Sentry, 선택)

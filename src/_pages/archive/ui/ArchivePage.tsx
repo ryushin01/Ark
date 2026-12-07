@@ -13,12 +13,12 @@ import { SwipeGallery } from "./SwipeGallery";
 
 /**
  * 원제의 언어를 짐작합니다. 화면 낭독기가 올바른 발음으로 읽도록 lang을 지정하는 데 씁니다. (KWCAG 7.1.1 기본 언어 표시)
- * - 히라가나·가타카나(぀-ヿ)나 한자(一-鿿)가 있으면 일본어
+ * - 히라가나·가타카나(U+3040~U+30FF)나 한자(U+4E00~U+9FFF)가 있으면 일본어
  * - 처음부터 끝까지 영문·숫자·기호(\x20-\x7e)뿐이면 영어
  * - 그 밖에는 모름(undefined → lang 속성을 붙이지 않음)
  */
 function guessLang(text: string) {
-  if (/[぀-ヿ]|[一-鿿]/.test(text)) return "ja";
+  if (/[\u3040-\u30ff]|[\u4e00-\u9fff]/.test(text)) return "ja";
   if (/^[\x20-\x7e]+$/.test(text)) return "en";
   return undefined;
 }
