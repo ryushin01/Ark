@@ -21,4 +21,4 @@
 
 ## 하지 않기로 한 것
 
-`docs/development.md`의 "하지 않기로 한 것" 절을 따릅니다.
+`docs/DEVELOPMENT.md`의 "하지 않기로 한 것" 절을 따릅니다.

@@ -1,6 +1,6 @@
 # Ark — 에이전트 작업 안내
 
-`next dev`가 넣던 영어 안내 블록은 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 아래는 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/development.md`, `CHANGELOG.md`에 있습니다. 운영 문서: `docs/ARCHITECTURE.md`·`DESIGN_SYSTEM.md`·`DEPLOYMENT.md`·`RUNBOOK.md`·`API.md`·`INTEGRATION.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
+`next dev`가 넣던 영어 안내 블록은 `next.config.ts`의 `agentRules: false`로 꺼 두었으므로 이 파일은 손으로 관리합니다. 그 블록의 내용은 이렇습니다: 이 저장소의 Next.js 16은 학습 데이터와 API·규칙·파일 구조가 다를 수 있으니, 코드를 쓰기 전에 `node_modules/next/dist/docs/`에서 해당 안내를 읽고 지원 중단(deprecation) 안내를 따릅니다. 아래는 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/DEVELOPMENT.md`, `CHANGELOG.md`에 있습니다. 운영 문서: `docs/ARCHITECTURE.md`·`DESIGN_SYSTEM.md`·`DEPLOYMENT.md`·`RUNBOOK.md`·`API.md`·`INTEGRATION.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
 
 ## 1. 프로젝트 개요
 
@@ -14,8 +14,8 @@
 - Feature-Sliced Design v2.1. 층 순서는 `_app → _pages → widgets → features → entities → shared`이며, 슬라이스는 자기보다 아래 층만, 다른 슬라이스는 공개 API(`index.ts`)로만 가져옵니다. `eslint.config.mjs`의 `no-restricted-imports`와 Steiger(`pnpm lint:fsd`, `steiger.config.mjs`)가 검사합니다.
 - `src/app/`의 라우트 파일은 `_pages`를 다시 내보내기만 합니다. 서버 전용 코드는 `index.server.ts`로, 어드민용 `_app`은 `index.admin.ts`로 따로 내보냅니다(공개 사이트가 Radix CSS를 받지 않게).
 - 한 페이지에서만 쓰는 UI·Server Action은 그 페이지 슬라이스의 `ui`·`api`에 두고, 두 곳 이상에서 쓰면 `widgets`·`features`로 올립니다.
-- 비밀 전시실(`_pages/vault`)은 Indrajaal의 화면 구성을 참고한 무한 캔버스(`VaultCanvas`, 배치 `model/canvas.ts`, WebGL 없이 CSS 변환 + `requestAnimationFrame`)와 흐린 배경 상세(이야기 듣기 `LorePlayer`, Web Speech API)입니다. 어두운 바탕과 전용 글꼴(`vault-theme.css`: Big Shoulders Display·도현·Pretendard)은 전시실에서만 받고, 움직임을 끄면 정적인 목록이 됩니다. 레퍼런스의 이미지·문구·코드는 쓰지 않습니다. 자세한 내용은 `docs/development.md`의 "비밀 전시실".
-- 소식 피드(`/feed.xml`, RSS 2.0)는 `CHANGELOG.md`를 읽어 최근 30개 릴리스를 냅니다(`_app/seo/feed.ts`, 읽는 쪽 `shared/feed`의 async generator). CHANGELOG 절 제목은 `## x.y.z - YYYY-MM-DD` 형식을 지켜야 피드에 실립니다. 자세한 설명은 `docs/development.md`의 SEO 절.
+- 비밀 전시실(`_pages/vault`)은 Indrajaal의 화면 구성을 참고한 무한 캔버스(`VaultCanvas`, 배치 `model/canvas.ts`, WebGL 없이 CSS 변환 + `requestAnimationFrame`)와 흐린 배경 상세(이야기 듣기 `LorePlayer`, Web Speech API)입니다. 어두운 바탕과 전용 글꼴(`vault-theme.css`: Big Shoulders Display·도현·Pretendard)은 전시실에서만 받고, 움직임을 끄면 정적인 목록이 됩니다. 레퍼런스의 이미지·문구·코드는 쓰지 않습니다. 자세한 내용은 `docs/DEVELOPMENT.md`의 "비밀 전시실".
+- 소식 피드(`/feed.xml`, RSS 2.0)는 `CHANGELOG.md`를 읽어 최근 30개 릴리스를 냅니다(`_app/seo/feed.ts`, 읽는 쪽 `shared/feed`의 async generator). CHANGELOG 절 제목은 `## x.y.z - YYYY-MM-DD` 형식을 지켜야 피드에 실립니다. 자세한 설명은 `docs/DEVELOPMENT.md`의 SEO 절.
 - 탈것·동반자 데이터(`entities/figure/model/bonds.ts`)는 ZERO가 `sync:ark`로 직접 읽으므로 모양을 바꾸면 ZERO에도 알립니다.
 
 ## 3. 설치·개발 명령
@@ -47,7 +47,7 @@
 | `pnpm test:e2e:local-db`      | 이미지 업로드 E2E(로컬 Supabase 필요)                                                        |
 
 - 오프라인 E2E(Playwright `offline` 프로젝트)는 localhost 밖 요청을 모두 막고 공개·어드민 화면이 비지 않는지, 그리고 `SUPABASE_URL=https://supabase.invalid`로 띄운 두 번째 서버(포트 +1)에서 시드 대체가 되는지 봅니다.
-- CI(`.github/workflows/ci.yml`, push main·pull_request)는 작업마다 `pnpm check <묶음>`을 부릅니다: `check`(static, 필수 검사), `build`(빌드 한 번, 결과물을 다음 작업에 넘김), `e2e`(세 조각), `visual`(Playwright Docker, 시각 회귀·Web Vitals), `lighthouse`, `upload`(로컬 Supabase, 콘텐츠 반영 SQL 두 번 + 부하 측정 + 업로드 E2E). 바뀐 파일이 Markdown뿐이면 무거운 검사를 건너뜁니다. 자세한 내용은 `docs/development.md`의 "CI와 의존성".
+- CI(`.github/workflows/ci.yml`, push main·pull_request)는 작업마다 `pnpm check <묶음>`을 부릅니다: `check`(static, 필수 검사), `build`(빌드 한 번, 결과물을 다음 작업에 넘김), `e2e`(세 조각), `visual`(Playwright Docker, 시각 회귀·Web Vitals), `lighthouse`, `upload`(로컬 Supabase, 콘텐츠 반영 SQL 두 번 + 부하 측정 + 업로드 E2E). 바뀐 파일이 Markdown뿐이면 무거운 검사를 건너뜁니다. 자세한 내용은 `docs/DEVELOPMENT.md`의 "CI와 의존성".
 - pre-commit(husky): 스테이징 파일 lint-staged(eslint --fix, stylelint --fix, prettier) → `pnpm typecheck` → `pnpm test`
 - 품질 예산: JS 400 kB·CSS 145 kB(gzip, `.size-limit.json`), Lighthouse 데스크톱 성능 90·접근성 100·권장 95·SEO 90(`lighthouserc.json`, `/vault`·`/vault/mjolnir` 포함)
 - 테스트 원칙(Testing Library): 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 역할·이름(`getByRole`)으로 찾습니다. 단위·컴포넌트는 Vitest + Testing Library(jsdom), 스토리는 Vitest 브라우저 모드(`@storybook/addon-vitest`, a11y 애드온), 화면 흐름은 Playwright E2E, 접근성은 axe(`@axe-core/playwright`, Storybook a11y)로 검사합니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.

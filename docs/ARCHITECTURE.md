@@ -32,4 +32,4 @@
 
 ## 주요 설계 결정
 
-`docs/adr/`를 봅니다. 자세한 구현 설명은 `docs/development.md`에 있습니다.
+`docs/adr/`를 봅니다. 자세한 구현 설명은 `docs/DEVELOPMENT.md`에 있습니다.

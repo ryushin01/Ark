@@ -5,7 +5,7 @@ import { z } from "zod";
  * 시각 회귀 검사 (pnpm test:visual)
  * 주요 화면(데스크톱·모바일)과 Storybook 스토리를 기준 이미지(e2e/__screenshots__)와 비교합니다.
  * - 기준 이미지는 Linux CI(Playwright 공식 Docker 이미지, ci.yml의 visual 작업)에서 만든 것입니다.
- *   macOS 등 다른 환경은 글꼴 렌더링이 달라 비교하지 않고 건너뜁니다. 로컬에서는 docs/development.md의
+ *   macOS 등 다른 환경은 글꼴 렌더링이 달라 비교하지 않고 건너뜁니다. 로컬에서는 docs/DEVELOPMENT.md의
  *   "시각 회귀"대로 Docker 안의 브라우저로 돌립니다.
  * - 움직임을 멈춥니다: prefers-reduced-motion(사이트가 SSGOI 화면 전환·Lenis·드러남 효과를 끔),
  *   CSS 애니메이션·전환 끄기, 글꼴을 다 받을 때까지 기다림, 시계 같은 바뀌는 글자는 가림.

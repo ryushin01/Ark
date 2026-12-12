@@ -179,7 +179,7 @@
 - 추가: 모든 화면 `<head>`에 피드 자동 발견 링크(`<link rel="alternate" type="application/rss+xml">`). 화면마다 `metadata.alternates`(canonical)가 레이아웃 값을 덮어써서 metadata가 아니라 `RootLayout`의 `<head>`에 직접 넣음
 - 추가: 제너레이터 함수 도입 — `changelogEntries`(변경 기록을 절 하나씩, 필요한 만큼만 읽음)와 `rssChunks`(RSS 문서를 머리·항목·꼬리 조각으로 냄), `shared/feed` 세그먼트와 단위 테스트(RSS 필수 요소·이스케이프·절대 주소 검사, 날짜 변환, 최신 버전이 맨 위 항목)
 - 확인: 기본 공유 이미지(`og:image`)는 `/opengraph-image.jpg?<해시>`로 운영에서 200이며 `.png` 주소는 처음부터 없음(404가 정상). 홈·신 상세·`/vault`의 `og:image`가 실제 이미지로 응답하는지 E2E(`e2e/feed-og.spec.ts`)로 검사하도록 추가
-- 문서: README에 피드 주소·구조, `docs/development.md` SEO 절에 피드 구현 설명, AGENTS.md에 CHANGELOG 제목 형식 규칙
+- 문서: README에 피드 주소·구조, `docs/DEVELOPMENT.md` SEO 절에 피드 구현 설명, AGENTS.md에 CHANGELOG 제목 형식 규칙
 
 ## 1.7.1 - 2026-11-23
 
