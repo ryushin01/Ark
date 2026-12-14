@@ -1,4 +1,4 @@
-import { type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 /**
  * README 스크린샷 촬영 (pnpm screenshots, 먼저 pnpm build)
@@ -36,19 +36,37 @@ async function shoot(page: Page, name: string) {
   await page.screenshot({ path: `docs/images/${name}.jpg`, type: "jpeg", quality: 80 });
 }
 
+/**
+ * selector 요소의 위쪽이 화면 위에서 -offset 픽셀 자리에 오게 스크롤합니다.
+ * 늦게 들어오는 내용(그림·데이터)이 배치를 밀면 한 번 맞춘 자리가 어긋나므로, 정해진 시간만 기다리지 않고
+ * 어긋날 때마다 다시 맞추면서 그 자리가 1.5초 동안 그대로일 때까지 기다립니다(실행마다 같은 화면을 찍기 위해서입니다).
+ */
 async function scrollTo(page: Page, selector: string, offset = 0) {
-  await page.evaluate(
-    ([target, extra]) => {
-      const element = document.querySelector(target as string);
-      if (element)
-        window.scrollTo(
-          0,
-          element.getBoundingClientRect().top + window.scrollY + (extra as number),
+  /** 연달아 제자리였던 횟수 */
+  let calm = 0;
+  await expect
+    .poll(
+      async () => {
+        const settled = await page.evaluate(
+          ([target, extra]) => {
+            const element = document.querySelector(target as string);
+            if (!element) return false;
+            // 목표 자리에서 벗어난 거리(픽셀). Lenis의 소수점 반올림 정도(1px)는 제자리로 봅니다.
+            const drift = element.getBoundingClientRect().top + (extra as number);
+            if (Math.abs(drift) <= 1) return true;
+            const before = window.scrollY;
+            window.scrollTo({ top: before + drift, behavior: "instant" });
+            // 문서 끝이라 더 움직일 수 없으면 그 자리가 갈 수 있는 가장 가까운 곳입니다.
+            return window.scrollY === before;
+          },
+          [selector, offset],
         );
-    },
-    [selector, offset],
-  );
-  await page.waitForTimeout(2000);
+        calm = settled ? calm + 1 : 0;
+        return calm;
+      },
+      { intervals: [250], timeout: 20_000 },
+    )
+    .toBeGreaterThanOrEqual(6);
 }
 
 test.describe("데스크톱", () => {
