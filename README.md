@@ -1,7 +1,7 @@
 # Ark - 세계 신화 도서관
 
 [![CI](https://github.com/ryushin01/Ark/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/Ark/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.14.1-8a4a1f)
+![version](https://img.shields.io/badge/version-1.15.0-8a4a1f)
 ![Storybook](https://img.shields.io/badge/Storybook-10-FF4785?logo=storybook&logoColor=white)
 
 다섯 대륙 여러 문명권의 51개 신화·전설 계열에서 신과 영웅, 몬스터 475명을 조각상, 회화, 유물, 사진 자료 561점으로 살펴보고, 신화 속 유물 152점을 비밀 전시실에 모은 세계 신화 도서관입니다.
@@ -69,6 +69,8 @@
 | 영향 아카이브 | 신화의 영향을 받은 게임·애니메이션·소설을 스와이프 갤러리로 보여 줍니다. 작품 이미지의 저작권을 확인하기 전까지 기능 플래그로 숨겨 둡니다.                                                                                                                                                                                                                                                                                                                                                |
 
 **소식 피드:** 새 버전 소식(변경 기록)을 RSS 2.0으로 냅니다. 주소는 `/feed.xml`이고(운영 https://ark-ryushin01.ryushin01.workers.dev/feed.xml), 모든 화면의 `<head>`에 자동 발견 링크가 들어 있어 피드 리더에 사이트 주소만 넣어도 찾습니다. 최근 30개 릴리스를 싣고, 빌드할 때 한 번 만들어 정적으로 내보내므로 오프라인으로 빌드·실행해도 같습니다.
+
+**검색 엔진·홈 화면:** 신 상세 화면은 이동 경로(홈 > 계열 > 신)와 소개·대표 자료를 구조화 데이터(JSON-LD, schema.org `Article`·`BreadcrumbList`)로도 냅니다. 웹 앱 매니페스트(`/manifest.webmanifest`)가 있어 "홈 화면에 추가"하면 사이트 이름·종이색 바탕·아이콘으로 뜹니다.
 
 화면을 옮길 때는 계층을 따라 들어가면 새 화면이 옆에서 밀려 들어오고(drill), 같은 깊이는 겹쳐 바뀝니다(fade). 모든 등장 애니메이션과 화면 전환은 동작 줄이기를 켜거나 세로 띠의 움직임 설정을 끄면 멈추고, 자바스크립트가 없어도 내용이 보입니다.
 

@@ -239,6 +239,8 @@ Supabase 클라이언트는 요청마다 5초 시간 제한을 둡니다(`shared
 
 `src/_app/seo/`의 `sitemap`(계열·신 주소), `robots`(어드민·API 제외)를 `src/app/sitemap.ts`, `robots.ts`가 내보냅니다. 기본 공유 이미지는 `src/app/opengraph-image.jpg`이고, 계열·신 화면은 대표 자료 이미지를 공유 이미지로 씁니다. 운영 주소는 `shared/config/site.ts`의 `SITE.url`입니다.
 
+신 상세 화면은 구조화 데이터(JSON-LD)를 `<script type="application/ld+json">`로 냅니다(`_pages/figure/model/structured-data.ts`, 이동 경로 `BreadcrumbList`와 소개 `Article`). 글 속의 `<`는 `jsonLdText`가 이스케이프합니다. 웹 앱 매니페스트는 `src/_app/seo/manifest.ts`를 `src/app/manifest.ts`가 내보내며(`/manifest.webmanifest`), 아이콘은 `src/app`의 기존 파일을 가리킵니다(테스트가 파일이 있는지 확인).
+
 ### 소식 피드(`/feed.xml`)
 
 - `src/_app/seo/feed.ts`가 `CHANGELOG.md`(`## x.y.z - YYYY-MM-DD` 절)를 위에서부터 읽어 최근 30개 릴리스를 RSS 2.0으로 만들고, `src/app/feed.xml/route.ts`가 내보냅니다. 유물·인물 항목에는 추가 시점이 없어서 날짜가 있는 변경 기록을 소식으로 씁니다. 항목의 링크는 GitHub 릴리스(`SITE.repo`)입니다.
