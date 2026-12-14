@@ -6,7 +6,8 @@
 export { metadata, RootLayout } from "./layouts/RootLayout";
 // 공개 사이트 공통 레이아웃
 export { SiteLayout } from "./layouts/SiteLayout";
-// 검색 엔진·피드 리더용 파일을 만드는 함수들 (/feed.xml, /robots.txt, /sitemap.xml)
+// 검색 엔진·피드 리더·브라우저용 파일을 만드는 함수들 (/feed.xml, /manifest.webmanifest, /robots.txt, /sitemap.xml)
 export { feed } from "./seo/feed";
+export { manifest } from "./seo/manifest";
 export { robots } from "./seo/robots";
 export { sitemap } from "./seo/sitemap";

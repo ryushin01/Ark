@@ -15,6 +15,7 @@
 - `src/app/`의 라우트 파일은 `_pages`를 다시 내보내기만 합니다. 서버 전용 코드는 `index.server.ts`로, 어드민용 `_app`은 `index.admin.ts`로 따로 내보냅니다(공개 사이트가 Radix CSS를 받지 않게).
 - 한 페이지에서만 쓰는 UI·Server Action은 그 페이지 슬라이스의 `ui`·`api`에 두고, 두 곳 이상에서 쓰면 `widgets`·`features`로 올립니다.
 - 비밀 전시실(`_pages/vault`)은 Indrajaal의 화면 구성을 참고한 무한 캔버스(`VaultCanvas`, 배치 `model/canvas.ts`, WebGL 없이 CSS 변환 + `requestAnimationFrame`)와 흐린 배경 상세(이야기 듣기 `LorePlayer`, Web Speech API)입니다. 어두운 바탕과 전용 글꼴(`vault-theme.css`: Big Shoulders Display·도현·Pretendard)은 전시실에서만 받고, 움직임을 끄면 정적인 목록이 됩니다. 레퍼런스의 이미지·문구·코드는 쓰지 않습니다. 자세한 내용은 `docs/DEVELOPMENT.md`의 "비밀 전시실".
+- 신 상세의 구조화 데이터(JSON-LD, `_pages/figure/model/structured-data.ts`)와 웹 앱 매니페스트(`_app/seo/manifest.ts`)는 화면에 보이지 않는 검색 엔진·브라우저용 출력입니다.
 - 소식 피드(`/feed.xml`, RSS 2.0)는 `CHANGELOG.md`를 읽어 최근 30개 릴리스를 냅니다(`_app/seo/feed.ts`, 읽는 쪽 `shared/feed`의 async generator). CHANGELOG 절 제목은 `## x.y.z - YYYY-MM-DD` 형식을 지켜야 피드에 실립니다. 자세한 설명은 `docs/DEVELOPMENT.md`의 SEO 절.
 - 탈것·동반자 데이터(`entities/figure/model/bonds.ts`)는 ZERO가 `sync:ark`로 직접 읽으므로 모양을 바꾸면 ZERO에도 알립니다.
 
@@ -105,7 +106,8 @@
 - 기여자는 ryushin01만 남깁니다(커밋 작성자·`Co-Authored-By`·Actions·Dependabot 규칙은 6절).
 - 배포는 지금 Cloudflare Workers(한도: 하루 요청 10만, 요청당 CPU 10ms)입니다. 사용자가 배포일을 정하면 그 전에는 PR만 올려 둡니다.
 - 공개 데모에 실제 DB 접속 정보·유료 API 키·로컬 `.env` 값을 넣지 않고, 데모 모드가 꺼지면 원래 동작이 그대로여야 합니다.
-- 병합 뒤 릴리스·백업·보관함 기록·프로필 README 갱신은 7절을 따릅니다.
+- 병합 뒤 릴리스·백업·보관함 기록·프로필 README 갱신은 7절을 따릅니다. 문서만 바뀐 병합은 버전·릴리스를 생략합니다(2026-12-13 사용자 결정).
+- 코드 주석(2026-12-08 사용자 결정): 로직·화면 코드는 의미 있는 줄에만 한국어 주석을 달고 뻔한 줄은 생략합니다. 데이터·생성 파일은 맨 위 설명만 둡니다. 기존 주석은 그대로 두고 새로 쓰거나 고치는 코드에만 적용합니다.
 - 다른 세션에 보내는 공지는 ryushin01 그룹 세션에만 보냅니다.
 
 ## 10. 결정·WBS
