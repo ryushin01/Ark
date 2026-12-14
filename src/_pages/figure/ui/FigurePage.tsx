@@ -18,6 +18,7 @@ import { features } from "@/shared/config";
 import { Divider, RevealText } from "@/shared/ui";
 import { SiteFooter } from "@/widgets/site-footer";
 
+import { figureStructuredData, jsonLdText } from "../model/structured-data";
 import { BondSection } from "./BondSection";
 import { ExhibitGallery } from "./ExhibitGallery";
 import { FamilySection } from "./FamilySection";
@@ -101,6 +102,13 @@ export async function FigurePage({ slug }: { slug: string }) {
 
   return (
     <>
+      {/* 검색 엔진용 구조화 데이터(이동 경로·소개). 실행되는 스크립트가 아니라 데이터라 화면과 CSP에 영향이 없습니다. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdText(figureStructuredData(figure, pantheon, own[0]?.image)),
+        }}
+      />
       <header className={`${styles.header} px-global`}>
         {pantheon && (
           // 이동 경로(breadcrumb). nav에 이름을 붙여 머리글의 주 메뉴와 구분합니다.
