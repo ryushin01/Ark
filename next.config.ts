@@ -49,6 +49,8 @@ const storybookHeaders = securityHeaders.map((header) => {
 });
 
 const nextConfig: NextConfig = {
+  // Cloudflare 빌드(pnpm cf:build)인지를 서버 코드에 빌드 때 새겨 둡니다(실행 환경 변수로는 Worker에 들어가지 않음). 캐시 수명에 씁니다.
+  env: { STATIC_CACHE_ONLY: process.env.STATIC_CACHE_ONLY ?? "" },
   // next dev가 AGENTS.md에 영어 에이전트 안내 블록을 넣지 않게 합니다. 같은 내용은 AGENTS.md에 한국어로 적었습니다.
   agentRules: false,
   async headers() {
