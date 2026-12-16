@@ -16,7 +16,7 @@ import type { SearchItem } from "../model/search";
 import type { Metadata } from "next";
 
 export const figureSearchMetadata: Metadata = {
-  title: "신 찾기",
+  title: "신과 영웅 찾기",
   // 검색 주소(?q=…)는 같은 화면이므로 기본 주소로 모읍니다.
   alternates: { canonical: "/figures" },
   description:
@@ -81,7 +81,7 @@ export async function FigureSearchPage() {
         <p className={styles.eyebrow}>
           <span lang="en">Search</span> · 신화 {pantheons.length}개 계열
         </p>
-        <RevealText as="h1" mode="words" text="신 찾기" className={styles.title} />
+        <RevealText as="h1" mode="words" text="신과 영웅 찾기" className={styles.title} />
       </header>
       {/* 눈에 보이는 제목이 없는 구역이라 aria-label로 이름을 줍니다. */}
       <section className={`${styles.results} px-global`} aria-label="찾기와 결과">
