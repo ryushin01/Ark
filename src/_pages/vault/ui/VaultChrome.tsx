@@ -53,7 +53,7 @@ export function VaultMenu({ lead }: { lead: ReactNode }) {
       {lead}
       <span className={styles.menuLinks}>
         <Link href="/figures" className={styles.underline}>
-          신 찾기
+          신과 영웅 찾기
         </Link>
         <Link href="/#pantheons" className={styles.underline}>
           신화 계열

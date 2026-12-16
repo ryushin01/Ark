@@ -66,7 +66,7 @@ test("신 찾기: 영역으로 찾고 대륙으로 거른 뒤 신 화면으로 �
   await page.getByRole("button", { name: "메뉴" }).click();
   await page.getByRole("dialog", { name: "메뉴" }).getByRole("link", { name: "찾기" }).click();
   await expect(page).toHaveURL(/\/figures$/);
-  await expect(page.getByRole("heading", { level: 1, name: "신 찾기" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "신과 영웅 찾기" })).toBeVisible();
 
   // 앞 화면(홈)의 신 색인은 Next.js가 숨긴 채 남겨 두므로 보이는 링크만 셉니다.
   const cards = page.locator('a[href^="/figures/"]').filter({ visible: true });
@@ -194,7 +194,7 @@ test("작은 화면 메뉴: 열고 Esc로 닫으면 초점이 메뉴 버튼으�
   await menuButton.click();
   const dialog = page.getByRole("dialog", { name: "메뉴" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link", { name: "신들" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "신과 영웅" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(menuButton).toBeFocused();

@@ -52,7 +52,7 @@ const genealogyPantheon = must(
 /** 공개 화면: 주소와 그 화면 본문에 꼭 보여야 하는 글 */
 const PUBLIC_PAGES = [
   { label: "홈 악보 무대·대륙별 계열", path: "/", text: greek.name },
-  { label: "신 찾기", path: "/figures", text: zeus.name },
+  { label: "신과 영웅 찾기", path: "/figures", text: zeus.name },
   {
     label: "신 찾기(필터 주소 공유)",
     path: "/figures?q=%EC%B2%9C%EB%91%A5&continent=africa",
