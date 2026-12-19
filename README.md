@@ -183,8 +183,8 @@ src/
 | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | [개발 가이드](docs/DEVELOPMENT.md)               | FSD 구조, 디자인 토큰, 데이터와 이미지, 어드민, 환경 변수, 접근성, 테스트, 운영 배포 |
 | [아키텍처](docs/ARCHITECTURE.md)                 | 구성, 폴더 구조, 데이터 흐름, 브라우저에서 도는 부분                                 |
-| [디자인 시스템](docs/DESIGN_SYSTEM.md)           | 세 화면 축(신화 도서관·비밀 전시실·어드민)의 토큰, 글꼴, 공용 컴포넌트, 접근성 기준  |
 | [시퀀스 다이어그램](docs/sequence-diagrams.md)   | 공개 화면 조회, 어드민 로그인, 저장과 캐시 갱신, 이미지 업로드, 배포, 신 찾기        |
+| [디자인 시스템](docs/DESIGN_SYSTEM.md)           | 세 화면 축(신화 도서관·비밀 전시실·어드민)의 토큰, 글꼴, 공용 컴포넌트, 접근성 기준  |
 | [API](docs/API.md)                               | Route Handler 3개와 어드민 Server Action                                             |
 | [외부 연동](docs/INTEGRATION.md)                 | Supabase, Cloudflare Workers, Sentry, Wikimedia Commons, ZERO                        |
 | [배포](docs/DEPLOYMENT.md)                       | Cloudflare Workers 배포 절차와 확인, 되돌리기, Vercel로 되돌리는 방법                |
