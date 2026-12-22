@@ -1,5 +1,9 @@
 # 버전 기록
 
+## 1.15.3 - 2026-12-23
+
+- 의존성: Dependabot #120(운영 10개: Next.js 16.5.0, @supabase/supabase-js 2.120.0, @sentry/browser 11.23.0, lenis 1.3.30, sharp 0.35.6, 글꼴 5종)과 #121(개발 23개: Storybook 10.6.10, Playwright 1.65.2, Vitest 5.1.2, Vite 8.4.1, wrangler 4.171.0, eslint-config-next 16.5.0 등)을 ryushin01 커밋으로 다시 만들어 반영했습니다. 고정해 둔 TypeScript 6.0·ESLint 9·`@types/node` 22 범위는 그대로입니다. CI 시각 회귀 작업의 Playwright 공식 이미지와 개발 문서의 Docker 명령도 `v1.65.2`로 맞췄습니다.
+
 ## 1.15.2 - 2026-12-16
 
 - 변경: 머리 메뉴 "신들"을 "신과 영웅"으로, 찾기 화면 제목(페이지 제목·h1)과 전시실의 같은 화면 링크 "신 찾기"를 "신과 영웅 찾기"로 바꿨습니다. 신만이 아니라 영웅·몬스터도 함께 다루는 도서관이라 이름을 맞췄습니다(#116).
