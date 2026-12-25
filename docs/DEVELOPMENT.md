@@ -268,6 +268,7 @@ Supabase 클라이언트는 요청마다 5초 시간 제한을 둡니다(`shared
 - **실행 정리:** 같은 브랜치에 새 커밋이 오면 이전 실행을 취소합니다(`concurrency`). 바뀐 파일이 Markdown뿐이면 E2E·시각 회귀·Lighthouse·업로드를 건너뜁니다(`changes` 작업).
 - **E2E 조각:** 공개 화면 검사(`chromium`)를 `--shard`로 둘로 나누고, 어드민·오프라인은 따로 돕니다(`--no-deps`). 조각마다 자기 서버를 띄우므로 어드민이 바꾼 메모리 데이터가 공개 화면 검사에 섞이지 않습니다.
 - **리포트:** 커버리지 표와 검사 단계별 시간은 작업 요약(`$GITHUB_STEP_SUMMARY`)에 적습니다. Playwright 리포트·차이 이미지·Lighthouse 결과는 실패할 때만 올리고 7일 보관합니다.
+- **필수 검사:** main 보호 규칙은 `Lint · Format · Typecheck · Test`와 `Build · E2E`(`result` 작업)를 요구합니다. `result`는 `changes`·`build`·`e2e`·`upload` 가운데 실패·취소가 있으면 실패하고 건너뜀은 통과로 봅니다. 시각 회귀·Lighthouse는 필수가 아닙니다.
 - Release 워크플로(Migrate · Sync content · Deploy)의 순서와 조건은 그대로입니다(main의 CI가 성공하면 돎).
 
 Dependabot(`.github/dependabot.yml`)이 같은 메이저 안의 패치·마이너 업데이트를 주 1회(npm), 월 1회(Actions) PR로 올립니다. 출시 후 14일이 지난 버전만 제안합니다.

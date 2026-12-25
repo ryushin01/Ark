@@ -267,3 +267,15 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  # 빌드·E2E 작업의 결과를 하나로 모읍니다. 이름은 main 보호 규칙의 필수 검사이므로 바꾸지 않습니다.
+  # E2E 작업은 문서만 바뀌면 건너뛰어 이름이 달라지므로(행렬 작업) 직접 필수로 걸지 않고 여기서 판정합니다.
+  # 실패·취소가 하나라도 있으면 실패하고, 건너뜀은 통과로 봅니다. 시각 회귀·Lighthouse는 넣지 않습니다.
+  result:
+    name: Build · E2E
+    needs: [changes, build, e2e, upload]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
