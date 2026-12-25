@@ -67,6 +67,16 @@ test.describe("움직임을 끄면 정적인 목록", () => {
     ).toBeVisible();
   });
 
+  test("전시 목록의 고르는 칸 화살표는 글자 여백만큼 테두리에서 떨어집니다", async ({ page }) => {
+    await page.goto("/vault");
+    await page.getByRole("button", { name: "전시 목록" }).click();
+    const select = page.getByRole("combobox", { name: "신화 계열" });
+    // 기본 화살표는 위치를 맞출 수 없으므로 끄고, 배경 화살표가 왼쪽 여백과 같은 값을 띄우는지 봅니다.
+    await expect(select).toHaveCSS("appearance", "none");
+    const gap = await select.evaluate((element) => getComputedStyle(element).paddingLeft);
+    await expect(select).toHaveCSS("background-position", `calc(100% - ${gap}) 50%`);
+  });
+
   test("전시 목록은 Esc로 닫히고 초점이 버튼으로 돌아옵니다", async ({ page }) => {
     await page.goto("/vault");
     const button = page.getByRole("button", { name: "전시 목록" });
