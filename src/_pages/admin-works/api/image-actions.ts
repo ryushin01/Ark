@@ -5,7 +5,7 @@
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 
-import { getWork, setWorkImages, WORK_TAG } from "@/entities/work/index.server";
+import { changeWorkImages, getWork, WORK_TAG } from "@/entities/work/index.server";
 import { checkImageFile, removeStoredImage, uploadImage } from "@/shared/api/index.server";
 import { checkWritePermission } from "@/shared/auth/index.server";
 import {
@@ -72,14 +72,16 @@ export async function addWorkImageAction(
   const uploaded = await uploadImage(upload, `works/${slug}-${Date.now()}.jpg`);
   if (!uploaded.ok) return fieldError(values, uploaded.message, "image", uploaded.message);
 
-  // 2) DB에 저장. 지금 목록 뒤에 새 그림을 붙입니다.
+  // 2) DB에 저장. 올리기 전에 읽은 목록이 아니라 저장 직전의 목록 뒤에 새 그림을 붙입니다(그사이 다른 추가·삭제를 지우지 않게).
   const { alt, artist, license, sourceUrl } = parsed.data;
-  let saved: Awaited<ReturnType<typeof setWorkImages>>;
+  const added = {
+    ...uploaded.image,
+    alt,
+    credit: { artist, license, licenseUrl: null, sourceUrl },
+  };
+  let saved: Awaited<ReturnType<typeof changeWorkImages>>;
   try {
-    saved = await setWorkImages(slug, [
-      ...work.images,
-      { ...uploaded.image, alt, credit: { artist, license, licenseUrl: null, sourceUrl } },
-    ]);
+    saved = await changeWorkImages(slug, (images) => [...images, added]);
   } catch (error) {
     // DB에 저장하지 못하면 방금 올린 이미지를 지웁니다(보상 삭제). 지우지 못해도 로그만 남깁니다.
     await removeStoredImage(uploaded.image.src);
@@ -103,11 +105,8 @@ export async function removeWorkImageAction(slug: string, src: string): Promise<
   if (denied) return denied;
   const work = await getWork(slug);
   if (!work) return DELETED_WORK;
-  // DB에서 먼저 빼고(그 그림만 뺀 새 목록으로 바꿈), 그다음 파일을 지웁니다.
-  await setWorkImages(
-    slug,
-    work.images.filter((image) => image.src !== src),
-  );
+  // DB에서 먼저 빼고(저장 직전의 목록에서 그 그림만 뺌), 그다음 파일을 지웁니다.
+  await changeWorkImages(slug, (images) => images.filter((image) => image.src !== src));
   await removeStoredImage(src);
   updateTag(WORK_TAG);
   refresh();
