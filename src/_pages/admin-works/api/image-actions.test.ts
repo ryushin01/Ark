@@ -30,7 +30,8 @@ vi.mock("@/shared/api/index.server", async (importOriginal) => ({
 }));
 
 const { addWorkImageAction, removeWorkImageAction } = await import("./image-actions");
-const { deleteWork, getWork, WORK_TAG } = await import("@/entities/work/index.server");
+const { deleteWork, getWork, setWorkImages, WORK_TAG } =
+  await import("@/entities/work/index.server");
 
 const STORED = "https://db.example/storage/v1/object/public/images/works/ff.jpg";
 const info = {
@@ -38,6 +39,13 @@ const info = {
   artist: "",
   license: "© 1987 Square",
   sourceUrl: "https://example.com/ff",
+};
+/** 다른 요청이 먼저 붙인 이미지(주소만 바꿔 씁니다) */
+const OTHER_IMAGE = {
+  width: 600,
+  height: 900,
+  alt: "다른 관리자가 올린 표지",
+  credit: { artist: null, license: "© 1987 Square", licenseUrl: null, sourceUrl: info.sourceUrl },
 };
 const jpeg = () => new File([new Uint8Array(16)], "ff.jpg", { type: "image/jpeg" });
 
@@ -113,6 +121,24 @@ describe("addWorkImageAction", () => {
     expect(state).toEqual({ status: "error", message: "이미 삭제된 작품입니다." });
     expect(removeStoredImage).toHaveBeenCalledWith(STORED);
     expect(updateTag).not.toHaveBeenCalled();
+  });
+
+  it("올리는 사이 다른 관리자가 붙인 이미지를 지우지 않습니다", async () => {
+    const other = { ...OTHER_IMAGE, src: "https://db.example/other.jpg" };
+    uploadImage.mockImplementation(async () => {
+      // 파일을 올리는 동안 다른 요청이 먼저 이미지를 하나 붙였습니다.
+      await setWorkImages("final-fantasy", [other]);
+      return { ok: true, image: { src: STORED, width: 600, height: 900 } };
+    });
+    await addWorkImageAction(
+      "final-fantasy",
+      INITIAL_FORM_STATE,
+      formDataOf({ ...info, image: jpeg() }),
+    );
+    expect((await getWork("final-fantasy"))?.images.map((image) => image.src)).toEqual([
+      other.src,
+      STORED,
+    ]);
   });
 
   it("올리지 못하면 파일 칸에 그 이유를 보여 줍니다", async () => {

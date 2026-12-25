@@ -149,6 +149,7 @@
 - 모든 저장·삭제·로그인 폼은 두 번 보내지 않습니다. `isPending`은 다음 렌더에야 바뀌어 빠른 연속 클릭을 막지 못하므로, `shared/lib`의 `useSubmitLock`이 보내는 순간 `useRef`로 잠그고(`<form action={action} onSubmit={lock}>`, 잠겨 있으면 submit 기본 동작을 막아 React가 액션을 부르지 않음) 실패했을 때만 풉니다. 같은 화면에 머무는 작품 이미지 추가는 성공해도 풉니다. 삭제 확인 버튼(`ConfirmDeleteButton`)도 같은 방식입니다. 단위 테스트(더블 클릭)와 어드민 E2E(신 만들기를 더블 클릭해도 Server Action 요청 1번)가 지킵니다.
 - 저장 액션의 오류 상태와 마무리는 공통 도우미를 씁니다. `formError`(폼 전체), `fieldError`(한 칸), `fieldErrorsState`(여러 칸, 고칠 칸 수 요약), `duplicateKeyError`(주소 이름·id 중복과 고치는 방법), `finishAdminAction`(캐시 갱신과 목록 이동, `shared/lib/index.server`). 폼 쪽은 `fieldProps`(칸마다 `name`·`defaultValue`·오류를 만들어 줌, 오류가 나도 입력값 유지)와 `shared/ui/admin`의 `FieldGroup`(체크박스·라디오 묶음의 `fieldset`·`legend`)을 함께 씁니다.
 - 저장하면 `updateTag`로 캐시를 갱신합니다. 미리 그린 공개 페이지는 저장 뒤 첫 요청에 이전 내용을 보여 주고, 곧바로 새 내용으로 다시 그립니다.
+- 작품 이미지 추가·삭제는 `changeWorkImages`(`entities/work`)가 저장 직전에 캐시를 거치지 않고 다시 읽은 목록에 적용합니다. 화면이 읽어 둔 목록으로 통째로 덮어쓰면 그사이 다른 관리자의 추가·삭제가 사라지기 때문입니다(1.15.4). 읽기와 쓰기 사이의 짧은 틈은 남아 있고, 그것까지 막으려면 DB 함수(마이그레이션)가 필요합니다.
 - 로그인하지 않고 어드민 주소로 오면, 로그인한 뒤 그 화면으로 돌아갑니다. 돌아갈 주소는 `/admin` 아래 경로만 받습니다.
 - 계열은 만들고 고치고 지울 수 있습니다. 신이 속한 계열은 지울 수 없습니다.
 - 다른 데이터가 가리키는 항목은 지우지 않습니다. 자료나 작품이 연결된 신, 계열의 대표 자료로 쓰는 자료가 그렇습니다.

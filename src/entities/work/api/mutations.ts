@@ -19,11 +19,24 @@ export async function updateWork(slug: string, input: WorkInput): Promise<Work |
   return workRepository.update(slug, { ...current, ...input, slug });
 }
 
-/** 작품의 이미지 목록을 통째로 바꿉니다(추가·삭제 뒤의 새 목록을 받습니다). */
-export async function setWorkImages(slug: string, images: ArchiveImage[]): Promise<Work | null> {
+/**
+ * 작품의 이미지 목록을 "지금 저장된 목록"에서 고칩니다(추가·삭제).
+ * 화면이 예전에 읽어 둔 목록으로 통째로 덮어쓰면 그사이 다른 관리자가 한 추가·삭제가 사라지므로,
+ * 저장 직전에 캐시를 거치지 않고 다시 읽은 목록에 change를 적용합니다.
+ * (읽기와 쓰기 사이의 아주 짧은 틈까지 막으려면 DB 함수가 필요합니다. docs/DEVELOPMENT.md의 "어드민")
+ */
+export async function changeWorkImages(
+  slug: string,
+  change: (images: ArchiveImage[]) => ArchiveImage[],
+): Promise<Work | null> {
   const current = await workRepository.find(slug);
   if (!current) return null;
-  return workRepository.update(slug, { ...current, images });
+  return workRepository.update(slug, { ...current, images: change(current.images) });
+}
+
+/** 작품의 이미지 목록을 통째로 바꿉니다. 지금 목록과 상관없이 정해진 목록으로 맞출 때만 씁니다. */
+export async function setWorkImages(slug: string, images: ArchiveImage[]): Promise<Work | null> {
+  return changeWorkImages(slug, () => images);
 }
 
 /** 작품을 지웁니다. 지웠으면 true입니다. */
