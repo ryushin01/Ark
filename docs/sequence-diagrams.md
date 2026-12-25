@@ -110,7 +110,7 @@ sequenceDiagram
 
 ## 4. 이미지 업로드와 보상 삭제
 
-파일 저장소(Storage)와 데이터베이스는 한 번에 묶어 처리할 수 없어, 그림을 먼저 올리고 DB 저장에 실패하면 올린 그림을 지웁니다. 자료(`saveExhibitAction`)와 작품 이미지(`addWorkImageAction`)가 같은 순서를 따릅니다.
+파일 저장소(Storage)와 데이터베이스는 한 번에 묶어 처리할 수 없어, 그림을 먼저 올리고 DB 저장에 실패하면 올린 그림을 지웁니다. 자료(`saveExhibitAction`)와 작품 이미지(`addWorkImageAction`)가 같은 순서를 따릅니다. 작품 이미지는 목록(jsonb 한 칸)에 붙이므로, 올린 뒤 저장 직전에 다시 읽은 목록에 더합니다(`changeWorkImages`, 그사이 다른 관리자의 추가·삭제를 지우지 않게).
 
 ```mermaid
 sequenceDiagram

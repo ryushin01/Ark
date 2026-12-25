@@ -73,11 +73,15 @@
   - Dependabot PR은 그대로 병합하지 않습니다. 변경 내역을 확인하고 같은 변경을 ryushin01 커밋으로 다시 만들어 병합합니다(병합 커밋 작성자가 dependabot이 되지 않게).
 - 버전: Semantic Versioning(주.부.수). 기능·수정 PR은 `package.json`의 `version`과 README의 version 배지를 함께 맞춥니다. 문서만 바뀐 PR은 버전을 올리지 않습니다.
 - 변경 기록: `CHANGELOG.md`(제목 "버전 기록"), 최신 버전을 위에 두고 `## x.y.z - YYYY-MM-DD` 아래 `-` 목록으로 적습니다. 표준(Keep a Changelog)과 다른 점: `[Unreleased]` 절과 추가·변경·수정·제거 소제목 없이 버전마다 바로 적습니다.
-- 병합은 squash. CI가 통과하면 바로 병합하고 CodeRabbit 리뷰는 기다리지 않습니다(이미 달린 맞는 지적은 반영).
+- 병합은 squash. CI가 통과하면 바로 병합하고 CodeRabbit 리뷰는 기다리지 않습니다(이미 달린 맞는 지적은 반영). main 보호 규칙의 필수 검사는 정적 검사(`Lint · Format · Typecheck · Test`) 하나뿐이라, 빌드·E2E·시각 회귀·Lighthouse·업로드 작업은 실패해도 병합이 막히지 않습니다. 병합이 곧 배포이므로 `gh pr checks`로 모든 작업이 통과했는지 직접 확인한 뒤 병합합니다(2026-12-25 확인).
 
 ## 7. 배포·릴리스
 
-- 운영은 Cloudflare Workers(Worker `ark-ryushin01`, `@opennextjs/cloudflare`)입니다. 2026-12-06 Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 옮겼습니다. 공개 데모라 Supabase 값 없이 메모리 목업(시드)으로 돌고, 어드민은 데모 로그인만 됩니다(`ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없으면 공개 키로 demo 토큰만 인정). `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`로 배포합니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뜀). 이 Mac에서 손으로 올릴 때는 `.env.local`의 값이 Worker에 들어가지 않게 깨끗한 worktree에서 `pnpm cf:deploy`(`wrangler login` 필요)를 돌립니다. Workers 무료는 요청당 CPU 10ms가 가장 빠듯합니다(Worker 크기 한도는 압축 전 64MiB, 압축 크기 한도는 없음). Vercel로 되돌리는 방법은 `docs/DEPLOYMENT.md`.
+- 운영은 Cloudflare Workers(Worker `ark-ryushin01`, `@opennextjs/cloudflare`)입니다. 2026-12-06 Vercel 팀이 무료 사용량 초과로 일시 중지(2027-01-05까지)되어 옮겼습니다. Vercel로 되돌리는 방법은 `docs/DEPLOYMENT.md`.
+  - 공개 데모라 Supabase 값 없이 메모리 목업(시드)으로 돌고, 어드민은 데모 로그인만 됩니다(`ADMIN_SESSION_SECRET`·`ADMIN_PASSWORD`가 모두 없으면 공개 키로 demo 토큰만 인정).
+  - `main`에 병합되면 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`로 배포합니다(저장소 시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 없으면 건너뛴 채 성공으로 끝나므로 배포 단계가 실제로 돌았는지 `gh run view`로 확인).
+  - 이 Mac에서 손으로 올릴 때는 `.env.local`의 값이 Worker에 들어가지 않게 깨끗한 worktree에서 `pnpm cf:deploy`(`wrangler login` 필요)를 돌립니다.
+  - Workers 무료는 요청당 CPU 10ms가 가장 빠듯합니다(Worker 크기 한도는 압축 전 64MiB, 압축 크기 한도는 없음).
 - main의 CI가 통과하면 `.github/workflows/release.yml`이 오래된 실행 거르기 → 운영 DB 마이그레이션 → 콘텐츠 반영(`scripts/seed-sync.mts`, 반영 기록 `release_state`와 한 트랜잭션) 까지 운영 DB에 반영합니다(Vercel 배포 훅은 `if: false`로 꺼 둠, 화면 배포는 Deploy 워크플로). 실패하면 Release를 main에서 손으로 다시 실행합니다(`workflow_dispatch`). 코드에서 사라진 행은 운영 DB에서 지우지 않으므로 필요하면 마이그레이션으로 지웁니다.
 - 데모: 어드민 로그인 화면의 **데모 계정으로 둘러보기**(저장은 서버에서 막힘). `ADMIN_PASSWORD`가 없으면 데모 로그인만 됩니다.
 - 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(제목도 같음), 대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG의 해당 절.
@@ -85,7 +89,7 @@
 
 ## 8. 보안·주의사항
 
-- 비밀값·`.env.local`·`.env.prod-secrets`를 커밋하지 않습니다. 운영 값은 Cloudflare·Vercel 환경 변수와 GitHub 비밀 값(`SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`)에만 둡니다.
+- 비밀값·`.env.local`·`.env.prod-secrets`를 커밋하지 않습니다. 운영 값은 Cloudflare·Vercel 환경 변수와 GitHub 비밀 값(`SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`, 배포용 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`)에만 둡니다.
 - 데모·미리보기에 운영 DB 쓰기나 유료 키를 넣지 않습니다. 미리보기에는 `ADMIN_PASSWORD`를 두지 않습니다.
 - 자료 이미지 저작권: 새 자료는 퍼블릭 도메인·CC0만 씁니다. 평면 작품은 작가 사망 1955년 이전(작가 불명이면 1900년 이전), 조각·유물 사진은 사진 자체의 라이선스를 확인합니다. 출처는 `commons-images.json`, README 출처, `docs/credits.md`에 모읍니다.
 - 영향 아카이브(`NEXT_PUBLIC_FEATURE_ARCHIVE`)의 작품 이미지는 저작권자가 있어 저장소에 넣지 않고, 확인하지 못한 작품은 `status: "draft"`로 둡니다.
