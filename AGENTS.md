@@ -48,7 +48,7 @@
 | `pnpm test:e2e:local-db`      | 이미지 업로드 E2E(로컬 Supabase 필요)                                                        |
 
 - 오프라인 E2E(Playwright `offline` 프로젝트)는 localhost 밖 요청을 모두 막고 공개·어드민 화면이 비지 않는지, 그리고 `SUPABASE_URL=https://supabase.invalid`로 띄운 두 번째 서버(포트 +1)에서 시드 대체가 되는지 봅니다.
-- CI(`.github/workflows/ci.yml`, push main·pull_request)는 작업마다 `pnpm check <묶음>`을 부릅니다: `check`(static, 필수 검사), `build`(빌드 한 번, 결과물을 다음 작업에 넘김), `e2e`(세 조각), `visual`(Playwright Docker, 시각 회귀·Web Vitals), `lighthouse`, `upload`(로컬 Supabase, 콘텐츠 반영 SQL 두 번 + 부하 측정 + 업로드 E2E). 바뀐 파일이 Markdown뿐이면 무거운 검사를 건너뜁니다. 자세한 내용은 `docs/DEVELOPMENT.md`의 "CI와 의존성".
+- CI(`.github/workflows/ci.yml`, push main·pull_request)는 작업마다 `pnpm check <묶음>`을 부릅니다: `check`(static, 필수 검사), `build`(빌드 한 번, 결과물을 다음 작업에 넘김), `e2e`(세 조각), `visual`(Playwright Docker, 시각 회귀·Web Vitals), `lighthouse`, `upload`(로컬 Supabase, 콘텐츠 반영 SQL 두 번 + 부하 측정 + 업로드 E2E). `Build · E2E`(필수 검사)는 `build`·`e2e`·`upload` 결과를 모읍니다. 바뀐 파일이 Markdown뿐이면 무거운 검사를 건너뜁니다. 자세한 내용은 `docs/DEVELOPMENT.md`의 "CI와 의존성".
 - pre-commit(husky): 스테이징 파일 lint-staged(eslint --fix, stylelint --fix, prettier) → `pnpm typecheck` → `pnpm test`
 - 품질 예산: JS 400 kB·CSS 145 kB(gzip, `.size-limit.json`), Lighthouse 데스크톱 성능 90·접근성 100·권장 95·SEO 90(`lighthouserc.json`, `/vault`·`/vault/mjolnir` 포함)
 - 테스트 원칙(Testing Library): 구현 세부가 아니라 사용자가 보는 동작을 검사하고, 요소는 역할·이름(`getByRole`)으로 찾습니다. 단위·컴포넌트는 Vitest + Testing Library(jsdom), 스토리는 Vitest 브라우저 모드(`@storybook/addon-vitest`, a11y 애드온), 화면 흐름은 Playwright E2E, 접근성은 axe(`@axe-core/playwright`, Storybook a11y)로 검사합니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
@@ -73,7 +73,7 @@
   - Dependabot PR은 그대로 병합하지 않습니다. 변경 내역을 확인하고 같은 변경을 ryushin01 커밋으로 다시 만들어 병합합니다(병합 커밋 작성자가 dependabot이 되지 않게).
 - 버전: Semantic Versioning(주.부.수). 기능·수정 PR은 `package.json`의 `version`과 README의 version 배지를 함께 맞춥니다. 문서만 바뀐 PR은 버전을 올리지 않습니다.
 - 변경 기록: `CHANGELOG.md`(제목 "버전 기록"), 최신 버전을 위에 두고 `## x.y.z - YYYY-MM-DD` 아래 `-` 목록으로 적습니다. 표준(Keep a Changelog)과 다른 점: `[Unreleased]` 절과 추가·변경·수정·제거 소제목 없이 버전마다 바로 적습니다.
-- 병합은 squash. CI가 통과하면 바로 병합하고 CodeRabbit 리뷰는 기다리지 않습니다(이미 달린 맞는 지적은 반영). main 보호 규칙의 필수 검사는 정적 검사(`Lint · Format · Typecheck · Test`) 하나뿐이라, 빌드·E2E·시각 회귀·Lighthouse·업로드 작업은 실패해도 병합이 막히지 않습니다. 병합이 곧 배포이므로 `gh pr checks`로 모든 작업이 통과했는지 직접 확인한 뒤 병합합니다(2026-12-25 확인).
+- 병합은 squash. CI가 통과하면 바로 병합하고 CodeRabbit 리뷰는 기다리지 않습니다(이미 달린 맞는 지적은 반영). main 보호 규칙의 필수 검사는 정적 검사(`Lint · Format · Typecheck · Test`)와 `Build · E2E`(빌드·E2E·업로드 결과 모음) 둘이라, 시각 회귀·Lighthouse는 실패해도 병합이 막히지 않습니다. 병합이 곧 배포이므로 `gh pr checks`로 모든 작업이 통과했는지 직접 확인한 뒤 병합합니다(2026-12-25 확인).
 
 ## 7. 배포·릴리스
 
