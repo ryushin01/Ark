@@ -28,7 +28,7 @@
 ## 배포 절차
 
 1. PR을 squash 병합합니다. main의 CI가 통과하면 `.github/workflows/release.yml`이 운영 DB 마이그레이션과 콘텐츠 반영(`scripts/seed-sync.mts`)까지 합니다. Vercel 배포 훅 단계는 `if: false`로 꺼 두었습니다.
-2. `main` 푸시로 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`(= `pnpm cf:build` + `wrangler deploy`)를 돌립니다(`gh run list -w deploy.yml`). 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 건너뛰며 "배포하지 않음" 경고를 남깁니다. 손으로 올릴 때는 Deploy를 `main`에서 수동 실행하거나(다른 브랜치를 고르면 건너뜀), 이 Mac의 깨끗한 worktree(`.env.local` 없음, OpenNext가 로컬 `.env` 파일을 Worker에 넣을 수 있음)에서 `pnpm cf:deploy`(`wrangler login` 필요)를 돌립니다. 미리 보려면 `pnpm cf:preview`.
+2. `main` 푸시로 `.github/workflows/deploy.yml`이 `pnpm cf:deploy`(= `pnpm cf:build` + `wrangler deploy`)를 돌립니다(`gh run list -w deploy.yml`). 저장소 시크릿 `CLOUDFLARE_API_TOKEN`(Workers 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`를 쓰고, 없으면 무엇이 없는지 알리고 실패합니다. GitHub `production` 환경은 `main`에서만 쓸 수 있습니다. 손으로 올릴 때는 Deploy를 `main`에서 수동 실행하거나(다른 브랜치를 고르면 건너뜀), 이 Mac의 깨끗한 worktree(`.env.local` 없음, OpenNext가 로컬 `.env` 파일을 Worker에 넣을 수 있음)에서 `pnpm cf:deploy`(`wrangler login` 필요)를 돌립니다. 미리 보려면 `pnpm cf:preview`.
 3. 운영 주소가 200이고 보안 헤더가 붙는지, 주요 화면을 여러 번 불러 1101·1102·5xx가 없는지 확인합니다. 요청별 CPU 시간은 `wrangler tail ark-ryushin01 --format json`의 `cpuTime`(ms)으로 봅니다.
 4. 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 절)를 만듭니다.
 
