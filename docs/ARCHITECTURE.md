@@ -2,7 +2,7 @@
 
 ## 구성
 
-- Next.js 16(App Router, Cache Components), React 19, TypeScript strict. 화면 축은 공개 웹(홈 `/`, 신 찾기 `/figures`, 신 `/figures/[slug]`, 계열 `/pantheons/[slug]`, 원형 비교 `/archetypes`, 비밀 전시실 `/vault`·`/vault/[slug]`, 기능 플래그로 숨긴 `/archive`)과 같은 앱의 `/admin`입니다.
+- Next.js 16(App Router, Cache Components), React 19, TypeScript strict. 화면 축은 공개 웹(홈 `/`, 신과 영웅 찾기 `/figures`, 신 `/figures/[slug]`, 계열 `/pantheons/[slug]`, 원형 비교 `/archetypes`, 비밀 전시실 `/vault`·`/vault/[slug]`, 기능 플래그로 숨긴 `/archive`)과 같은 앱의 `/admin`입니다.
 - 데이터는 Supabase(Postgres·Storage)입니다. `SUPABASE_URL`이 없으면 메모리 목업, 있는데 닿지 않으면(요청마다 5초 제한) 읽기만 시드로 대신하고 "오프라인 데이터로 표시 중" 안내를 띄웁니다. 쓰기는 대신하지 않습니다.
 - 스타일은 CSS 모듈, 어드민만 Radix Themes. 화면 전환은 SSGOI입니다. 토큰과 공용 컴포넌트는 `docs/DESIGN_SYSTEM.md`에 있습니다.
 - 운영은 Cloudflare Workers(`@opennextjs/cloudflare`)의 공개 데모입니다(`docs/DEPLOYMENT.md`).

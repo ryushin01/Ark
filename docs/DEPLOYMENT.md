@@ -19,7 +19,7 @@
 
 - 서버 전용(Cloudflare 데모 배포에는 넣지 않음): `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CRON_SECRET`, `SENTRY_DSN`(선택)
 - 공개: `NEXT_PUBLIC_FEATURE_ARCHIVE`, `NEXT_PUBLIC_SENTRY_DSN`(빌드 때 들어가므로 바꾸면 다시 배포)
-- GitHub 비밀 값: `SUPABASE_DB_URL`, `VERCEL_DEPLOY_HOOK_URL`. 운영 DB 비밀번호는 `.env.prod-secrets`(`pnpm db:push`만 읽음)
+- GitHub 비밀 값: `SUPABASE_DB_URL`(Release 워크플로), `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`(Deploy 워크플로), `VERCEL_DEPLOY_HOOK_URL`(꺼 둔 Vercel 배포 훅). 운영 DB 비밀번호는 `.env.prod-secrets`(`pnpm db:push`만 읽음)
 
 ## 배포 전 점검
 
