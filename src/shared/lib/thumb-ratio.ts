@@ -1,4 +1,4 @@
-import type { ThumbImage } from "@/shared/lib";
+import type { ThumbImage } from "./archive-image";
 
 /** 필름 속 작은 그림의 가로세로 비율이 벗어나지 않게 할 범위 */
 const MIN_RATIO = 0.6;

@@ -5,7 +5,7 @@ import sortBy from "lodash-es/sortBy";
 
 // 엔티티마다 두 문으로 가져옵니다. 타입·순수 함수는 `@/entities/x`, 서버에서만 쓰는 읽기 함수는 `…/index.server`.
 import { getExhibits, unlistedCredit } from "@/entities/exhibit/index.server";
-import { findBonds, kindLabel } from "@/entities/figure";
+import { fieldsOf, findBonds, kindLabel } from "@/entities/figure";
 import { getFigure, getFigures } from "@/entities/figure/index.server";
 import { findRelatives } from "@/entities/genealogy";
 import { getGenealogies } from "@/entities/genealogy/index.server";
@@ -90,6 +90,8 @@ export async function FigurePage({ slug }: { slug: string }) {
   ]);
   if (!figure) notFound();
 
+  // 이 신이 맡은 분야(신이 아니면 비어 있습니다)
+  const fields = fieldsOf(figure);
   // 이 신이 속한 계열. 계열 목록(캐시됨)에서 찾습니다.
   const pantheon = pantheons.find((item) => item.slug === figure.pantheonSlug);
   // 이 신의 자료만
@@ -158,6 +160,16 @@ export async function FigurePage({ slug }: { slug: string }) {
               <RevealText key={paragraph} text={paragraph} />
             ))}
           </div>
+          {fields.length > 0 && (
+            <p className={styles.fields}>
+              같은 일을 맡은 신:{" "}
+              {fields.map((field) => (
+                <Link key={field.id} href={`/deities#${field.id}`} className={styles.fieldLink}>
+                  {field.label}
+                </Link>
+              ))}
+            </p>
+          )}
         </div>
       </section>
 

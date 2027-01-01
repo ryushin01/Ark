@@ -6,7 +6,7 @@ import sortBy from "lodash-es/sortBy";
 import { getExhibits, unlistedCredit } from "@/entities/exhibit/index.server";
 import { getFigures } from "@/entities/figure/index.server";
 import { getPantheons } from "@/entities/pantheon/index.server";
-import { toThumb } from "@/shared/lib";
+import { isAttributionFree, toThumb } from "@/shared/lib";
 import { RevealText } from "@/shared/ui";
 import { SiteFooter } from "@/widgets/site-footer";
 
@@ -15,7 +15,6 @@ import styles from "./HomePage.module.css";
 import { type ScoreRow, ScoreRows } from "./ScoreRows";
 import { type ScoreMovement, ScoreStage } from "./ScoreStage";
 
-import type { ArchiveImage } from "@/shared/lib";
 import type { Metadata } from "next";
 
 /** 홈은 제목·설명을 루트 레이아웃의 기본값으로 쓰고 canonical(대표 주소)만 정합니다. */
@@ -23,10 +22,6 @@ export const homeMetadata: Metadata = { alternates: { canonical: "/" } };
 
 /** 계열 하나에서 브라우저로 넘길 그림 수. 첫 화면 무대의 콜라주 자리 수(ScoreStage의 SLOTS)이자 목록의 필름 장수입니다. */
 const IMAGES_PER_PANTHEON = 5;
-
-/** 저작자 표기 의무가 없는 자료인지. 작은 필름과 콜라주에는 이런 자료만 씁니다(화면에 출처를 적을 자리가 없어서). */
-const isAttributionFree = (image: ArchiveImage) =>
-  /^(public domain|cc0|no restrictions)/i.test(image.credit.license);
 
 /**
  * 홈 화면(서버 컴포넌트)입니다.

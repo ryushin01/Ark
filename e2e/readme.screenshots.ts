@@ -97,6 +97,8 @@ test.describe("데스크톱", () => {
     await page.getByRole("searchbox").fill("바다");
     await page.waitForTimeout(1500);
     await shoot(page, "search");
+    await page.goto("/deities#sun", { waitUntil: "networkidle" });
+    await shoot(page, "deities");
     await page.goto("/archetypes", { waitUntil: "networkidle" });
     await page.waitForTimeout(2000);
     await shoot(page, "archetypes");

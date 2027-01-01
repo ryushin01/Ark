@@ -5,11 +5,17 @@ import { useState } from "react";
 import Link from "next/link";
 
 import { type Continent, CONTINENT_LABEL, CONTINENTS } from "@/entities/pantheon";
-import { cssVars, pad2, skipsOptimization, type ThumbImage, tinySrc } from "@/shared/lib";
+import {
+  cssVars,
+  pad2,
+  skipsOptimization,
+  type ThumbImage,
+  thumbRatio,
+  tinySrc,
+} from "@/shared/lib";
 import { FilterGroup, HandNote, RevealText } from "@/shared/ui";
 import { SafeImage } from "@/shared/ui/safe-image";
 
-import { thumbRatio } from "../lib/thumb-ratio";
 import styles from "./ScoreRows.module.css";
 
 /** 목록의 한 줄(계열 하나)에 필요한 값 */

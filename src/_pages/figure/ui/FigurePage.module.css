@@ -69,6 +69,23 @@
     justify-content: center;
 }
 
+.fields {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0 1.25rem;
+    align-items: center;
+    font-size: var(--text-sm);
+}
+
+.fieldLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
 .about {
     padding-block: 2rem 8rem;
     row-gap: 2.5rem;
