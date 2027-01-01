@@ -2,6 +2,7 @@
  * 엔티티 사이의 참조 검사: 목업 데이터가 서로 가리키는 신·자료가 실제로 있는지 확인합니다.
  * 여러 엔티티의 목업을 함께 읽어야 해서 FSD 슬라이스 밖(scripts)에 둡니다.
  */
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 import { MOCK_EXHIBITS } from "../src/entities/exhibit/api/mock-data";
@@ -66,5 +67,24 @@ describe("시드 데이터와 행 검사 규칙", () => {
     const pantheons = new Set(MOCK_PANTHEONS.map((pantheon) => pantheon.slug));
     for (const tradition of TRADITIONS)
       expect(pantheons.has(tradition.pantheonSlug), tradition.id).toBe(true);
+  });
+});
+
+describe("ZERO가 직접 읽는 목업 파일", () => {
+  // ZERO의 자동 동기화는 Ark의 패키지를 설치하지 않고 이 파일들을 Node로 바로 읽는다.
+  it.each([
+    "figure/api/mock-data.ts",
+    "figure/api/mock-data-sourced.ts",
+    "figure/model/bonds.ts",
+    "genealogy/api/mock-data.ts",
+    "pantheon/api/mock-data.ts",
+    "relic/api/mock-data.ts",
+    "work/api/mock-data.ts",
+  ])("%s는 타입 말고는 패키지를 가져오지 않는다", (file) => {
+    const source = readFileSync(`src/entities/${file}`, "utf8");
+    const imports = [...source.matchAll(/^import (?!type )[^;]*from "([^"]+)"/gm)].map(
+      ([, from]) => from,
+    );
+    expect(imports.filter((from) => !from?.startsWith("."))).toEqual([]);
   });
 });

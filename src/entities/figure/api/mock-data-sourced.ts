@@ -1,5 +1,3 @@
-import omit from "lodash-es/omit";
-
 import type { Figure } from "../model/types";
 
 /** 2027년에 더한 신·영웅의 시드. 사실을 확인한 글(source)과 참고 주소(reference)를 함께 둡니다. */
@@ -1435,8 +1433,15 @@ const SEEDS: SourcedFigure[] = [
   },
 ];
 
+// 출처와 참고 주소는 인물 행에 넣지 않는다. ZERO가 이 파일을 패키지 설치 없이 바로 읽으므로 lodash를 쓰지 않는다.
+function figureOf({ source, reference, ...figure }: SourcedFigure) {
+  void source;
+  void reference;
+  return figure;
+}
+
 export const SOURCED_FIGURES: Figure[] = SEEDS.map((seed, index) => ({
-  ...omit(seed, ["source", "reference"]),
+  ...figureOf(seed),
   grade: null,
   order: FIRST_ORDER + index,
 }));
