@@ -229,6 +229,24 @@ test.describe("악보 무대", () => {
     await expect(link).toHaveAttribute("href", "/pantheons/dogon");
   });
 
+  test("홈: 소개를 건너뛰고 계열 목록으로 가도 목록의 자리가 밀리지 않습니다", async ({ page }) => {
+    await page.goto("/");
+    const list = page.getByRole("region", { name: "신화의 계열" });
+    /** 문서 맨 위에서 목록까지의 거리(px) */
+    const offset = () =>
+      list.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+    const before = await offset();
+    await list.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+    // 화면 가까이 온 구역이 실제로 그려질 때까지 두 프레임 기다립니다.
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve(0))),
+        ),
+    );
+    expect(Math.abs((await offset()) - before)).toBeLessThan(1);
+  });
+
   test("키보드로 필름의 링크에 들어오면 그 계열까지 스크롤합니다", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "인도 신화" }).first().focus();
