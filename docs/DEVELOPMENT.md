@@ -10,14 +10,14 @@
 - Next.js `app` 폴더와 겹치지 않게 FSD의 app·pages 계층은 `_app`, `_pages`로 씁니다. 그래서 Steiger의 `fsd/typo-in-layer-name`만 끄고, 라우트 폴더 `src/app/`은 검사에서 뺍니다.
 - 한 페이지에서만 쓰는 UI와 Server Action은 그 페이지 슬라이스의 `ui`·`api`에 둡니다(예: 홈의 연대기, 어드민 편집 폼). 두 곳 이상에서 쓰게 되면 `widgets`·`features`로 올립니다.
 
-| 계층       | 슬라이스                                                                                                                                                                                                                                                                                                                                 |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_app`     | `layouts`(루트·사이트·어드민), `scroll`(부드러운 스크롤, 스크롤 위치 되돌리기), `transitions`(화면 전환), `seo`, `styles`                                                                                                                                                                                                                |
-| `_pages`   | `home`(악보 무대, 계열 목록, 신 색인), `pantheon`, `figure`(자료 목록), `figure-search`(신 찾기), `deities`(분야별 신), `archetypes`(원형 비교), `archive`(스와이프 갤러리), `vault`(비밀 전시실 무한 캔버스·유물 상세·이야기 듣기), `error`, `not-found`, `admin-error`, `admin-loading`, `admin-*`(목록과 편집 폼, 저장 Server Action) |
-| `widgets`  | `site-header`, `site-footer`, `figure-grid`(신 카드 목록: 계열 상세·신 찾기), `admin-shell`                                                                                                                                                                                                                                              |
-| `features` | `admin-auth`                                                                                                                                                                                                                                                                                                                             |
-| `entities` | `pantheon`(신화 계열), `figure`(신·인물), `exhibit`(소장 자료), `work`(영향받은 작품), `genealogy`(계보), `relic`(신화 속 유물), `motif`(원형 비교의 모티프)                                                                                                                                                                             |
-| `shared`   | `ui`(Divider, FilterGroup, 손글씨 주석, RevealText, RevealImage, VisuallyHidden), `ui/admin`(어드민 입력 부품), `lib`(훅, 폼 도우미, 이미지 출처, 모니터링), `api`(저장소: Supabase·목업), `auth`(세션, 로그인 제한), `feed`(RSS·변경 기록 읽기), `config`                                                                               |
+| 계층       | 슬라이스                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_app`     | `layouts`(루트·사이트·어드민), `scroll`(부드러운 스크롤, 스크롤 위치 되돌리기), `transitions`(화면 전환), `seo`, `styles`                                                                                                                                                                                                                                                                                   |
+| `_pages`   | `home`(악보 무대, 계열 목록, 신 색인), `pantheon`, `figure`(자료 목록), `figure-search`(신 찾기), `compare/deities`(분야별 신), `compare/archetypes`(원형 비교. 슬라이스가 20개를 넘지 않게 견주는 화면 둘을 묶음), `archive`(스와이프 갤러리), `vault`(비밀 전시실 무한 캔버스·유물 상세·이야기 듣기), `error`, `not-found`, `admin-error`, `admin-loading`, `admin-*`(목록과 편집 폼, 저장 Server Action) |
+| `widgets`  | `site-header`, `site-footer`, `figure-grid`(신 카드 목록: 계열 상세·신 찾기), `admin-shell`                                                                                                                                                                                                                                                                                                                 |
+| `features` | `admin-auth`                                                                                                                                                                                                                                                                                                                                                                                                |
+| `entities` | `pantheon`(신화 계열), `figure`(신·인물), `exhibit`(소장 자료), `work`(영향받은 작품), `genealogy`(계보), `relic`(신화 속 유물), `motif`(원형 비교의 모티프)                                                                                                                                                                                                                                                |
+| `shared`   | `ui`(Divider, FilterGroup, 손글씨 주석, RevealText, RevealImage, VisuallyHidden), `ui/admin`(어드민 입력 부품), `lib`(훅, 폼 도우미, 이미지 출처, 모니터링), `api`(저장소: Supabase·목업), `auth`(세션, 로그인 제한), `feed`(RSS·변경 기록 읽기), `config`                                                                                                                                                  |
 
 ## 디자인
 
@@ -124,6 +124,10 @@
 분야별 신(`/deities`, 1.16.0)은 신의 `domains`(관장하는 영역) 낱말을 `entities/figure/model/fields.ts`의 분야 22개에 맞춰 나눕니다. 테이블이나 칸을 더하지 않았으므로 어드민에서 영역을 고치면 분야도 바뀝니다. 시드에 새 낱말을 쓰면 단위 테스트(`fields.test.ts`)가 어느 분야에도 없다고 알려 주니, 분야의 `words`에 더하거나 성품·이야기를 뜻하는 낱말이면 테스트의 `NOT_FIELDS`에 적습니다.
 
 원형 비교(`/archetypes`)의 모티프는 `motifs` 테이블에 모티프마다 한 줄로 두고(이름, 공통 원형, 닮은 점·다른 점과 전통별 이야기는 jsonb), 어드민의 ‘원형 비교’ 메뉴에서 만들고 고치고 지웁니다(1.14.0). 견주는 전통 다섯(그리스·북유럽·한국 무속·메소포타미아·인도)은 화면의 열과 계열 링크를 정하므로 코드(`entities/motif/model/types.ts`의 `TRADITIONS`)에 고정해 둡니다. 어드민 폼은 전통마다 `<fieldset>`으로 묶은 네 칸(이야기 이름·줄거리·나오는 이·전하는 글)이고, 칸 이름은 `entryField`가 `episode_greek`처럼 만듭니다(`model/fields.ts`, zod 없이 폼과 서버가 함께 씀). 입력 검사 `parseMotifInput`은 모든 전통의 이야기를 채웠는지 보고, 오류를 그 칸 이름으로 돌려줍니다. 처음 데이터는 `entities/motif/api/mock-data.ts`이며 시드로 넣습니다.
+
+### 출처를 적는 신·인물
+
+1.17.0에 더한 신·영웅 89명은 `entities/figure/api/mock-data-sourced.ts`에 두고, 사람마다 이야기가 전하는 글(`source`)과 참고 주소(`reference`)를 함께 적습니다. 신 화면은 `figureSource(slug)`로 읽어 소개 글 아래에 보여 줍니다. DB에는 칸을 더하지 않았으므로 어드민에서 고치거나 새로 만든 인물에는 나오지 않습니다. 앞으로 시드에 더하는 인물도 이 파일에 출처와 함께 적습니다.
 
 ### 계열을 고르는 기준
 
@@ -283,7 +287,7 @@ Dependabot(`.github/dependabot.yml`)이 같은 메이저 안의 패치·마이�
 
 ## 하지 않기로 한 것
 
-- **시드 이미지를 Storage로 옮기기:** 저장소의 `public/images/exhibits/`(475점, 약 104MB. 긴 변 1600px 이하 JPEG라 다시 압축해도 줄지 않음)에 둡니다. 옮기면 CI와 E2E가 운영 Storage에 네트워크로 의존하게 됩니다.
+- **시드 이미지를 Storage로 옮기기:** 저장소의 `public/images/exhibits/`(580점. 긴 변 1600px 이하 JPEG라 다시 압축해도 줄지 않음)에 둡니다. 옮기면 CI와 E2E가 운영 Storage에 네트워크로 의존하게 됩니다.
 - **Storybook을 다른 곳에 배포하기:** 운영 배포본에 `public/storybook`(약 15MB)이 들어가지만 정적 파일이라 사이트 속도와는 관계없고, 빌드도 몇 초면 끝납니다. 옮기면 스토리가 쓰는 앱의 `/images`를 따로 올리거나 주소를 바꿔야 해서 그대로 둡니다(0.28.0 점검).
 - **홈 콜라주에 `fetchpriority="high"`:** Lighthouse의 'LCP 요청 발견' 항목은 홈의 LCP 그림(첫 계열 콜라주)에 이 속성이 없다고 0점을 줍니다. 그러나 콜라주 5장에 붙이면 CSS·글꼴(바탕 210KB)과 대역폭을 다퉈 모바일 LCP가 1.9초 → 3.0초로 늦어져(로컬 프로덕션 빌드, 실제 스로틀링 3회 중앙값, 1.0.0) 붙이지 않습니다. 운영에서 이미지 CDN 캐시가 데워진 뒤 재면 Lighthouse의 추정 LCP가 4초대로 크게 나올 수 있는데, 실제 측정값(observed)은 1초 안팎입니다.
 - **저장 직후 첫 요청의 이전 페이지:** 공개 페이지는 미리 그린 페이지라, 저장 뒤 첫 요청은 이전 내용이고 다음 요청부터 새 내용입니다. 없애려면 요청마다 그려야 해 정적 페이지의 속도 이점을 잃습니다.

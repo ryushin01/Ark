@@ -2158,7 +2158,7 @@ const SEEDS: RelicSeed[] = [
     price:
       "오디세우스와 디오메데스가 밤에 성에 숨어들어 훔쳐 내자 트로이아의 운이 다했습니다. 로마 사람들은 아이네이아스가 가져온 진짜가 베스타 신전에 있다고 믿었습니다.",
     source: "베르길리우스 「아이네이스」 2권, 아폴로도로스 「비블리오테케」 요약",
-    exhibitId: null,
+    exhibitId: "palladium-plaquette",
   },
   {
     slug: "cornucopia",
@@ -2197,7 +2197,7 @@ const SEEDS: RelicSeed[] = [
     price:
       "아우 테우크로스는 이 방패 뒤에 숨었다 나오며 활을 쏘았고, 아이아스가 죽은 뒤 방패는 아들 에우리사케스에게 남았습니다.",
     source: "호메로스 「일리아스」 7권, 소포클레스 「아이아스」",
-    exhibitId: null,
+    exhibitId: "ajax-exekias-amphora",
   },
   {
     slug: "pelian-spear",
@@ -2225,7 +2225,7 @@ const SEEDS: RelicSeed[] = [
     price:
       "활을 물려받은 필록테테스는 뱀에 물려 섬에 버려졌다가, 열 해 만에 불려 와 이 활로 파리스를 쓰러뜨렸습니다.",
     source: "소포클레스 「필록테테스」, 아폴로도로스 「비블리오테케」",
-    exhibitId: null,
+    exhibitId: "heracles-bow-fabre",
   },
   {
     slug: "thyrsus",
@@ -2237,7 +2237,7 @@ const SEEDS: RelicSeed[] = [
     power: "신도들이 이 지팡이로 바위를 치면 샘이 솟고, 땅에 꽂으면 포도주가 흘러나왔습니다.",
     price: "여신도들을 잡으러 나선 테베의 왕 펜테우스는 오히려 그들의 손에 찢겨 죽었습니다.",
     source: "에우리피데스 「바카이」",
-    exhibitId: null,
+    exhibitId: "thyrsus-christie-krater",
   },
   {
     slug: "hofud",

@@ -72,9 +72,9 @@
 .fields {
     display: flex;
     flex-wrap: wrap;
+    grid-column: 1 / -1;
     gap: 0 1.25rem;
     align-items: center;
-    justify-content: center;
     font-size: var(--text-sm);
 }
 

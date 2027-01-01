@@ -195,6 +195,19 @@ test("분야별 신: 차례로 분야에 가고, 이름순으로 바꾸고, 신 
   );
 });
 
+test("더한 인물의 소개 아래에 이야기가 전하는 글과 참고 링크를 적습니다", async ({ page }) => {
+  await page.goto("/figures/vesta");
+  await expect(page.getByText(/^전하는 글: 오비디우스 「축제력」/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /^더 찾아보기/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/en\.wikipedia\.org\/wiki\//,
+  );
+  // 따로 적어 두지 않은 인물에는 나오지 않습니다.
+  await page.goto("/figures/zeus");
+  await expect(page.getByRole("heading", { level: 1, name: "제우스" })).toBeVisible();
+  await expect(page.getByText(/^전하는 글:/)).toHaveCount(0);
+});
+
 test("자료가 없는 신은 안내 문구를 보여 줍니다", async ({ page }) => {
   // 특정 신을 정해 두면 그 신에 자료가 생기는 순간 깨지므로, 목업 데이터에서 자료가 없는 신을 찾습니다.
   const withExhibits = new Set(MOCK_EXHIBITS.map((exhibit) => exhibit.figureSlug));
@@ -257,6 +270,24 @@ test.describe("악보 무대", () => {
       window.scrollTo(0, section.offsetHeight - window.innerHeight);
     });
     await expect(link).toHaveAttribute("href", "/pantheons/dogon");
+  });
+
+  test("홈: 소개를 건너뛰고 계열 목록으로 가도 목록의 자리가 밀리지 않습니다", async ({ page }) => {
+    await page.goto("/");
+    const list = page.getByRole("region", { name: "신화의 계열" });
+    /** 문서 맨 위에서 목록까지의 거리(px) */
+    const offset = () =>
+      list.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+    const before = await offset();
+    await list.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
+    // 화면 가까이 온 구역이 실제로 그려질 때까지 두 프레임 기다립니다.
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve(0))),
+        ),
+    );
+    expect(Math.abs((await offset()) - before)).toBeLessThan(1);
   });
 
   test("키보드로 필름의 링크에 들어오면 그 계열까지 스크롤합니다", async ({ page }) => {

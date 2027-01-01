@@ -1,13 +1,13 @@
 # 자료 그림 출처
 
-Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입니다. 모두 Wikimedia Commons의 파일이며, 화면에는 그림마다의 출처를 적지 않고 [README의 출처](../README.md#출처)와 이 목록에 모읍니다. 어드민에서 더하거나 이미지·출처를 고친 자료는 데이터베이스에만 있어 이 목록에 없으므로, 그런 자료만 화면에 출처를 함께 보여 줍니다.
+Ark가 보여 주는 자료 그림 580점의 저작자·사용 허락·원본입니다. 모두 Wikimedia Commons의 파일이며, 화면에는 그림마다의 출처를 적지 않고 [README의 출처](../README.md#출처)와 이 목록에 모읍니다. 어드민에서 더하거나 이미지·출처를 고친 자료는 데이터베이스에만 있어 이 목록에 없으므로, 그런 자료만 화면에 출처를 함께 보여 줍니다.
 
 > 이 파일은 `pnpm credits`가 자료 데이터(`src/entities/exhibit/api/mock-data.ts`와 `mock/commons-images.json`, 시드와 같은 데이터)에서 만듭니다. 직접 고치지 말고 데이터를 고친 뒤 다시 만드세요. 데이터와 어긋나면 `scripts/credits.test.ts`가 실패합니다.
 
 | 사용 허락 | 점 |
 | --- | ---: |
-| Public domain | 402 |
-| CC0 | 125 |
+| Public domain | 417 |
+| CC0 | 129 |
 | CC BY-SA 4.0 | 11 |
 | CC BY-SA 3.0 | 5 |
 | No restrictions | 4 |
@@ -56,6 +56,8 @@ Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입
 | 토리노 왕명표 | 니토크리스 | 작자 미상 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Turin_King_List,_papyrus_-_Museo_Egizio_Turin_C_1874_p03.jpg) |
 | 와스 홀 모형 | 세트 | 작자 미상 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Was_scepter_MET_LC-12_182_64_EGDP026979.jpg) |
 | 앙크 모형 | 호루스 | 작자 미상 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Model_ankh_MET_LC-12_182_66_EGDP028760.jpg) |
+| 하늘과 땅을 떼어 놓는 슈 | 게브 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Geb,_Nut,_Shu.jpg) |
+| 네페르타리 무덤의 아툼 | 아툼 | 작자 미상 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Theban_region,_Valley_of_the_Queens,_QV_66,_Tomb_of_Nefertari,_1904-1935,_photo_110_of_227_-_Archivio_fotografico_Museo_Egizio,_Turin_C01635.jpg) |
 
 ## 메소포타미아 신화
 
@@ -133,6 +135,8 @@ Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입
 | 브리트라를 죽인 인드라 | 브리트라 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Indra_kills_Vrttirasura_(story_from_Rik_Veda,_featured_in_Bhagavatha).jpg) |
 | 황소 난디 (촐라 청동상) | 난디 | Daderot | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Nandi_the_Bull,_Chola_dynasty,_12th_century_AD,_Tamil_Nadu,_India,_bronze_-_Freer_Gallery_of_Art_-_DSC04479.jpg) |
 | 셰샤 위에 누운 비슈누와 마두·카이타바 | 셰샤 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Unknown_(Indian)_-_Vishnu_on_Serpent_Shesha_and_Vishnu_Battling_Demons_Madhu_and_Kaitabha_-_69.424_-_Detroit_Institute_of_Arts.jpg) |
+| 마카라를 탄 바루나 | 바루나 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Varuna,_the_God_of_Waters_LACMA_M.72.4.2_(1_of_3).jpg) |
+| 영양을 탄 바유 | 바유 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Vayu,_the_god_of_the_wind_and_guardian_of_the_north-west,_riding_on_a_deer..jpg) |
 
 ## 그리스 신화
 
@@ -229,6 +233,17 @@ Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입
 | 바쿠스와 아리아드네 | 아리아드네 | Titian | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Titian_-_Bacchus_and_Ariadne_-_Google_Art_Project.jpg) |
 | 금으로 변한 딸과 미다스 | 미다스 | Walter Crane | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Midas_gold2.jpg) |
 | 사자를 쓰다듬는 젊은 여인 (코르넬리스 블루마르트) | 키레네 | Cornelis Bloemaert | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Jeune_femme_caressant_un_lion_d%27apr%C3%A8s_Crescenti_(Dutuit_p._40),_GDUT708.jpg) |
+| 람누스의 테미스 | 테미스 | Gary Todd | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Pentelic_Marble_Statue_of_Themis_from_Rhamnous,_c._300_BC_(27873364654).jpg) |
+| 크로노스에게 돌을 건네는 레아 | 레아 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Rhea_presenting_Cronus_the_stone_wrapped_in_cloth.jpg) |
+| 소라고둥을 부는 트리톤 | 트리톤 | Arnold Böcklin | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:B%C3%B6cklin_Triton_02.jpg) |
+| 가이아 | 가이아 | Anselm Feuerbach | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Feuerbach_Gaea.jpg) |
+| 에오스 | 에오스 | Evelyn De Morgan | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Eos.jpg) |
+| 사모트라케의 니케 | 니케 | Shonagon | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg) |
+| 모르페우스와 이리스 | 이리스 | Pierre-Narcisse Guérin | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Guerin,_Pierre_Narcisse_-_Morpheus_and_Iris.jpg) |
+| 팔라디온을 든 디오메데스 | 디오메데스 | 작자 미상 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Diomedes_and_the_Palladium_MET_66454.jpg) |
+| 티르소스를 든 디오니소스 | 디오니소스 | Christie Painter | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Christie_Painter_-_Red-Figure_Bell_Krater_-_Walters_4874_-_Side_A.jpg) |
+| 주사위 놀이를 하는 아킬레우스와 아이아스 | 대 아이아스 | Daderot | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Achilles_and_Ajax_playing_dice,_Attic_black-figured_amphora,_signed_by_Exekias_as_both_painter_and_potter,_540-530_BC,_inv._16757_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01049.jpg) |
+| 헤라클레스의 화살을 빼앗는 오디세우스 | 오디세우스 | François-Xavier Fabre | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:PeinturesMus%C3%A9eFabre183Fabre_Ulysse1800.jpg) |
 
 ## 일본 신화
 
@@ -310,6 +325,8 @@ Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입
 | 이둔과 브라기 | 브라기 | Nils Blommér | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Idunn_and_Bragi_by_Blommer.jpg) |
 | 바다를 그리워하는 뇨르드 | 뇨르드 | W.G. Collingwood | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Nj%C3%B6rd%27s_desire_of_the_Sea.jpg) |
 | 시프 (존 찰스 돌먼) | 시프 | John Charles Dollman | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Sif_by_Dollman.jpg) |
+| 재판하는 포르세티 | 포르세티 | Carl Emil Doepler | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Forseti_zu_Gericht_sitzend.jpg) |
+| 사라지는 노른들 | 노른 | Arthur Rackham | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Siegfried_and_the_Twilight_of_the_Gods_p_108.jpg) |
 
 ## 중국 신화
 
@@ -342,6 +359,7 @@ Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입
 | 단봉조양도 | 봉황 | Shen Nanpin | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:%E6%B2%88%E5%8D%97%E8%98%8B_%E4%B8%B9%E9%B3%B3%E6%9C%9D%E9%99%BD%E5%9B%B3_%E9%9B%8D%E6%AD%A313(1735)_Shen_Nanpi_Pair_of_Phoenixes_in_the_Morning_Glow_A_Hanging_scroll_Color_on_sil_a_dynasty.jpg) |
 | 강회가 난을 일으키다 | 공공 | 작자 미상 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:%E5%BA%B7%E5%9B%98%E4%BD%9C%E4%BA%82%E8%88%88%E5%85%B5%E5%AE%B3%E6%B0%91.jpg) |
 | 동악대제 (「삼교원류수신대전」) | 황비호 | 작자 미상 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%B6%BD%EF%BC%88%E4%B8%89%E6%95%99%E6%BA%90%E6%B5%81%E6%90%9C%E7%A5%9E%E5%A4%A7%E5%85%A8%EF%BC%89.jpg) |
+| 촉의 세 영웅, 관우 | 관우 | Yashima Gakutei | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Three_Heroes_of_the_State_of_Shu_-_Guan_Yu_(Sono_ni_Kan_U)_(CBL_J_2072).jpg) |
 
 ## 켈트 신화
 
@@ -780,6 +798,7 @@ Ark가 보여 주는 자료 그림 561점의 저작자·사용 허락·원본입
 | 로물루스와 레무스 | 로물루스 | Peter Paul Rubens | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Romulus_and_Remus_-_Google_Art_Project.jpg) |
 | 베누스와 아이네이아스 | 아이네이아스 | François Boucher | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Venus_and_Aeneas_MET_DP825477.jpg) |
 | 아우누스를 쓰러뜨리는 카밀라 | 카밀라 | Wenceslaus Hollar | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Wenceslas_Hollar_-_Camilla_slaying_Aunus_(State_1).jpg) |
+| 성스러운 불을 나르는 베스타 사제 | 베스타 | Jean Raoux | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Jean_Raoux_-_Vestal_Carrying_the_Sacred_Fire.jpg) |
 
 ## 유럽 민담
 
