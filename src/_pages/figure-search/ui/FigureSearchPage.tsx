@@ -1,7 +1,7 @@
 import groupBy from "lodash-es/groupBy";
 
 import { getExhibits } from "@/entities/exhibit/index.server";
-import { fieldsOf, kindLabel } from "@/entities/figure";
+import { kindLabel } from "@/entities/figure";
 import { getFigures } from "@/entities/figure/index.server";
 import { getPantheons } from "@/entities/pantheon/index.server";
 import { getRelics } from "@/entities/relic/index.server";
@@ -68,7 +68,6 @@ export async function FigureSearchPage() {
         image: first ? toThumb(first.image) : null,
         exhibitCount: own.length,
         domains: figure.domains,
-        fields: fieldsOf(figure).map((field) => field.label),
         pantheonName: pantheon.name,
         continent: pantheon.continent,
         relics: relicNames.get(figure.slug) ?? [],

@@ -15,7 +15,6 @@ const thor: SearchItem = {
   image: null,
   exhibitCount: 1,
   relics: ["묠니르", "Mjölnir", "메긴교르드", "Megingjörð"],
-  fields: ["천둥과 비바람"],
 };
 
 describe("matches", () => {
@@ -56,17 +55,6 @@ describe("matches", () => {
     expect(matches(thor, "ㅊㄷ")).toBe(true);
     expect(matches(thor, "ㅁㄴㄹ")).toBe(true);
     expect(matches(thor, "ㅂㄷ")).toBe(false);
-  });
-});
-
-describe("분야로 찾기", () => {
-  it("영역에 없는 말도 분야 이름으로 찾고, 까닭을 알려 줍니다", () => {
-    expect(findMatch(thor, "비바람")).toEqual({
-      where: "extra",
-      label: "분야",
-      text: "천둥과 비바람",
-      range: [4, 7],
-    });
   });
 });
 

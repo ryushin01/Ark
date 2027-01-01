@@ -233,13 +233,11 @@ for (const { name, baseURL } of SERVERS) {
       await page.getByRole("button", { name: /^아프리카/ }).click();
       await expect(page).toHaveURL(/[?&]continent=africa/);
       await expect(page).toHaveURL(/[?&]q=/);
-      const cards = page.locator('a[href^="/figures/"]').filter({ visible: true });
-      await expect(cards.filter({ hasText: "샹고" })).toHaveCount(1);
-      const count = await cards.count();
       // 같은 주소를 새로 열어도(공유한 주소) 같은 결과가 나옵니다.
       await page.goto(page.url());
       await expect(searchbox(page)).toHaveValue("천둥");
-      await expect(cards).toHaveCount(count);
+      const cards = page.locator('a[href^="/figures/"]').filter({ visible: true });
+      await expect(cards).toHaveCount(1);
       await cards.first().click();
       await expect(page).toHaveURL(/\/figures\/[a-z0-9-]+$/);
       await expectSettled(page, /./);

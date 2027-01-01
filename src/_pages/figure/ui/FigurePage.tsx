@@ -142,16 +142,6 @@ export async function FigurePage({ slug }: { slug: string }) {
                 <li key={domain}>{domain}</li>
               ))}
             </ul>
-            {fields.length > 0 && (
-              <p className={styles.fields}>
-                같은 일을 맡은 신:{" "}
-                {fields.map((field) => (
-                  <Link key={field.id} href={`/deities#${field.id}`} className={styles.fieldLink}>
-                    {field.label}
-                  </Link>
-                ))}
-              </p>
-            )}
           </div>
         </div>
       </header>
@@ -170,6 +160,16 @@ export async function FigurePage({ slug }: { slug: string }) {
               <RevealText key={paragraph} text={paragraph} />
             ))}
           </div>
+          {fields.length > 0 && (
+            <p className={styles.fields}>
+              같은 일을 맡은 신:{" "}
+              {fields.map((field) => (
+                <Link key={field.id} href={`/deities#${field.id}`} className={styles.fieldLink}>
+                  {field.label}
+                </Link>
+              ))}
+            </p>
+          )}
         </div>
       </section>
 
