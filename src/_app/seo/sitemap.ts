@@ -39,6 +39,7 @@ export async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    { url: url("/deities"), changeFrequency: "monthly", priority: 0.7 },
     { url: url("/archetypes"), changeFrequency: "monthly", priority: 0.7 },
     { url: url("/vault"), changeFrequency: "monthly", priority: 0.7 },
     // 유물마다 주소 하나씩

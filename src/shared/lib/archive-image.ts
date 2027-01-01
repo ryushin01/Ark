@@ -62,3 +62,7 @@ export function formatCredit(credit: ImageCredit) {
   // 알면 "저작자 · 라이선스", 모르면 라이선스만
   return hasKnownArtist(credit) ? `${credit.artist} · ${credit.license}` : credit.license;
 }
+
+/** 저작자 표기 의무가 없는 자료인지. 작은 필름과 콜라주에는 이런 자료만 씁니다(화면에 출처를 적을 자리가 없어서). */
+export const isAttributionFree = (image: ArchiveImage) =>
+  /^(public domain|cc0|no restrictions)/i.test(image.credit.license);

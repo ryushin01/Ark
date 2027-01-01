@@ -5,7 +5,7 @@ import { MOCK_EXHIBITS } from "../src/entities/exhibit/api/mock-data";
 import { MOCK_FIGURES } from "../src/entities/figure/api/mock-data";
 import { MOCK_PANTHEONS } from "../src/entities/pantheon/api/mock-data";
 
-const PAGES = ["/", "/figures", "/pantheons/greek", "/figures/odin", "/figures/loki"];
+const PAGES = ["/", "/figures", "/deities", "/pantheons/greek", "/figures/odin", "/figures/loki"];
 const WIDTHS = [375, 768, 1440];
 
 /** 등장 애니메이션을 끄고 검사합니다. (사용자가 동작 줄이기를 켠 상태와 같습니다) */
@@ -163,6 +163,36 @@ test("신 찾기: 검색 상태를 주소로 공유하고 다시 엽니다", asy
     .click();
   await expect(page).toHaveURL(/[?&]kind=god/);
   await expect(page).toHaveURL(/[?&]continent=africa/);
+});
+
+test("분야별 신: 차례로 분야에 가고, 이름순으로 바꾸고, 신 상세와 서로 잇습니다", async ({
+  page,
+}) => {
+  await page.goto("/deities");
+  await expect(page.getByRole("heading", { level: 1, name: "맡은 일로 보는 신들" })).toBeVisible();
+  const sun = page.getByRole("region", { name: /^태양과 빛/ });
+  await page
+    .getByRole("navigation", { name: "분야 차례" })
+    .getByRole("link", { name: /^태양과 빛/ })
+    .click();
+  await expect(page).toHaveURL(/#sun$/);
+  await expect(sun).toBeInViewport();
+  // 시대순에서는 이집트의 라가, 이름순에서는 가나다가 빠른 신이 먼저 나옵니다.
+  await expect(sun.getByRole("listitem").first()).toContainText("라");
+  await page.getByRole("button", { name: "이름순" }).click();
+  await expect(page.getByRole("button", { name: "이름순" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  const names = await sun.getByRole("link").allTextContents();
+  expect(names).toEqual(names.toSorted(new Intl.Collator("ko").compare));
+
+  await sun.getByRole("link", { name: /^아마테라스/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "아마테라스" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "태양과 빛" })).toHaveAttribute(
+    "href",
+    "/deities#sun",
+  );
 });
 
 test("자료가 없는 신은 안내 문구를 보여 줍니다", async ({ page }) => {

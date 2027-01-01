@@ -58,6 +58,7 @@ const PUBLIC_PAGES = [
     path: "/figures?q=%EC%B2%9C%EB%91%A5&continent=africa",
     text: "신과 인물",
   },
+  { label: "분야별 신", path: "/deities", text: "맡은 일로 보는 신들" },
   { label: "원형 비교", path: "/archetypes", text: "서로 닮은 처음과 끝" },
   { label: "계열", path: `/pantheons/${greek.slug}`, text: zeus.name },
   { label: "계보", path: `/pantheons/${genealogyPantheon.slug}`, text: "신들의 계보" },

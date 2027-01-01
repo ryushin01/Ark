@@ -13,6 +13,7 @@ export function getNavItems(): NavItem[] {
     { href: "/#pantheons", label: "계열", note: "오래된 순서로" },
     { href: "/#figures", label: "신과 영웅", note: "한눈에" },
     { href: "/figures", label: "찾기", note: "이름으로, 영역으로" },
+    { href: "/deities", label: "분야별 신", note: "맡은 일로" },
     { href: "/archetypes", label: "원형 비교", note: "다섯 모티프, 다섯 전통" },
     { href: "/vault", label: "유물", note: "비밀 전시실" },
     ...(features.archive ? [{ href: "/archive", label: "아카이브", note: "남은 흔적" }] : []),

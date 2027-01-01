@@ -16,11 +16,13 @@ export type SearchItem = FigureCard & {
   kind: FigureKind;
   /** 지니거나 관련된 유물 이름(한글·영문). "묠니르"로 토르를 찾습니다. */
   relics: string[];
+  /** 맡은 분야 이름. "태양과 빛"처럼 영역 낱말과 다른 말로도 찾습니다. */
+  fields: string[];
 };
 
 /**
  * 검색어가 이 사람의 어느 글에서 맞았는지 찾습니다. 맞은 곳이 없으면 null입니다.
- * 카드에 보이는 글(이름·영문 이름·별칭)을 먼저 보고, 없으면 카드에 보이지 않는 글(영역·유물·계열·분류)을 봅니다.
+ * 카드에 보이는 글(이름·영문 이름·별칭)을 먼저 보고, 없으면 카드에 보이지 않는 글(영역·분야·유물·계열·분류)을 봅니다.
  * 돌려준 값(CardMatch)을 카드 목록에 넘기면, 보이는 글은 그 자리에서 강조하고 보이지 않는 글은
  * "영역 · 천둥"처럼 한 줄을 덧붙여 "왜 찾아졌는지"를 보여 줍니다.
  */
@@ -33,6 +35,7 @@ export function findMatch(item: SearchItem, query: string): CardMatch | null {
   // 카드에 보이지 않는 글: [이름표, 글] 쌍을 차례로 봅니다.
   const hidden: [label: string, text: string][] = [
     ...item.domains.map((domain): [string, string] => ["영역", domain]),
+    ...item.fields.map((field): [string, string] => ["분야", field]),
     ...item.relics.map((relic): [string, string] => ["유물", relic]),
     ["계열", item.pantheonName],
     ["분류", item.kindLabel],

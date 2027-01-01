@@ -29,6 +29,7 @@ const meta = {
         kindLabel: "신",
         exhibitCount: 1,
         relics: ["아이기스", "Aegis"],
+        fields: [],
         image: {
           src: "/images/exhibits/zeus-otricoli.jpg",
           width: 1200,
@@ -47,6 +48,7 @@ const meta = {
         kindLabel: "신",
         exhibitCount: 0,
         relics: [],
+        fields: [],
         image: null,
       },
       {
@@ -61,6 +63,7 @@ const meta = {
         kindLabel: "신",
         exhibitCount: 0,
         relics: [],
+        fields: [],
         image: null,
       },
       {
@@ -75,6 +78,7 @@ const meta = {
         kindLabel: "영웅",
         exhibitCount: 0,
         relics: [],
+        fields: [],
         image: null,
       },
     ],

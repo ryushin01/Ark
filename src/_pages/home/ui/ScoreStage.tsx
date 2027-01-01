@@ -13,13 +13,13 @@ import {
   skipsOptimization,
   smallSrc,
   type ThumbImage,
+  thumbRatio,
   tinySrc,
   useMotionOff,
 } from "@/shared/lib";
 import { CreditLine, HandArrow, HandCircle, HandNote } from "@/shared/ui";
 import { SafeImage } from "@/shared/ui/safe-image";
 
-import { thumbRatio } from "../lib/thumb-ratio";
 import styles from "./ScoreStage.module.css";
 
 /** 무대에 올릴 계열 하나(악보의 한 악장) */
