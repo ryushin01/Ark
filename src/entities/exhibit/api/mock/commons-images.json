@@ -5047,5 +5047,176 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "artist": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mace_head_with_two_bull%27s_heads_MET_ME49_23_3.jpg"
+  },
+  "themis-rhamnous": {
+    "src": "/images/exhibits/themis-rhamnous.jpg",
+    "width": 822,
+    "height": 1600,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Gary Todd",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pentelic_Marble_Statue_of_Themis_from_Rhamnous,_c._300_BC_(27873364654).jpg"
+  },
+  "rhea-stone-engraving": {
+    "src": "/images/exhibits/rhea-stone-engraving.jpg",
+    "width": 900,
+    "height": 884,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Unknown artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhea_presenting_Cronus_the_stone_wrapped_in_cloth.jpg"
+  },
+  "triton-bocklin": {
+    "src": "/images/exhibits/triton-bocklin.jpg",
+    "width": 1085,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Arnold Böcklin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%B6cklin_Triton_02.jpg"
+  },
+  "geb-greenfield-papyrus": {
+    "src": "/images/exhibits/geb-greenfield-papyrus.jpg",
+    "width": 1280,
+    "height": 863,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Unknown artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geb,_Nut,_Shu.jpg"
+  },
+  "atum-nefertari-tomb": {
+    "src": "/images/exhibits/atum-nefertari-tomb.jpg",
+    "width": 1114,
+    "height": 1600,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Unknown artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Theban_region,_Valley_of_the_Queens,_QV_66,_Tomb_of_Nefertari,_1904-1935,_photo_110_of_227_-_Archivio_fotografico_Museo_Egizio,_Turin_C01635.jpg"
+  },
+  "varuna-makara-lacma": {
+    "src": "/images/exhibits/varuna-makara-lacma.jpg",
+    "width": 1280,
+    "height": 932,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Unknown artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varuna,_the_God_of_Waters_LACMA_M.72.4.2_(1_of_3).jpg"
+  },
+  "vayu-gazelle": {
+    "src": "/images/exhibits/vayu-gazelle.jpg",
+    "width": 1200,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Unknown artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vayu,_the_god_of_the_wind_and_guardian_of_the_north-west,_riding_on_a_deer..jpg"
+  },
+  "forseti-doepler": {
+    "src": "/images/exhibits/forseti-doepler.jpg",
+    "width": 802,
+    "height": 692,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Carl Emil Doepler",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forseti_zu_Gericht_sitzend.jpg"
+  },
+  "norns-rackham": {
+    "src": "/images/exhibits/norns-rackham.jpg",
+    "width": 1111,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Arthur Rackham",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siegfried_and_the_Twilight_of_the_Gods_p_108.jpg"
+  },
+  "vesta-sacred-fire": {
+    "src": "/images/exhibits/vesta-sacred-fire.jpg",
+    "width": 1206,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Jean Raoux",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Raoux_-_Vestal_Carrying_the_Sacred_Fire.jpg"
+  },
+  "guan-yu-gakutei": {
+    "src": "/images/exhibits/guan-yu-gakutei.jpg",
+    "width": 1280,
+    "height": 1481,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Yashima Gakutei",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_Heroes_of_the_State_of_Shu_-_Guan_Yu_(Sono_ni_Kan_U)_(CBL_J_2072).jpg"
+  },
+  "gaia-feuerbach": {
+    "src": "/images/exhibits/gaia-feuerbach.jpg",
+    "width": 797,
+    "height": 1400,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Anselm Feuerbach",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feuerbach_Gaea.jpg"
+  },
+  "eos-de-morgan": {
+    "src": "/images/exhibits/eos-de-morgan.jpg",
+    "width": 928,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Evelyn De Morgan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eos.jpg"
+  },
+  "nike-samothrace": {
+    "src": "/images/exhibits/nike-samothrace.jpg",
+    "width": 1205,
+    "height": 1600,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Shonagon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Victoire_de_Samothrace_-_Musee_du_Louvre_-_20190812.jpg"
+  },
+  "iris-morpheus-guerin": {
+    "src": "/images/exhibits/iris-morpheus-guerin.jpg",
+    "width": 1155,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Pierre-Narcisse Guérin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guerin,_Pierre_Narcisse_-_Morpheus_and_Iris.jpg"
+  },
+  "palladium-plaquette": {
+    "src": "/images/exhibits/palladium-plaquette.jpg",
+    "width": 1280,
+    "height": 1280,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diomedes_and_the_Palladium_MET_66454.jpg"
+  },
+  "thyrsus-christie-krater": {
+    "src": "/images/exhibits/thyrsus-christie-krater.jpg",
+    "width": 1280,
+    "height": 1286,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Christie Painter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christie_Painter_-_Red-Figure_Bell_Krater_-_Walters_4874_-_Side_A.jpg"
+  },
+  "ajax-exekias-amphora": {
+    "src": "/images/exhibits/ajax-exekias-amphora.jpg",
+    "width": 1067,
+    "height": 1600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "Daderot",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Achilles_and_Ajax_playing_dice,_Attic_black-figured_amphora,_signed_by_Exekias_as_both_painter_and_potter,_540-530_BC,_inv._16757_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01049.jpg"
+  },
+  "heracles-bow-fabre": {
+    "src": "/images/exhibits/heracles-bow-fabre.jpg",
+    "width": 1280,
+    "height": 779,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "artist": "François-Xavier Fabre",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PeinturesMus%C3%A9eFabre183Fabre_Ulysse1800.jpg"
   }
 }

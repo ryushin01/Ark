@@ -1,3 +1,5 @@
+import { SOURCED_FIGURES } from "./mock-data-sourced";
+
 import type { Figure } from "../model/types";
 
 /** 목업 데이터. Supabase를 연결하기 전까지 씁니다. */
@@ -7861,4 +7863,6 @@ export const MOCK_FIGURES: Figure[] = [
     ],
     order: 1,
   },
+  // 2027년에 더한 신·영웅(출처를 함께 적은 시드)
+  ...SOURCED_FIGURES,
 ];

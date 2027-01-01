@@ -6,7 +6,7 @@ import sortBy from "lodash-es/sortBy";
 // 엔티티마다 두 문으로 가져옵니다. 타입·순수 함수는 `@/entities/x`, 서버에서만 쓰는 읽기 함수는 `…/index.server`.
 import { getExhibits, unlistedCredit } from "@/entities/exhibit/index.server";
 import { fieldsOf, findBonds, kindLabel } from "@/entities/figure";
-import { getFigure, getFigures } from "@/entities/figure/index.server";
+import { figureSource, getFigure, getFigures } from "@/entities/figure/index.server";
 import { findRelatives } from "@/entities/genealogy";
 import { getGenealogies } from "@/entities/genealogy/index.server";
 import { getPantheons } from "@/entities/pantheon/index.server";
@@ -92,6 +92,8 @@ export async function FigurePage({ slug }: { slug: string }) {
 
   // 이 신이 맡은 분야(신이 아니면 비어 있습니다)
   const fields = fieldsOf(figure);
+  // 이 이야기가 전하는 글(따로 적어 둔 인물만)
+  const written = figureSource(slug);
   // 이 신이 속한 계열. 계열 목록(캐시됨)에서 찾습니다.
   const pantheon = pantheons.find((item) => item.slug === figure.pantheonSlug);
   // 이 신의 자료만
@@ -168,6 +170,14 @@ export async function FigurePage({ slug }: { slug: string }) {
                   {field.label}
                 </Link>
               ))}
+            </p>
+          )}
+          {written && (
+            <p className={styles.fields}>
+              전하는 글: {written.source}
+              <a href={written.reference} className={styles.fieldLink}>
+                더 찾아보기(위키백과, 영어)
+              </a>
             </p>
           )}
         </div>
