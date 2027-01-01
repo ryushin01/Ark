@@ -1,9 +1,11 @@
+/*
+ * 목록 바로 위의 짧은 글이라 미루지 않고 그립니다. content-visibility로 미루면 어림한 높이와 실제 높이의 차이만큼
+ * 목록으로 건너뛴 화면이 밀립니다(CLS).
+ */
 .intro {
     display: grid;
     gap: 2rem;
     padding-block: 8rem 2rem;
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 32rem;
 }
 
 .statement {
