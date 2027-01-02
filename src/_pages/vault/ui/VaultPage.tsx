@@ -8,6 +8,7 @@ import { SiteFooter } from "@/widgets/site-footer";
 
 import { groupByPantheon } from "../model/group";
 import { relicNo } from "../model/relic-no";
+import { separateSameImage } from "../model/separate";
 import { type CanvasTile, VaultCanvas } from "./VaultCanvas";
 import { VaultFooterInfo, VaultMasthead, VaultMenu } from "./VaultChrome";
 import { VaultIndex } from "./VaultIndex";
@@ -58,7 +59,8 @@ export async function VaultPage() {
   );
 
   // 캔버스 타일에 필요한 값만 골라 넘깁니다(브라우저로 전송되는 양을 줄입니다).
-  // 같은 배열을 전시 목록에도 넘깁니다. 두 컴포넌트가 같은 참조를 받으면 React가 한 번만 실어 보냅니다.
+  // 전시 목록에는 번호 순서 그대로, 캔버스에는 같은 그림끼리 떼어 놓은 순서로 넘깁니다.
+  // 타일 객체는 같은 참조라 React가 한 번만 실어 보냅니다.
   const tiles: CanvasTile[] = relics.flatMap((relic) => {
     const group = groupOf.get(relic.slug);
     // 모든 유물은 어느 묶음엔가 들어 있지만, 타입이 그것을 알도록 확인합니다.
@@ -97,7 +99,7 @@ export async function VaultPage() {
         <p className={styles.hint} id="vault-hint">
           끌거나 휠·방향키로 사방을 둘러보고, 유물을 누르면 이야기를 엽니다.
         </p>
-        <VaultCanvas tiles={tiles} />
+        <VaultCanvas tiles={separateSameImage(tiles)} />
         <div className={styles.bottom}>
           <VaultFooterInfo />
         </div>
